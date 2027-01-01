@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow" />
+<title>饮冰室 · 十年群聊年度总结（2017–2027）</title>
+<style>
+:root {
+  --bg: #050914;
+  --bg2: #0a1124;
+  --card: rgba(15, 23, 42, 0.72);
+  --card-solid: #0f172a;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-glow: rgba(56, 189, 248, 0.35);
+  --ice: #38bdf8;
+  --ice2: #22d3ee;
+  --fire: #fb923c;
+  --fire2: #f43f5e;
+  --gold: #facc15;
+  --emerald: #34d399;
+  --purple: #a78bfa;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+body { background: radial-gradient(ellipse 80% 50% at 20% 0%, rgba(56,189,248,0.12), transparent 60%), radial-gradient(ellipse 70% 50% at 85% 15%, rgba(251,146,60,0.10), transparent 60%), var(--bg); min-height: 100vh; overflow-x: hidden; line-height: 1.65; }
+#bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.75; }
+
+/* Sticky Nav */
+.topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(5, 9, 20, 0.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); transition: transform .3s; }
+.topnav-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+.brand { font-weight: 800; font-size: 15px; letter-spacing: 1px; background: linear-gradient(90deg, var(--ice), var(--fire)); -webkit-background-clip: text; color: transparent; white-space: nowrap; flex-shrink: 0; }
+.nav-links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 1px; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; padding: 5px 11px; border-radius: 999px; white-space: nowrap; transition: all .2s; border: 1px solid transparent; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.35); }
+
+main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 18px 96px; }
+section { padding: 76px 0 24px; }
+
+/* Reveal animation */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+/* Hero */
+.hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 90px; padding-bottom: 40px; }
+.hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); color: var(--ice2); font-size: 13px; letter-spacing: 1.5px; margin-bottom: 22px; }
+.hero-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fire); box-shadow: 0 0 10px var(--fire); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+.hero h1 { font-size: clamp(44px, 9vw, 84px); font-weight: 900; letter-spacing: 4px; line-height: 1.1; background: linear-gradient(120deg, #e0f2fe 0%, #38bdf8 35%, #fb923c 72%, #f43f5e 100%); -webkit-background-clip: text; color: transparent; margin-bottom: 14px; }
+.hero-motto { font-size: clamp(19px, 3.6vw, 28px); font-weight: 600; color: #e2e8f0; letter-spacing: 4px; margin-bottom: 14px; }
+.hero-sub { max-width: 660px; color: var(--muted); font-size: 15px; margin-bottom: 34px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%; margin-bottom: 34px; }
+.kpi-card { background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 16px; position: relative; overflow: hidden; transition: transform .25s, border-color .25s; }
+.kpi-card:hover { transform: translateY(-4px); border-color: var(--border-glow); }
+.kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--ice), var(--fire)); opacity: .75; }
+.kpi-val { font-size: clamp(26px, 4vw, 38px); font-weight: 800; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, #fff, #93c5fd); -webkit-background-clip: text; color: transparent; line-height: 1.15; }
+.kpi-card.fire .kpi-val { background: linear-gradient(135deg, #fef08a, #fb923c); -webkit-background-clip: text; color: transparent; }
+.kpi-label { font-size: 13px; color: var(--text); font-weight: 600; margin-top: 6px; }
+.kpi-sub { font-size: 12px; color: var(--dim); margin-top: 3px; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; border: none; transition: all .22s; }
+.btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb 55%, #ea580c); color: #fff; box-shadow: 0 8px 28px rgba(56,189,248,0.28); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(251,146,60,0.35); }
+.btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { background: rgba(56,189,248,0.14); border-color: var(--ice); }
+
+/* Section Header */
+.sec-head { margin-bottom: 26px; }
+.sec-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ice); margin-bottom: 6px; }
+.sec-title { font-size: clamp(24px, 4.2vw, 36px); font-weight: 800; letter-spacing: .5px; margin-bottom: 8px; }
+.sec-desc { color: var(--muted); font-size: 14px; max-width: 720px; }
+
+/* Card & Controls */
+.card { background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.card-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.seg-tabs { display: inline-flex; background: rgba(2,6,23,0.65); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg-tab { background: transparent; border: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.seg-tab.active { background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(251,146,60,0.24)); color: #fff; border: 1px solid rgba(56,189,248,0.45); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* Charts */
+.chart-wrap { width: 100%; position: relative; }
+.chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart-tip { position: absolute; pointer-events: none; background: rgba(2, 6, 23, 0.94); border: 1px solid rgba(56,189,248,0.5); border-radius: 10px; padding: 8px 12px; font-size: 12px; color: var(--text); box-shadow: 0 10px 26px rgba(0,0,0,0.5); opacity: 0; transition: opacity .15s; z-index: 20; white-space: nowrap; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.legend-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); cursor: pointer; transition: all .2s; user-select: none; }
+.legend-pill.active { color: #fff; border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); transform: scale(1.03); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--ice), var(--purple), var(--fire)); opacity: .55; }
+.tl-item { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; transition: border-color .25s, transform .25s; }
+.tl-item:hover { border-color: var(--border-glow); transform: translateX(4px); }
+.tl-item::before { content: ""; position: absolute; left: -24px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--ice); box-shadow: 0 0 12px var(--ice); border: 2px solid var(--bg); }
+.tl-item:nth-child(6)::before { background: var(--fire); box-shadow: 0 0 14px var(--fire); }
+.tl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+.tl-yr { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--ice2); }
+.tl-tag { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: rgba(251,146,60,0.14); color: var(--fire); border: 1px solid rgba(251,146,60,0.3); font-weight: 600; }
+.tl-msgs { font-size: 12px; color: var(--dim); margin-left: auto; }
+.tl-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+.tl-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
+.tl-peak { font-size: 12px; color: #cbd5e1; background: rgba(56,189,248,0.08); border-left: 3px solid var(--ice); padding: 5px 10px; border-radius: 0 8px 8px 0; }
+
+/* QQ Chat Mockup for NYE */
+.qq-box { background: #0b1020; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.qq-bar { background: rgba(30,41,59,0.7); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); font-size: 13px; }
+.qq-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; max-height: 390px; overflow-y: auto; }
+.qq-msg { display: flex; gap: 10px; align-items: flex-start; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+.qq-av { width: 34px; height: 34px; border-radius: 50%; background: rgba(56,189,248,0.15); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.qq-meta { font-size: 11.5px; color: var(--dim); margin-bottom: 3px; }
+.qq-meta b { color: #cbd5e1; margin-right: 6px; }
+.qq-bubble { display: inline-block; background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(148,163,184,0.18); padding: 7px 12px; border-radius: 4px 14px 14px 14px; font-size: 13.5px; color: #f8fafc; max-width: 100%; word-break: break-word; }
+
+/* Repeats & Nick Museum */
+.rep-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); margin-bottom: 8px; }
+.rep-badge { min-width: 54px; text-align: center; padding: 4px 8px; border-radius: 8px; font-weight: 800; font-size: 13px; background: linear-gradient(135deg, rgba(251,146,60,0.25), rgba(244,63,94,0.25)); color: #fdba74; border: 1px solid rgba(251,146,60,0.4); font-variant-numeric: tabular-nums; }
+.rep-txt { font-size: 14px; font-weight: 700; color: #fff; }
+.rep-sub { font-size: 11.5px; color: var(--dim); }
+.nick-wall { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.nick-chip { padding: 7px 13px; border-radius: 10px; font-size: 13px; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.24); color: #e0f2fe; transition: transform .2s; }
+.nick-chip:hover { transform: scale(1.04); border-color: var(--fire); color: #ffedd5; background: rgba(251,146,60,0.14); }
+
+/* Awards */
+.award-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; transition: all .24s; position: relative; overflow: hidden; }
+.award-card:hover { transform: translateY(-4px); border-color: rgba(250,204,21,0.5); box-shadow: 0 10px 30px rgba(250,204,21,0.08); }
+.award-icon { font-size: 28px; line-height: 1; }
+.award-name { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: .8px; }
+.award-winner { font-size: 19px; font-weight: 800; color: #fff; }
+.award-stat { font-size: 12px; color: var(--ice2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.award-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+/* Pairs */
+.pair-row { display: grid; grid-template-columns: 165px 1fr 78px; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dashed rgba(148,163,184,0.12); font-size: 13.5px; }
+.pair-row:last-child { border-bottom: none; }
+.pair-bar-bg { height: 10px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+.pair-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--ice), var(--fire)); }
+
+/* Member Selector & Personal Card */
+.member-search { width: 100%; max-width: 300px; background: rgba(2,6,23,0.75); border: 1px solid var(--border); color: var(--text); padding: 9px 14px; border-radius: 999px; font-size: 13px; outline: none; }
+.member-search:focus { border-color: var(--ice); }
+.member-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+.m-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.m-pill:hover { color: #fff; border-color: rgba(56,189,248,0.45); }
+.m-pill.active { color: #fff; background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(251,146,60,0.22)); border-color: var(--ice); box-shadow: 0 0 18px rgba(56,189,248,0.22); }
+.m-pill .m-rank { font-size: 11px; opacity: .7; font-variant-numeric: tabular-nums; }
+
+.profile-card { background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(7,12,26,0.96)); border: 1px solid rgba(56,189,248,0.35); border-radius: 22px; padding: 26px; box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
+.prof-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+.prof-id { display: flex; align-items: center; gap: 16px; }
+.prof-av { width: 68px; height: 68px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 34px; background: rgba(56,189,248,0.12); border: 2px solid var(--ice); flex-shrink: 0; }
+.prof-name { font-size: 26px; font-weight: 900; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.prof-badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: linear-gradient(90deg, rgba(56,189,248,0.25), rgba(251,146,60,0.25)); border: 1px solid rgba(251,146,60,0.45); color: #fde68a; font-weight: 700; }
+.prof-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.prof-bio { font-size: 14px; color: #e2e8f0; background: rgba(56,189,248,0.06); border-left: 3px solid var(--fire); padding: 12px 16px; border-radius: 0 12px 12px 0; margin-bottom: 18px; }
+.stat6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 18px; }
+.st-box { background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 12px; padding: 12px 10px; text-align: center; }
+.st-num { font-size: 19px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.st-lbl { font-size: 11.5px; color: var(--dim); margin-top: 3px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mini-tag { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #cbd5e1; }
+.partner-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 10px; background: rgba(251,146,60,0.1); border: 1px solid rgba(251,146,60,0.3); color: #fed7aa; font-size: 12.5px; cursor: pointer; transition: all .2s; }
+.partner-btn:hover { background: rgba(251,146,60,0.25); transform: translateY(-1px); }
+.night-quote { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.9); border: 1px dashed rgba(167,139,250,0.4); font-size: 13px; color: #ddd6fe; }
+
+/* Quiz */
+.quiz-box { max-width: 760px; margin: 0 auto; }
+.q-prog { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.q-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+.q-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ice), var(--fire)); transition: width .35s; }
+.q-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #fff; }
+.q-opts { display: flex; flex-direction: column; gap: 10px; }
+.q-opt { text-align: left; padding: 13px 16px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); font-size: 14px; cursor: pointer; transition: all .2s; }
+.q-opt:hover:not(:disabled) { border-color: var(--ice); background: rgba(56,189,248,0.12); }
+.q-opt.correct { background: rgba(52,211,153,0.18); border-color: var(--emerald); color: #a7f3d0; }
+.q-opt.wrong { background: rgba(244,63,94,0.18); border-color: var(--fire2); color: #fecdd3; }
+.q-exp { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); font-size: 13.5px; color: #e0f2fe; }
+
+/* Poster Modal */
+.modal { position: fixed; inset: 0; z-index: 999; background: rgba(2,6,23,0.86); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal.open { display: flex; }
+.modal-box { background: #0f172a; border: 1px solid var(--border-glow); border-radius: 20px; max-width: 460px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px; text-align: center; }
+.modal-box img { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin: 12px 0; display: block; }
+
+/* Outro */
+.outro { text-align: center; padding: 56px 24px; background: linear-gradient(160deg, rgba(56,189,248,0.08), rgba(251,146,60,0.08)); border: 1px solid var(--border); border-radius: 24px; margin-top: 24px; }
+.outro h2 { font-size: clamp(26px, 5vw, 42px); font-weight: 900; background: linear-gradient(90deg, var(--ice2), #fff, var(--fire)); -webkit-background-clip: text; color: transparent; margin-bottom: 14px; }
+.outro p { max-width: 640px; margin: 0 auto 12px; color: #cbd5e1; font-size: 15px; }
+.footnote { margin-top: 28px; font-size: 12px; color: var(--dim); text-align: center; line-height: 1.8; }
+
+/* Toast */
+.toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(15,23,42,0.96); border: 1px solid var(--ice); color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 1200; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .stat6 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 520px) {
+  .stat6 { grid-template-columns: repeat(2, 1fr); }
+  .pair-row { grid-template-columns: 135px 1fr 64px; font-size: 12.5px; }
+  .prof-header { flex-direction: column; align-items: flex-start; }
+  .card { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand">❄️ 饮冰室 · 十年</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero" class="active">序幕</a>
+      <a href="#pulse">十年脉搏</a>
+      <a href="#chronicle">九载编年</a>
+      <a href="#memes">跨年与名梗</a>
+      <a href="#awards">风云颁奖</a>
+      <a href="#members">个人战报卡</a>
+      <a href="#quiz">默契大考</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-pill"><span class="dot"></span> 2017.10.07 — 2027.01.01 · 第 3,373 天</div>
+    <h1>饮冰室 · 十年</h1>
+    <div class="hero-motto">「十年饮冰，难凉热血。」</div>
+    <p class="hero-sub">致全体饮冰室群友：从宿舍空调与闲鱼单 U，到黑神话、职场摸鱼与迎入首位 AI 群友「哈基米」。这是一份用 87 万条真实聊天记录写成的十年群史纪念册。</p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val" data-count="873361">0</div>
+        <div class="kpi-label">条有效群聊消息</div>
+        <div class="kpi-sub">存档起于 2018.10.31（已去重）</div>
+      </div>
+      <div class="kpi-card fire">
+        <div class="kpi-val" data-count="502" data-suffix="万字">0</div>
+        <div class="kpi-label">共同敲下的总字数</div>
+        <div class="kpi-sub">约等于 5.7 部《三体》全集</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" data-count="42568">0</div>
+        <div class="kpi-label">张群聊图片与斗图</div>
+        <div class="kpi-sub">另有 321 条群语音存档</div>
+      </div>
+      <div class="kpi-card fire">
+        <div class="kpi-val" data-count="1210" data-suffix="天">0</div>
+        <div class="kpi-label">连续不断更纪录</div>
+        <div class="kpi-sub">2023.09.10 至今每天亮灯</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#members" class="btn btn-primary">🪪 领取我的十年个人战报卡</a>
+      <a href="#pulse" class="btn btn-ghost">📊 浏览十年全景数据 ↓</a>
+    </div>
+  </section>
+
+  <!-- CHAPTER 1: PULSE -->
+  <section id="pulse" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">CHAPTER 01 · DATA PANORAMA</div>
+      <h2 class="sec-title">十年脉搏：87 万条消息里的时间轨迹</h2>
+      <p class="sec-desc">2023 年轰出 148,715 条登顶历史巅峰；近两年节奏沉淀，但单条平均字数从 5.0 字一路升至 6.9 字——我们聊得更深、更稳，而且 2024–2026 连续三年 365 天全勤无休。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📈 饮冰室活跃走势</div>
+        <div class="seg-tabs" id="pulseTabs">
+          <button class="seg-tab active" data-mode="yearly">按年总览 (2018–2026)</button>
+          <button class="seg-tab" data-mode="monthly">99 个月精细脉搏</button>
+        </div>
+      </div>
+      <div class="chart-wrap" id="pulseChartWrap">
+        <div class="chart-tip" id="pulseTip"></div>
+        <div id="pulseChart"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">⏰ 24 小时群聊生物钟</div>
+          <span style="font-size:12px;color:var(--dim)">摸鱼带(9-18) · 开黑档(19-24) · 修仙区(0-5)</span>
+        </div>
+        <div class="chart-wrap" id="hourChartWrap">
+          <div class="chart-tip" id="hourTip"></div>
+          <div id="hourChart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">📅 周一至周日活跃分布</div>
+          <span style="font-size:12px;color:var(--fire)">实锤：工作日下午摸鱼比周末更猛</span>
+        </div>
+        <div class="chart-wrap" id="weekChartWrap">
+          <div class="chart-tip" id="weekTip"></div>
+          <div id="weekChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🎮 游戏编年史 & 🌱 人生进化双轨</div>
+        <div class="seg-tabs" id="themeTabs">
+          <button class="seg-tab active" data-mode="life">人生话题变迁</button>
+          <button class="seg-tab" data-mode="games">游戏热度变迁</button>
+        </div>
+      </div>
+      <p id="themeNote" style="font-size:13px;color:var(--muted);margin-bottom:12px">点击下方图例可单独高亮某条曲线：看「校园与毕业」悄然退场，「打工人与职场」「车房成家」「理财股市」「AI新纪元」如何接棒登场。</p>
+      <div class="chart-wrap" id="themeChartWrap">
+        <div class="chart-tip" id="themeTip"></div>
+        <div id="themeChart"></div>
+      </div>
+      <div class="legend-row" id="themeLegend"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2: CHRONICLE -->
+  <section id="chronicle" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">CHAPTER 02 · CHRONICLE 2017–2027</div>
+      <h2 class="sec-title">九载大事记：饮冰室编年史</h2>
+      <p class="sec-desc">每一年的峰值日、热词与集体记忆，都是大家真实敲下来的青春坐标。</p>
+    </div>
+    <div class="timeline" id="timelineList"></div>
+  </section>
+
+  <!-- CHAPTER 3: NYE & MEMES -->
+  <section id="memes" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">CHAPTER 03 · MEMORIES & MEMES</div>
+      <h2 class="sec-title">跨年零点实录、复读机殿堂与名片博物馆</h2>
+      <p class="sec-desc">有些祝福每年 00:00 准时响起；有些抽象群名片和魔幻复读，十年后再看依然笑到捶桌。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🎆 饮冰室七载跨年零点时间胶囊</div>
+        <div class="seg-tabs" id="nyeTabs"></div>
+      </div>
+      <div class="qq-box">
+        <div class="qq-bar">
+          <span><b>饮冰室</b> <span style="color:var(--dim);margin-left:6px" id="nyeSubtitle"></span></span>
+          <span style="color:var(--ice2);font-size:12px" id="nyeYearBadge"></span>
+        </div>
+        <div class="qq-body" id="nyeBody"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🦜 复读机名人堂 TOP 10</div>
+          <span style="font-size:12px;color:var(--dim)">人类本质实录</span>
+        </div>
+        <div id="repeatList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🏛️ 群名片抽象博物馆</div>
+          <div class="seg-tabs" id="museumTabs"></div>
+        </div>
+        <p style="font-size:13px;color:var(--muted)">饮冰室群友在名片创作上的文学造诣，足以单独申请非物质文化遗产：</p>
+        <div class="nick-wall" id="nickWall"></div>
+        <div style="margin-top:20px;padding:14px;border-radius:12px;background:rgba(232,121,249,0.08);border:1px solid rgba(232,121,249,0.3)">
+          <div style="font-size:13px;font-weight:700;color:#f0abfc;margin-bottom:4px">🤖 2026 年底赛博新彩蛋：AI 群友「哈基米」降临</div>
+          <div style="font-size:12.5px;color:#e2e8f0">2026 年 12 月 2 日 23:24 正式加入饮冰室！短短 30 天内输出 <b style="color:#f0abfc">1,262 条 / 47,508 字</b>，被群友疯狂 @ 了 <b style="color:#f0abfc">684 次</b>——能联网查 R6 赛季更新、算 TikTok 推广费、陪聊接梗，成了饮冰室迈入第二个十年的首位硅基成员！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4: AWARDS & PAIRS -->
+  <section id="awards" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">CHAPTER 04 · HALL OF FAME</div>
+      <h2 class="sec-title">饮冰室十年风云颁奖典礼</h2>
+      <p class="sec-desc">16 项硬核与爆笑并存的十年大奖（点击任意奖杯可直接查看对应群友的专属个人战报卡！），以及全群最铁的 10 组神仙搭子。</p>
+    </div>
+    <div class="grid-4" id="awardsGrid" style="margin-bottom:22px"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🤝 十年神仙搭子榜 TOP 10</div>
+        <span style="font-size:12px;color:var(--dim)">统计口径：45 秒内高频互相接话 / 捧哏 / 互怼次数</span>
+      </div>
+      <div id="pairsList"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5: PERSONAL REPORT CARD -->
+  <section id="members" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">CHAPTER 05 · YOUR PERSONAL CARD</div>
+      <h2 class="sec-title">群成员专属「十年个人战报卡」</h2>
+      <p class="sec-desc">点选你的群内代号，查看十年专属数据、作息指纹、最铁搭子与名片博物展，还能一键生成高清竖版战报海报发回群里！</p>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+      <input type="text" id="memberSearch" class="member-search" placeholder="🔍 搜索群友代号或名片（如：眼镜 / 盛江 / 香菜）..." />
+      <span style="font-size:12px;color:var(--dim)">共收录 22 位核心群友（按十年发言量排序，全脱敏）</span>
+    </div>
+    <div class="member-pills" id="memberPills"></div>
+
+    <div class="profile-card" id="profileCard"></div>
+  </section>
+
+  <!-- CHAPTER 6: QUIZ -->
+  <section id="quiz" class="reveal">
+    <div class="sec-head" style="text-align:center">
+      <div class="sec-eyebrow">CHAPTER 06 · SOUL TEST</div>
+      <h2 class="sec-title">十年饮冰灵魂默契大考</h2>
+      <p class="sec-desc" style="margin:0 auto">8 道全部来自真实群聊数据的硬核拷问，测测你的「饮冰室含冰量」有多少，做完可以一键复制成绩发群里 PK！</p>
+    </div>
+    <div class="card quiz-box" id="quizBox"></div>
+  </section>
+
+  <!-- OUTRO -->
+  <div class="outro reveal">
+    <h2>十年饮冰，难凉热血。</h2>
+    <p>2017 年的秋天，一群人敲开了「饮冰室」的门；2027 年的零点，屏幕那头依然亮着熟悉的「新年快乐」和「回来打游戏」。</p>
+    <p>这十年里，我们一起从宿舍空调聊到显卡硬件，从挂科答辩聊到上班摸鱼，从吃鸡、R6、APEX 聊到黑神话和 AI。人会散落去往不同的城市、换上不同的人生阶段，但只要打开这个群，点进那个黑盒语音频道，我们就还是十年前那群嘴硬心软、一点就着的少年。</p>
+    <p style="color:var(--fire);font-weight:700;font-size:17px;margin-top:16px">2017 → 2027，感谢每一位同行的饮冰室成员。<br/>下一个十年，继续上号！</p>
+  </div>
+
+  <div class="footnote">
+    数据说明：建群时间（2017-10-07）及群签名源自群档案元数据；聊天统计覆盖本地完整存档区间 2018-10-31 至 2027-01-01（共 2,985 天，活跃 2,780 天，已剔除系统消息与跨版本同秒重复记录 10,655 条）。<br/>
+    隐私保护：本纪念页 100% 离线自包含运行，仅汇总饮冰室群内公开消息，全员使用群内昵称/外号展示，不含任何真实姓名、QQ 号、私聊或敏感信息。
+  </div>
+</main>
+
+<!-- Poster Preview Modal -->
+<div class="modal" id="posterModal">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <b style="font-size:15px">🪪 十年专属战报海报</b>
+      <button class="seg-tab" onclick="closePoster()" style="font-size:14px">✕ 关闭</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:4px">手机端可长按图片保存，电脑端点击下方按钮一键下载 PNG 发群！</p>
+    <img id="posterImg" alt="个人十年战报海报" />
+    <div style="display:flex;gap:10px;justify-content:center">
+      <a id="posterDl" class="btn btn-primary" download="饮冰室十年战报.png" style="padding:9px 20px;font-size:13px">⬇️ 下载高清 PNG</a>
+      <button class="btn btn-ghost" onclick="closePoster()" style="padding:9px 18px;font-size:13px">返回页面</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"overview": {"groupName": "饮冰室", "motto": "十年饮冰，难凉热血。", "foundedDate": "2017-10-07", "foundedDays": 3373, "archiveStart": "2018-10-31", "archiveEnd": "2027-01-01", "archiveSpanDays": 2985, "activeDays": 2780, "maxStreak": 1210, "maxStreakRange": ["2023-09-10", "2027-01-01"], "humanMsgs": 873361, "dedupDropped": 10655, "totalChars": 5022184, "santiEquiv": 5.7, "honglouEquiv": 6.9, "imgRefsTotal": 42568, "voiceCount": 321, "activeMemberCount": 22, "aiFriend": {"alias": "哈基米", "join": "2026-12-02", "msgs": 1262, "chars": 47508, "atReceived": 684}}, "yearly": [{"year": 2018, "msgs": 8694, "chars": 47763, "avgLen": 5.5, "days": 61, "members": 19}, {"year": 2019, "msgs": 84133, "chars": 441286, "avgLen": 5.2, "days": 326, "members": 22}, {"year": 2020, "msgs": 113065, "chars": 576034, "avgLen": 5.1, "days": 316, "members": 23}, {"year": 2021, "msgs": 100596, "chars": 503629, "avgLen": 5.0, "days": 321, "members": 23}, {"year": 2022, "msgs": 127368, "chars": 696090, "avgLen": 5.5, "days": 354, "members": 24}, {"year": 2023, "msgs": 148715, "chars": 874276, "avgLen": 5.9, "days": 305, "members": 22}, {"year": 2024, "msgs": 111216, "chars": 672589, "avgLen": 6.0, "days": 366, "members": 26}, {"year": 2025, "msgs": 84075, "chars": 553771, "avgLen": 6.6, "days": 365, "members": 21}, {"year": 2026, "msgs": 95310, "chars": 655345, "avgLen": 6.9, "days": 365, "members": 22}], "y2027Day1": 189, "monthly": [{"ym": "2018-10", "msgs": 218}, {"ym": "2018-11", "msgs": 3665}, {"ym": "2018-12", "msgs": 4811}, {"ym": "2019-01", "msgs": 4316}, {"ym": "2019-02", "msgs": 3183}, {"ym": "2019-03", "msgs": 10073}, {"ym": "2019-04", "msgs": 10697}, {"ym": "2019-05", "msgs": 9679}, {"ym": "2019-06", "msgs": 8721}, {"ym": "2019-07", "msgs": 2537}, {"ym": "2019-08", "msgs": 3322}, {"ym": "2019-09", "msgs": 10182}, {"ym": "2019-10", "msgs": 10934}, {"ym": "2019-11", "msgs": 4716}, {"ym": "2019-12", "msgs": 5773}, {"ym": "2020-01", "msgs": 2106}, {"ym": "2020-02", "msgs": 4253}, {"ym": "2020-03", "msgs": 10182}, {"ym": "2020-04", "msgs": 6475}, {"ym": "2020-05", "msgs": 10264}, {"ym": "2020-06", "msgs": 6822}, {"ym": "2020-07", "msgs": 8541}, {"ym": "2020-08", "msgs": 12366}, {"ym": "2020-09", "msgs": 10649}, {"ym": "2020-10", "msgs": 10409}, {"ym": "2020-11", "msgs": 13801}, {"ym": "2020-12", "msgs": 17197}, {"ym": "2021-01", "msgs": 12109}, {"ym": "2021-02", "msgs": 2847}, {"ym": "2021-03", "msgs": 12317}, {"ym": "2021-04", "msgs": 10124}, {"ym": "2021-05", "msgs": 15581}, {"ym": "2021-06", "msgs": 7459}, {"ym": "2021-07", "msgs": 9686}, {"ym": "2021-08", "msgs": 6741}, {"ym": "2021-09", "msgs": 4937}, {"ym": "2021-10", "msgs": 7192}, {"ym": "2021-11", "msgs": 6456}, {"ym": "2021-12", "msgs": 5147}, {"ym": "2022-01", "msgs": 4221}, {"ym": "2022-02", "msgs": 4330}, {"ym": "2022-03", "msgs": 10663}, {"ym": "2022-04", "msgs": 13445}, {"ym": "2022-05", "msgs": 13412}, {"ym": "2022-06", "msgs": 15544}, {"ym": "2022-07", "msgs": 12170}, {"ym": "2022-08", "msgs": 9286}, {"ym": "2022-09", "msgs": 12083}, {"ym": "2022-10", "msgs": 8105}, {"ym": "2022-11", "msgs": 12621}, {"ym": "2022-12", "msgs": 11488}, {"ym": "2023-01", "msgs": 13059}, {"ym": "2023-02", "msgs": 25216}, {"ym": "2023-03", "msgs": 20945}, {"ym": "2023-04", "msgs": 16507}, {"ym": "2023-05", "msgs": 12222}, {"ym": "2023-06", "msgs": 16301}, {"ym": "2023-07", "msgs": 5634}, {"ym": "2023-09", "msgs": 7571}, {"ym": "2023-10", "msgs": 11907}, {"ym": "2023-11", "msgs": 10066}, {"ym": "2023-12", "msgs": 9287}, {"ym": "2024-01", "msgs": 7599}, {"ym": "2024-02", "msgs": 7207}, {"ym": "2024-03", "msgs": 9965}, {"ym": "2024-04", "msgs": 7859}, {"ym": "2024-05", "msgs": 8071}, {"ym": "2024-06", "msgs": 11208}, {"ym": "2024-07", "msgs": 11808}, {"ym": "2024-08", "msgs": 12505}, {"ym": "2024-09", "msgs": 6392}, {"ym": "2024-10", "msgs": 8923}, {"ym": "2024-11", "msgs": 9416}, {"ym": "2024-12", "msgs": 10263}, {"ym": "2025-01", "msgs": 7959}, {"ym": "2025-02", "msgs": 5049}, {"ym": "2025-03", "msgs": 4958}, {"ym": "2025-04", "msgs": 5086}, {"ym": "2025-05", "msgs": 7779}, {"ym": "2025-06", "msgs": 7473}, {"ym": "2025-07", "msgs": 8313}, {"ym": "2025-08", "msgs": 5904}, {"ym": "2025-09", "msgs": 6133}, {"ym": "2025-10", "msgs": 5789}, {"ym": "2025-11", "msgs": 8441}, {"ym": "2025-12", "msgs": 11191}, {"ym": "2026-01", "msgs": 11192}, {"ym": "2026-02", "msgs": 8037}, {"ym": "2026-03", "msgs": 10467}, {"ym": "2026-04", "msgs": 7662}, {"ym": "2026-05", "msgs": 7787}, {"ym": "2026-06", "msgs": 5190}, {"ym": "2026-07", "msgs": 5144}, {"ym": "2026-08", "msgs": 6996}, {"ym": "2026-09", "msgs": 8689}, {"ym": "2026-10", "msgs": 9502}, {"ym": "2026-11", "msgs": 6219}, {"ym": "2026-12", "msgs": 8425}], "hourly": [41291, 27272, 17047, 6269, 2037, 697, 608, 2149, 9510, 27577, 38440, 46268, 35804, 37617, 51499, 61760, 70244, 71194, 64785, 61405, 56321, 49242, 46907, 47418], "weekday": [128030, 132535, 132771, 135804, 141730, 105689, 96802], "games": {"years": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "series": {"Steam/主机联机": [69, 451, 858, 326, 976, 718, 585, 460, 332], "APEX": [0, 185, 148, 269, 37, 22, 10, 1, 3], "彩虹六号 R6": [15, 134, 185, 180, 116, 73, 59, 76, 182], "FPS / 战地 / 吃鸡": [38, 294, 220, 294, 189, 162, 210, 185, 70], "怪物猎人": [7, 114, 74, 41, 186, 41, 112, 58, 45], "英雄联盟 LOL": [5, 46, 77, 88, 159, 78, 69, 53, 45], "二次元 / 抽卡": [0, 0, 20, 10, 67, 140, 130, 104, 70], "黑神话：悟空": [4, 0, 11, 0, 3, 3, 254, 20, 41]}}, "life": {"years": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "series": {"校园与毕业": [40, 593, 647, 456, 543, 467, 177, 183, 79], "打工人与职场": [36, 225, 768, 861, 1751, 1926, 1388, 1205, 1458], "数码与硬件": [49, 371, 655, 605, 1389, 1307, 899, 1009, 539], "车房与成家": [8, 56, 148, 119, 167, 490, 292, 204, 252], "健康与养生": [3, 123, 157, 103, 378, 287, 97, 74, 151], "理财与股市": [1, 41, 71, 61, 63, 49, 128, 61, 163], "AI 新纪元": [0, 0, 0, 2, 0, 2, 10, 32, 259]}}, "topPairs": [{"a": "眼镜", "aAv": "👓", "b": "眠眠冰", "bAv": "🍧", "count": 27435}, {"a": "盛江", "aAv": "🍊", "b": "眼镜", "bAv": "👓", "count": 23538}, {"a": "彪气盛", "aAv": "📢", "b": "眼镜", "bAv": "👓", "count": 21583}, {"a": "眼镜", "aAv": "👓", "b": "小楠", "bAv": "🌶️", "count": 16538}, {"a": "不加香菜", "aAv": "🍟", "b": "眼镜", "bAv": "👓", "count": 12855}, {"a": "眼镜", "aAv": "👓", "b": "添腹一饼", "bAv": "🥞", "count": 11891}, {"a": "盛江", "aAv": "🍊", "b": "眠眠冰", "bAv": "🍧", "count": 11578}, {"a": "添腹一饼", "aAv": "🥞", "b": "眠眠冰", "bAv": "🍧", "count": 9468}, {"a": "Van派尔", "aAv": "🦇", "b": "眼镜", "bAv": "👓", "count": 9097}, {"a": "盛江", "aAv": "🍊", "b": "添腹一饼", "bAv": "🥞", "count": 7958}], "topRepeats": [{"count": 10, "people": 5, "ts": "2021-04-19 16:11:21", "text": "暖心"}, {"count": 9, "people": 9, "ts": "2026-01-01 00:00:29", "text": "新年快乐"}, {"count": 9, "people": 8, "ts": "2022-08-11 09:12:08", "text": "睡了"}, {"count": 9, "people": 7, "ts": "2021-07-15 20:31:03", "text": "是啊"}, {"count": 9, "people": 5, "ts": "2020-12-28 10:16:47", "text": "你们都不上班 不上课的吗"}, {"count": 8, "people": 8, "ts": "2020-05-13 10:51:05", "text": "卸载"}, {"count": 8, "people": 8, "ts": "2020-08-31 12:39:48", "text": "开封菜开封菜"}, {"count": 8, "people": 8, "ts": "2021-04-01 12:27:32", "text": "整"}, {"count": 8, "people": 8, "ts": "2022-10-06 23:07:22", "text": "您完全不运动是吗"}, {"count": 8, "people": 8, "ts": "2022-12-12 18:26:42", "text": "羡慕有班上的"}, {"count": 8, "people": 7, "ts": "2021-07-11 17:29:20", "text": "爬"}, {"count": 8, "people": 7, "ts": "2022-05-02 17:12:47", "text": "来了"}], "members": [{"rank": 1, "key": "m01", "alias": "眼镜", "card": "▓╄→獨﹄無ニ★（ALM）", "title": "被小楠框了", "join": "2017-10-10", "color": "#38bdf8", "avatar": "👓", "msgs": 220793, "sharePct": 25.28, "chars": 1269858, "avgLen": 5.8, "activeDays": 2773, "years": [3120, 29645, 35432, 25951, 32121, 31644, 20537, 19855, 22464], "peakYear": 2020, "peakYearCnt": 35432, "peakDay": "2020-03-20", "peakDayCnt": 446, "peakHour": 17, "hours": [11139, 7551, 5601, 2297, 769, 197, 65, 256, 2213, 5623, 7448, 8962, 8178, 8531, 12822, 15118, 17602, 18182, 17217, 16923, 15069, 13263, 12720, 13047], "nightPct": 12.4, "nightCnt": 27357, "workPct": 37.1, "workCnt": 81886, "imgs": 12072, "repeats": 10981, "shCnt": 1112, "hahaCnt": 627, "atReceived": 11037, "atGiven": 8920, "nickCount": 65, "nickSamples": ["▓╄→獨﹄無ニ★（ALM）", "眼镜", "被小楠框了", "镜羊羊", "扎古扎古", "古拉格VIP中P", "洗脚水代言人眼镜", "当代怒怒大学生"], "games": [["Steam/主机联机", 1301], ["FPS / 战地 / 吃鸡", 398], ["怪物猎人", 216], ["彩虹六号 R6", 181]], "phrases": [["确实", 465], ["来了", 438], ["遗憾", 343], ["sh", 308], ["收到", 295], ["哈哈", 286]], "partners": [{"alias": "眠眠冰", "avatar": "🍧", "count": 27435}, {"alias": "盛江", "avatar": "🍊", "count": 23538}, {"alias": "彪气盛", "avatar": "📢", "count": 21583}], "latestNight": {"ts": "2019-09-02 05:58:48", "text": "估计是两个演戏"}, "badge": "饮冰室十年总司令", "tags": ["25.3% 断层霸榜", "12,072张斗图宗师", "10,638次复读战神"], "bio": "一个人扛起全群四分之一的聊天输出！2,773 天近乎全年无休在线，12,072 张图、1,112 次摇人上号、10,638 次复读接龙全线霸榜，更是全群所有人的 Top 1 捧哏搭子。名片从「眼镜」「镜羊羊」一路演化到「被小楠框了」和火星文 ALM——铁打的饮冰室，永远在线的眼镜。"}, {"rank": 2, "key": "m02", "alias": "眠眠冰", "card": "AAA眠眠冰（警惕消费陷阱）", "title": "小冰同学", "join": "2017-10-08", "color": "#818cf8", "avatar": "🍧", "msgs": 135664, "sharePct": 15.53, "chars": 738300, "avgLen": 5.4, "activeDays": 2492, "years": [832, 7231, 10698, 8741, 19748, 25935, 25255, 18920, 18279], "peakYear": 2023, "peakYearCnt": 25935, "peakDay": "2025-12-19", "peakDayCnt": 642, "peakHour": 17, "hours": [6831, 4752, 3038, 1116, 317, 112, 90, 359, 1245, 5247, 7068, 8128, 6281, 5738, 8597, 9733, 9985, 10292, 9148, 8953, 8498, 6519, 6359, 7258], "nightPct": 11.8, "nightCnt": 16054, "workPct": 44.8, "workCnt": 60782, "imgs": 8250, "repeats": 2348, "shCnt": 569, "hahaCnt": 309, "atReceived": 9104, "atGiven": 10032, "nickCount": 27, "nickSamples": ["AAA眠眠冰（警惕消费陷阱）", "眠眠冰（拒绝消费陷阱）", "眠眠冰（警惕消费陷阱）", "次时代好物小助手", "绵绵冰啊", "绵绵冰", "云罢工", "禁止叼杠顾客"], "games": [["Steam/主机联机", 552], ["FPS / 战地 / 吃鸡", 190], ["彩虹六号 R6", 141], ["APEX", 86]], "phrases": [["遗憾", 300], ["是啊", 199], ["人呢", 171], ["是的", 168], ["哈哈", 142], ["啊？", 122]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 27435}, {"alias": "盛江", "avatar": "🍊", "count": 11578}, {"alias": "添腹一饼", "avatar": "🥞", "count": 9468}], "latestNight": {"ts": "2021-08-03 05:57:19", "text": "然后去找地方嫖战地5"}, "badge": "饮冰室建群元老 · 防诈警长", "tags": ["13.5万条二号引擎", "警惕消费陷阱", "好价雷达"], "bio": "2017 年 10 月建群元老之一，全群总输出榜眼！十年来一边把群名片从「次时代好物小助手」刻进「AAA眠眠冰（警惕消费陷阱）」的 DNA，一边嘴上说着「遗憾」和「人呢」，身体却很诚实地和眼镜贡献了全群第一高甜互动（27,435 次接话）。"}, {"rank": 3, "key": "m03", "alias": "盛江", "card": "Mr.shengjiang", "title": "钱多不差这点", "join": "2017-10-08", "color": "#fb923c", "avatar": "🍊", "msgs": 104121, "sharePct": 11.92, "chars": 757026, "avgLen": 7.3, "activeDays": 2688, "years": [162, 8821, 10143, 7897, 14559, 22627, 11105, 10087, 18690], "peakYear": 2023, "peakYearCnt": 22627, "peakDay": "2023-02-14", "peakDayCnt": 363, "peakHour": 17, "hours": [4433, 3470, 2288, 986, 297, 96, 67, 224, 1115, 3570, 5094, 6695, 3945, 4560, 6157, 7620, 9121, 9249, 6924, 6226, 6217, 5532, 5337, 4898], "nightPct": 11.0, "nightCnt": 11474, "workPct": 45.1, "workCnt": 46958, "imgs": 4238, "repeats": 4041, "shCnt": 609, "hahaCnt": 354, "atReceived": 11041, "atGiven": 18460, "nickCount": 76, "nickSamples": ["Mr.shengjiang", "盛江", "社畜阿江", "橙色大魔王", "新晋社畜阿江", "次时代饮茶社畜", "破碎美国连接员", "次时代摸鱼社畜🦖"], "games": [["Steam/主机联机", 1097], ["APEX", 170], ["FPS / 战地 / 吃鸡", 169], ["彩虹六号 R6", 131]], "phrases": [["确实", 375], ["是啊", 165], ["上号", 118], ["哈哈", 118], ["好！", 105], ["好好好", 75]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 23538}, {"alias": "眠眠冰", "avatar": "🍧", "count": 11578}, {"alias": "添腹一饼", "avatar": "🥞", "count": 7958}], "latestNight": {"ts": "2025-03-09 05:55:17", "text": "一个没忍住 硬是看到主角庆功宴才结束"}, "badge": "十年小作文宗师 · 被@总冠军", "tags": ["均长 7.3字第一", "11,041次被@", "7年跨年守岁人"], "bio": "不仅以 10.4 万条稳居三甲，更以 7.3 字的超高字均含金量与 76 个神级群名片（社畜阿江、橙色大魔王、破碎美国连接员…）封神！还以 4 次微弱优势险胜眼镜拿下全群「被 @ 总冠军」，并且连续多年在 00:00 零点第一时间送出新年快乐。"}, {"rank": 4, "key": "m04", "alias": "彪气盛", "card": "彪气盛📢", "title": "西方媒体", "join": "2018-08-16", "color": "#f472b6", "avatar": "📢", "msgs": 70169, "sharePct": 8.03, "chars": 309493, "avgLen": 4.4, "activeDays": 2063, "years": [1491, 9718, 14882, 14993, 15387, 11739, 1417, 415, 127], "peakYear": 2022, "peakYearCnt": 15387, "peakDay": "2022-11-25", "peakDayCnt": 280, "peakHour": 18, "hours": [3485, 2154, 1076, 156, 27, 9, 62, 150, 633, 1276, 2036, 3105, 3872, 3999, 4217, 4377, 4973, 5574, 5995, 5623, 4793, 4308, 4394, 3875], "nightPct": 9.8, "nightCnt": 6898, "workPct": 36.1, "workCnt": 25341, "imgs": 3673, "repeats": 6068, "shCnt": 291, "hahaCnt": 564, "atReceived": 1684, "atGiven": 765, "nickCount": 66, "nickSamples": ["彪气盛📢", "彪坏坏📢", "ccl13", "LLnT(。・`ω´・) 📢", "可爱超载📢", "套娃📢", "彪彪📢", "次时代懒懒大学生📢"], "games": [["Steam/主机联机", 280], ["FPS / 战地 / 吃鸡", 101], ["彩虹六号 R6", 89], ["怪物猎人", 62]], "phrases": [["哈哈", 423], ["送我", 235], ["哇哦", 112], ["遗憾", 87], ["不知道", 84], ["sh", 73]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 21583}, {"alias": "眠眠冰", "avatar": "🍧", "count": 6837}, {"alias": "小楠", "avatar": "🌶️", "count": 4611}], "latestNight": {"ts": "2021-09-10 05:34:28", "text": "保时捷那个"}, "badge": "黄金时代整活大师", "tags": ["66个整活名片", "230次「送我」", "金句制造机"], "bio": "2019–2023 饮冰室黄金时代的绝对笑点发动机！7 万余条消息里诞生了无数神金名句（「女人只会影响拔串串的速度」「再见了所有的答辩，新的依托来了」），靠着一口一个「哈哈」和 230 次真诚的「送我」，在全群留下了永远鲜活的快乐切片。"}, {"rank": 5, "key": "m05", "alias": "小楠", "card": "我么怎不是伤生人", "title": "搬屎大王", "join": "2017-10-08", "color": "#34d399", "avatar": "🌶️", "msgs": 62387, "sharePct": 7.14, "chars": 356701, "avgLen": 5.7, "activeDays": 2678, "years": [566, 6553, 8217, 9397, 9948, 7905, 10095, 6275, 3431], "peakYear": 2024, "peakYearCnt": 10095, "peakDay": "2024-03-18", "peakDayCnt": 203, "peakHour": 16, "hours": [2991, 1984, 1180, 570, 176, 49, 38, 103, 1054, 2127, 3001, 3218, 2175, 3052, 3764, 4340, 5313, 4517, 4528, 4457, 3973, 3443, 3174, 3160], "nightPct": 11.1, "nightCnt": 6901, "workPct": 41.6, "workCnt": 25940, "imgs": 2312, "repeats": 1530, "shCnt": 572, "hahaCnt": 486, "atReceived": 6557, "atGiven": 2795, "nickCount": 64, "nickSamples": ["我么怎不是伤生人", "我不是仿生人", "楠公", "新年没发大财", "BZ型仿生人小楠", "金霸王", "怒怒怒2000", "新年发大财"], "games": [["Steam/主机联机", 245], ["FPS / 战地 / 吃鸡", 183], ["彩虹六号 R6", 82], ["APEX", 52]], "phrases": [["哈哈", 299], ["sh", 265], ["是啊", 213], ["来了", 104], ["玩什么", 102], ["人呢", 99]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 16538}, {"alias": "眠眠冰", "avatar": "🍧", "count": 6013}, {"alias": "彪气盛", "avatar": "📢", "count": 4611}], "latestNight": {"ts": "2021-02-23 05:59:59", "text": "混搭不错"}, "badge": "仿生人传奇 · 梗宇宙原点", "tags": ["2,678天常青树", "64个抽象名片", "互害宇宙核心"], "bio": "2017 年建群元老，活跃 2,678 天稳如老狗！从「我不是仿生人」「我么怎不是伤生人」到「干锅汪汪队68一斤」「新年没发大财」，他是饮冰室名片互害宇宙的终极源头——连眼镜的群头衔至今都挂着「被小楠框了」。"}, {"rank": 6, "key": "m06", "alias": "添腹一饼", "card": "添腹一饼", "title": "红警老人", "join": "2017-10-13", "color": "#facc15", "avatar": "🥞", "msgs": 55551, "sharePct": 6.36, "chars": 334573, "avgLen": 6.0, "activeDays": 2500, "years": [304, 4069, 2438, 1413, 3951, 12701, 11733, 6778, 12161], "peakYear": 2023, "peakYearCnt": 12701, "peakDay": "2023-02-14", "peakDayCnt": 223, "peakHour": 16, "hours": [1858, 622, 261, 74, 11, 35, 72, 406, 896, 2944, 3941, 3873, 1235, 2160, 3491, 4564, 5314, 5111, 3904, 2789, 2632, 3186, 3148, 3024], "nightPct": 5.1, "nightCnt": 2826, "workPct": 51.4, "workCnt": 28580, "imgs": 2069, "repeats": 1075, "shCnt": 115, "hahaCnt": 23, "atReceived": 8831, "atGiven": 11632, "nickCount": 18, "nickSamples": ["添腹一饼", "辐射工兵会梦到法国巨炮吗", "KID", "基德", "念完经打和尚 报完账骂会计", "有人打红警吗"], "games": [["Steam/主机联机", 126], ["彩虹六号 R6", 99], ["FPS / 战地 / 吃鸡", 83], ["英雄联盟 LOL", 41]], "phrases": [["彳亍", 194], ["确实", 122], ["是的", 117], ["为啥", 112], ["遗憾", 111], ["这样", 105]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 11891}, {"alias": "眠眠冰", "avatar": "🍧", "count": 9468}, {"alias": "盛江", "avatar": "🍊", "count": 7958}], "latestNight": {"ts": "2024-05-02 05:59:29", "text": "所以越整越回去"}, "badge": "摸鱼精算师 · 红警老人", "tags": ["工作日摸鱼 51.4%", "8,831次被@", "「彳亍」代言人"], "bio": "2017 元老级核心成员，2023 年起火力全面爆发！超过一半的发言精准落在工作日 9–18 点，用 194 次标志性「彳亍」和满屏「为啥」「多少钱」稳定输出高信息密度暴言；名片「辐射工兵会梦到法国巨炮吗」「念完经打和尚 报完账骂会计」堪称群史名片文学巅峰。"}, {"rank": 7, "key": "m07", "alias": "不加香菜", "card": "不加香菜", "title": "EDS", "join": "2021-04-28", "color": "#4ade80", "avatar": "🍟", "msgs": 47609, "sharePct": 5.45, "chars": 287373, "avgLen": 6.0, "activeDays": 1880, "years": [0, 0, 0, 2293, 7599, 11767, 7253, 7898, 10742], "peakYear": 2023, "peakYearCnt": 11767, "peakDay": "2024-08-20", "peakDayCnt": 196, "peakHour": 16, "hours": [2537, 1450, 792, 227, 43, 20, 24, 70, 423, 1265, 1839, 2680, 2150, 1637, 2544, 3572, 4546, 4230, 3671, 3605, 2802, 2115, 2383, 2984], "nightPct": 10.6, "nightCnt": 5049, "workPct": 41.1, "workCnt": 19546, "imgs": 2002, "repeats": 462, "shCnt": 79, "hahaCnt": 54, "atReceived": 4011, "atGiven": 4073, "nickCount": 16, "nickSamples": ["不加香菜", "被香菜害了", "怎么要考试的", "被眼镜害了", "怎么有课的", "被眼镜框了", "简单色彩", "被gai溜子框了"], "games": [["Steam/主机联机", 235], ["怪物猎人", 98], ["英雄联盟 LOL", 84], ["二次元 / 抽卡", 74]], "phrases": [["吃什么", 86], ["确实", 64], ["来了", 55], ["哇哦", 53], ["wsm", 37], ["不是", 36]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 12855}, {"alias": "眠眠冰", "avatar": "🍧", "count": 6283}, {"alias": "盛江", "avatar": "🍊", "count": 5311}], "latestNight": {"ts": "2021-08-30 05:51:45", "text": "7点还得送我妹去报名"}, "badge": "最强空降新王 · 干饭拷问官", "tags": ["2021空降杀进Top7", "86次「吃什么」", "AI前沿玩家"], "bio": "2021 年才加入饮冰室，却硬生生干出 4.76 万条杀入历史前七！十年如一日关心全群最宏大的哲学命题——「吃什么」（高居个人口头禅第一名），也是 2027 年元旦零点刚过四分钟就 @ 全员回来打游戏的真·热爱担当。"}, {"rank": 8, "key": "m08", "alias": "高贵唐犬", "card": "高贵唐犬", "title": "狗哥", "join": "2017-10-13", "color": "#c084fc", "avatar": "🐕", "msgs": 25635, "sharePct": 2.94, "chars": 171664, "avgLen": 6.7, "activeDays": 1809, "years": [491, 3237, 420, 464, 2642, 6109, 4191, 5033, 3046], "peakYear": 2023, "peakYearCnt": 6109, "peakDay": "2023-10-13", "peakDayCnt": 281, "peakHour": 11, "hours": [1760, 988, 295, 102, 35, 0, 0, 17, 246, 1178, 1791, 2159, 921, 977, 1181, 2051, 2045, 2002, 1643, 1299, 1146, 1060, 975, 1764], "nightPct": 12.4, "nightCnt": 3180, "workPct": 47.3, "workCnt": 12127, "imgs": 928, "repeats": 387, "shCnt": 24, "hahaCnt": 21, "atReceived": 1620, "atGiven": 388, "nickCount": 2, "nickSamples": ["高贵唐犬"], "games": [["Steam/主机联机", 273], ["怪物猎人", 112], ["FPS / 战地 / 吃鸡", 58], ["彩虹六号 R6", 48]], "phrases": [["确实", 32], ["可以", 25], ["卧槽", 22], ["没有", 21], ["好爽", 21], ["牛的", 20]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 7492}, {"alias": "盛江", "avatar": "🍊", "count": 2263}, {"alias": "眠眠冰", "avatar": "🍧", "count": 1405}], "latestNight": {"ts": "2019-02-16 04:38:20", "text": "实在睡不着的话"}, "badge": "主机怪猎鉴赏家", "tags": ["XGP / Boss专家", "夜猫 12.4%", "高浓度输出"], "bio": "2017 元老「狗哥」，十年来名片稳如泰山从未乱改，聊起怪猎、XGP、主机 Demo 和 Boss 机制却永远专业且带感。一句「我的建议是」「好爽」「牛的」，让无数群友在深夜默默打开了 Steam 购物车。"}, {"rank": 9, "key": "m09", "alias": "作死", "card": "广告位招租", "title": "作死", "join": "2017-10-09", "color": "#f87171", "avatar": "🎯", "msgs": 25526, "sharePct": 2.92, "chars": 123105, "avgLen": 4.8, "activeDays": 1982, "years": [220, 1415, 5016, 3078, 4707, 2279, 6732, 1700, 379], "peakYear": 2024, "peakYearCnt": 6732, "peakDay": "2024-08-20", "peakDayCnt": 324, "peakHour": 19, "hours": [1314, 779, 262, 35, 20, 5, 3, 50, 171, 581, 897, 1197, 1160, 1314, 1222, 1410, 1594, 1832, 1996, 2639, 2370, 1781, 1688, 1206], "nightPct": 9.4, "nightCnt": 2410, "workPct": 32.2, "workCnt": 8231, "imgs": 1617, "repeats": 1581, "shCnt": 127, "hahaCnt": 133, "atReceived": 787, "atGiven": 747, "nickCount": 54, "nickSamples": ["广告位招租", "r6魔怔人", "作死", "抖音哥的小弟", "廉价劳动力", "我没有钱，给点给点", "布 里 奇 船 长", "咕噜咕噜咕噜"], "games": [["Steam/主机联机", 136], ["彩虹六号 R6", 97], ["黑神话：悟空", 93], ["FPS / 战地 / 吃鸡", 34]], "phrases": [["哇哦", 60], ["来了", 54], ["呜呜呜", 53], ["哈哈", 49], ["送我", 44], ["好玩", 40]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 5297}, {"alias": "眠眠冰", "avatar": "🍧", "count": 1541}, {"alias": "彪气盛", "avatar": "📢", "count": 1447}], "latestNight": {"ts": "2024-10-06 05:04:38", "text": "多输就会了"}, "badge": "彩六执念者 · 跨年抢沙发王", "tags": ["连续3年00:00首杀", "54个名片", "黑神话冲锋手"], "bio": "2017 元老，名片曾高悬「r6魔怔人」，如今佛系挂起「广告位招租」。连续 2023、2024、2025 三年卡在 00:00:06–00:00:24 拿下全群第一声新年快乐！凌晨五点还在群里顿悟「多输就会了」，纯度 100% 硬核玩家。"}, {"rank": 10, "key": "m10", "alias": "Van派尔", "card": "奴役人类的邪恶Van派尔", "title": "话不能信", "join": "2019-06-06", "color": "#2dd4bf", "avatar": "🦇", "msgs": 24123, "sharePct": 2.76, "chars": 96204, "avgLen": 4.0, "activeDays": 2002, "years": [0, 3740, 6313, 5677, 3533, 2237, 1422, 558, 643], "peakYear": 2020, "peakYearCnt": 6313, "peakDay": "2020-05-13", "peakDayCnt": 123, "peakHour": 17, "hours": [1034, 721, 495, 234, 114, 60, 62, 116, 387, 618, 782, 966, 1076, 1038, 1323, 1266, 1605, 2049, 1919, 2000, 1933, 1664, 1350, 1311], "nightPct": 10.8, "nightCnt": 2598, "workPct": 33.0, "workCnt": 7956, "imgs": 1271, "repeats": 2247, "shCnt": 132, "hahaCnt": 117, "atReceived": 1565, "atGiven": 508, "nickCount": 17, "nickSamples": ["奴役人类的邪恶Van派尔", "量产型钙钙", "当代断网大学生", "你可少看点二次元吧", "What happened , Master Ma？"], "games": [["Steam/主机联机", 50], ["APEX", 50], ["怪物猎人", 34], ["FPS / 战地 / 吃鸡", 8]], "phrases": [["确实", 76], ["来了", 44], ["玩什么", 42], ["哎惹", 39], ["zzz", 33], ["醒了", 31]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 9097}, {"alias": "彪气盛", "avatar": "📢", "count": 3156}, {"alias": "盛江", "avatar": "🍊", "count": 2109}], "latestNight": {"ts": "2021-08-03 05:54:59", "text": "为什么不睡觉"}, "badge": "两千天老铁 · 作息播报员", "tags": ["活跃 2,002 天", "2,189次复读", "「醒了/zzz」"], "bio": "活跃突破 2,000 天大关的资深冰友！一边头顶「话不能信」和「奴役人类的邪恶Van派尔」，一边用「哎惹」「醒了」「zzz」「玩什么」精准打卡每一天的苏醒与犯困，复读机阵营绝对骨干。"}, {"rank": 11, "key": "m11", "alias": "植物", "card": "有人啊（第四声）6吗", "title": "城中薛之谦", "join": "2020-09-18", "color": "#a3e635", "avatar": "🌿", "msgs": 22933, "sharePct": 2.63, "chars": 107059, "avgLen": 4.7, "activeDays": 517, "years": [0, 0, 5413, 12541, 4683, 261, 33, 2, 0], "peakYear": 2021, "peakYearCnt": 12541, "peakDay": "2021-03-16", "peakDayCnt": 293, "peakHour": 20, "hours": [963, 960, 655, 169, 32, 47, 28, 52, 246, 627, 595, 1097, 1172, 726, 979, 1435, 1482, 1656, 1773, 1814, 1969, 1717, 1390, 1349], "nightPct": 12.1, "nightCnt": 2779, "workPct": 33.4, "workCnt": 7653, "imgs": 1795, "repeats": 683, "shCnt": 432, "hahaCnt": 128, "atReceived": 630, "atGiven": 343, "nickCount": 136, "nickSamples": ["有人啊（第四声）6吗", "植物植物植物植物植物植物植物植物植物", "有人r6吗", "学习中", "这里有个皮囊饭袋，等级三", "莉嘉❤️(。・`ω´・)📣"], "games": [["FPS / 战地 / 吃鸡", 127], ["APEX", 78], ["彩虹六号 R6", 73], ["Steam/主机联机", 66]], "phrases": [["sh", 229], ["上号", 65], ["送我", 55], ["来了", 52], ["哈哈", 51], ["好家伙", 51]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 4238}, {"alias": "彪气盛", "avatar": "📢", "count": 2649}, {"alias": "眠眠冰", "avatar": "🍧", "count": 1471}], "latestNight": {"ts": "2021-05-23 05:18:10", "text": "无人肯同我打游戏（sh）"}, "badge": "群史第一名片变脸宗师", "tags": ["136个历史名片!!", "432次上号引擎", "爆发型选手"], "bio": "短短 517 个活跃日狂轰 2.29 万条消息，并创下至今无人打破的群史神纪录——疯狂更换 136 个群名片！从「植物植物植物植物植物…」到「有人啊（第四声）6吗」，他是 2020–2022 喊出 432 次「sh / 上号」的最强开黑发动机。"}, {"rank": 12, "key": "m12", "alias": "粉红泥头车", "card": "粉红泥头车今天就是要创死你", "title": "🐰兔子", "join": "2019-03-07", "color": "#fb7185", "avatar": "🐰", "msgs": 15017, "sharePct": 1.72, "chars": 103693, "avgLen": 6.9, "activeDays": 1854, "years": [0, 1280, 3107, 1631, 2753, 1432, 1856, 1825, 1129], "peakYear": 2020, "peakYearCnt": 3107, "peakDay": "2022-07-07", "peakDayCnt": 128, "peakHour": 20, "hours": [270, 83, 45, 6, 18, 3, 13, 95, 213, 516, 782, 1055, 1026, 681, 965, 982, 1099, 1271, 1229, 965, 1327, 873, 900, 600], "nightPct": 2.8, "nightCnt": 422, "workPct": 42.7, "workCnt": 6418, "imgs": 316, "repeats": 836, "shCnt": 92, "hahaCnt": 15, "atReceived": 1555, "atGiven": 406, "nickCount": 27, "nickSamples": ["粉红泥头车今天就是要创死你", "橘垂耳", "即将被发配边疆的兔", "闪！电！行！者！", "上班等下班的兔", "看管人看管人", "无法串串即将被踢的兔", "求求各位设备大哥做个人吧"], "games": [["Steam/主机联机", 125], ["FPS / 战地 / 吃鸡", 52], ["英雄联盟 LOL", 24], ["黑神话：悟空", 18]], "phrases": [["哇哦", 36], ["sh", 28], ["nmd", 26], ["可以", 20], ["确实", 17], ["完了", 14]], "partners": [{"alias": "盛江", "avatar": "🍊", "count": 2657}, {"alias": "眼镜", "avatar": "👓", "count": 2558}, {"alias": "眠眠冰", "avatar": "🍧", "count": 1765}], "latestNight": {"ts": "2022-05-01 03:12:08", "text": "熬不住了，先溜睡觉"}, "badge": "健康作息之光 · 硬件极客", "tags": ["夜猫仅 2.8%", "ITX / AMD专家", "跨年全勤常客"], "bio": "在一群动辄通宵的饮冰室夜猫子里，保持着仅 2.8% 凌晨发言率的惊人健康作息！名片「粉红泥头车今天就是要创死你」凶猛无比，实则是懂 ITX、BIOS、AMD 的热心硬件大佬，每年零点几乎从不缺席新年祝福。"}, {"rank": 13, "key": "m13", "alias": "教主", "card": "群砖家", "title": "教主", "join": "2018-07-23", "color": "#60a5fa", "avatar": "👑", "msgs": 13540, "sharePct": 1.55, "chars": 78565, "avgLen": 5.8, "activeDays": 1029, "years": [662, 2168, 5230, 4075, 461, 747, 181, 2, 14], "peakYear": 2020, "peakYearCnt": 5230, "peakDay": "2020-03-17", "peakDayCnt": 172, "peakHour": 17, "hours": [731, 391, 308, 51, 11, 8, 4, 52, 205, 251, 449, 735, 812, 782, 802, 1029, 793, 1047, 928, 880, 893, 974, 870, 534], "nightPct": 11.0, "nightCnt": 1492, "workPct": 38.0, "workCnt": 5139, "imgs": 597, "repeats": 622, "shCnt": 204, "hahaCnt": 99, "atReceived": 441, "atGiven": 815, "nickCount": 57, "nickSamples": ["群砖家", "教主", "饮冰室二萌", "禁止禁止禁止套娃", "上班 上个屁班", "海豹突突队", "不会吧不会吧不会吧？？？", "禁止套娃"], "games": [["Steam/主机联机", 96], ["APEX", 35], ["FPS / 战地 / 吃鸡", 30], ["英雄联盟 LOL", 21]], "phrases": [["sh", 111], ["哈哈", 36], ["？？？", 32], ["懂了", 19], ["诶惹", 19], ["上号", 16]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 3288}, {"alias": "彪气盛", "avatar": "📢", "count": 1678}, {"alias": "植物", "avatar": "🌿", "count": 959}], "latestNight": {"ts": "2021-07-19 05:02:33", "text": "五点了睡不着"}, "badge": "饮冰室二萌 · 套娃终结者", "tags": ["57个历史名片", "204次摇人上号", "元老级玩家"], "bio": "2018 年入群的早期开黑铁血主力，曾立下「上班 上个屁班」「禁止禁止禁止套娃」等传世名片。虽然近年来深居简出化身「群砖家」，但当年在 YY 语音和群里留下的 1.35 万条笑声永远在线。"}, {"rank": 14, "key": "m14", "alias": "巧克力", "card": "巧克力", "title": "巧克力", "join": "2017-10-13", "color": "#d97706", "avatar": "🍫", "msgs": 12227, "sharePct": 1.4, "chars": 86452, "avgLen": 7.1, "activeDays": 908, "years": [1, 1356, 0, 20, 352, 3854, 2491, 2344, 1809], "peakYear": 2023, "peakYearCnt": 3854, "peakDay": "2023-02-03", "peakDayCnt": 244, "peakHour": 16, "hours": [182, 8, 2, 0, 1, 1, 5, 34, 80, 779, 1320, 915, 338, 757, 1322, 1498, 1829, 1090, 595, 312, 319, 344, 239, 257], "nightPct": 1.6, "nightCnt": 193, "workPct": 73.9, "workCnt": 9033, "imgs": 195, "repeats": 342, "shCnt": 30, "hahaCnt": 182, "atReceived": 1484, "atGiven": 1475, "nickCount": 4, "nickSamples": ["巧克力"], "games": [["Steam/主机联机", 63], ["FPS / 战地 / 吃鸡", 61], ["英雄联盟 LOL", 8], ["二次元 / 抽卡", 6]], "phrases": [["是的", 71], ["哈哈哈哈哈", 35], ["啊这", 32], ["卧槽", 22], ["哈哈哈哈", 22], ["没有", 22]], "partners": [{"alias": "眠眠冰", "avatar": "🍧", "count": 2639}, {"alias": "眼镜", "avatar": "👓", "count": 2051}, {"alias": "添腹一饼", "avatar": "🥞", "count": 1414}], "latestNight": null, "badge": "带薪摸鱼绝对天花板", "tags": ["工作日摸鱼 73.9%!!", "夜猫仅 1.6%", "2023王者归来"], "bio": "全群最传奇的作息大师：73.9% 的消息全部精准投放在工作日 9:00–18:00，凌晨 0–5 点发言低至 1.6%，真正践行「上班高强度水群，下班安心睡觉」！2023 年强势回归，一句「从早摸到晚，活丢给AI干」道尽打工人终极理想。"}, {"rank": 15, "key": "m15", "alias": "Mr.P", "card": "P", "title": "Mr.P", "join": "2018-03-15", "color": "#a78bfa", "avatar": "🅿️", "msgs": 11803, "sharePct": 1.35, "chars": 50623, "avgLen": 4.3, "activeDays": 1002, "years": [422, 663, 612, 857, 2484, 3906, 2740, 115, 4], "peakYear": 2023, "peakYearCnt": 3906, "peakDay": "2023-03-10", "peakDayCnt": 156, "peakHour": 17, "hours": [576, 573, 456, 99, 42, 22, 8, 42, 86, 317, 280, 325, 347, 388, 677, 774, 794, 1100, 1056, 754, 818, 789, 619, 861], "nightPct": 14.8, "nightCnt": 1746, "workPct": 34.8, "workCnt": 4105, "imgs": 322, "repeats": 251, "shCnt": 21, "hahaCnt": 41, "atReceived": 46, "atGiven": 116, "nickCount": 4, "nickSamples": ["P", "Mr.P"], "games": [["FPS / 战地 / 吃鸡", 31], ["Steam/主机联机", 25], ["怪物猎人", 11], ["二次元 / 抽卡", 10]], "phrases": [["这么牛", 164], ["确实", 124], ["可以", 30], ["不太行", 19], ["笑死了", 16], ["不懂", 14]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 2610}, {"alias": "眠眠冰", "avatar": "🍧", "count": 1019}, {"alias": "不加香菜", "avatar": "🍟", "count": 735}], "latestNight": {"ts": "2020-03-01 05:26:17", "text": "几点吃 我也想去"}, "badge": "深夜修仙战神 · 首席捧哏", "tags": ["夜猫 14.8% 核心第一", "164次「这么牛」", "凌晨约饭党"], "bio": "核心成员中夜猫子浓度断层第一（14.8% 消息发在凌晨 0–5 点），凌晨五点半还在群里问「几点吃 我也想去」！更以 164 次真诚的「这么牛」稳坐饮冰室情绪价值首席捧哏官宝座。"}, {"rank": 16, "key": "m16", "alias": "佛队", "card": "高速慈善家", "title": "饮冰妲己", "join": "2017-10-08", "color": "#fbbf24", "avatar": "🏎️", "msgs": 9133, "sharePct": 1.05, "chars": 53557, "avgLen": 5.9, "activeDays": 1289, "years": [2, 202, 663, 409, 457, 2513, 2278, 877, 1730], "peakYear": 2023, "peakYearCnt": 2513, "peakDay": "2025-01-03", "peakDayCnt": 115, "peakHour": 16, "hours": [376, 195, 51, 24, 7, 3, 13, 58, 111, 269, 466, 514, 397, 501, 481, 892, 990, 706, 660, 621, 477, 557, 375, 389], "nightPct": 7.1, "nightCnt": 653, "workPct": 45.1, "workCnt": 4115, "imgs": 269, "repeats": 601, "shCnt": 47, "hahaCnt": 20, "atReceived": 1631, "atGiven": 757, "nickCount": 5, "nickSamples": ["高速慈善家", "躲在幕后闷声发大财的佛队", "莱奥纳多 彦祖 佛队"], "games": [["二次元 / 抽卡", 60], ["FPS / 战地 / 吃鸡", 27], ["Steam/主机联机", 14], ["彩虹六号 R6", 7]], "phrases": [["啊？", 34], ["对啊", 23], ["是啊", 21], ["确实", 20], ["好好好", 16], ["怒了", 15]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 1773}, {"alias": "添腹一饼", "avatar": "🥞", "count": 852}, {"alias": "小楠", "avatar": "🌶️", "count": 705}], "latestNight": {"ts": "2024-08-08 05:23:46", "text": "上班了都"}, "badge": "高速慈善家 · 闷声发大财传说", "tags": ["2017建群元老", "1,289天陪伴", "「啊？」灵魂反问"], "bio": "2017 年建群第一批元老，头衔「饮冰妲己」，名片从「躲在幕后闷声发大财的佛队」进阶为「高速慈善家」。虽然言简意赅，但 2023 年后稳定活跃，一句淡淡的「啊？」「对啊」「怒了」自带气场。"}, {"rank": 17, "key": "m17", "alias": "口口仙", "card": "口口仙", "title": "阿仙", "join": "2017-10-08", "color": "#67e8f9", "avatar": "🌫️", "msgs": 7921, "sharePct": 0.91, "chars": 43543, "avgLen": 5.5, "activeDays": 812, "years": [224, 2560, 2084, 334, 1121, 710, 454, 251, 182], "peakYear": 2019, "peakYearCnt": 2560, "peakDay": "2019-04-23", "peakDayCnt": 135, "peakHour": 19, "hours": [343, 305, 136, 81, 81, 16, 19, 28, 77, 195, 228, 283, 290, 289, 400, 447, 528, 611, 772, 898, 541, 553, 409, 391], "nightPct": 11.9, "nightCnt": 946, "workPct": 32.2, "workCnt": 2553, "imgs": 152, "repeats": 224, "shCnt": 66, "hahaCnt": 19, "atReceived": 366, "atGiven": 487, "nickCount": 15, "nickSamples": ["口口仙", "口口口口口口", "噔噔~噔噔噔噔噔噔~噔噔噔噔~", "云督工", "哒哒↓哒↑哒哒~"], "games": [["Steam/主机联机", 52], ["FPS / 战地 / 吃鸡", 27], ["APEX", 14], ["怪物猎人", 11]], "phrases": [["……", 43], ["ok", 22], ["= =", 19], ["yep", 18], ["xdm", 13], ["啊？", 12]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 2083}, {"alias": "眠眠冰", "avatar": "🍧", "count": 502}, {"alias": "小楠", "avatar": "🌶️", "count": 445}], "latestNight": {"ts": "2020-07-26 05:42:21", "text": "真就一起1看日出"}, "badge": "省略号哲学家 · 建群活化石", "tags": ["2017-10-08 元老", "存档首日见证者", "跨年常驻嘉宾"], "bio": "2017 年建群元老，更是 2018-10-31 存档第一批消息里讨论「DDR4 内存条闲置」的当事人！偏爱用「……」「= =」「yep」「xdm」四两拨千斤，十年过去，2027 元旦零点 45 秒依然准时现身。"}, {"rank": 18, "key": "m18", "alias": "DIY", "card": "DIY", "title": "DIY", "join": "2017-10-09", "color": "#38bdf8", "avatar": "🔧", "msgs": 3397, "sharePct": 0.39, "chars": 18070, "avgLen": 5.3, "activeDays": 591, "years": [53, 755, 373, 415, 226, 86, 277, 858, 313], "peakYear": 2025, "peakYearCnt": 858, "peakDay": "2025-12-18", "peakDayCnt": 146, "peakHour": 18, "hours": [166, 73, 43, 4, 3, 0, 0, 4, 63, 97, 215, 167, 181, 122, 160, 272, 205, 288, 351, 300, 241, 193, 121, 128], "nightPct": 8.5, "nightCnt": 289, "workPct": 36.8, "workCnt": 1250, "imgs": 98, "repeats": 128, "shCnt": 44, "hahaCnt": 2, "atReceived": 0, "atGiven": 71, "nickCount": 2, "nickSamples": ["DIY"], "games": [["APEX", 33], ["Steam/主机联机", 14], ["FPS / 战地 / 吃鸡", 13], ["彩虹六号 R6", 6]], "phrases": [["ap", 16], ["sh", 10], ["ok", 9], ["有人ap吗", 8], ["apex", 6], ["可以", 6]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 849}, {"alias": "眠眠冰", "avatar": "🍧", "count": 430}, {"alias": "盛江", "avatar": "🍊", "count": 225}], "latestNight": {"ts": "2019-02-22 04:47:59", "text": "溜了溜了"}, "badge": "APEX 守望者 · 赛博极客", "tags": ["2017-10-09 元老", "「有人ap吗」", "AI 工具先锋"], "bio": "2017 年元老，默默陪伴饮冰室走过每一个年头。平时不争话痨榜，一出手不是精准召唤「有人ap吗」，就是在 2027 年元旦零点刚过带头切磋最新 AI 模型与工具，硬核极客本色十年未改。"}, {"rank": 19, "key": "m19", "alias": "熊猫", "card": "从百草味到三只松鼠", "title": "熊猫", "join": "2020-04-29", "color": "#e2e8f0", "avatar": "🐼", "msgs": 3282, "sharePct": 0.38, "chars": 22585, "avgLen": 6.9, "activeDays": 374, "years": [0, 0, 1842, 372, 605, 228, 112, 30, 93], "peakYear": 2020, "peakYearCnt": 1842, "peakDay": "2020-05-07", "peakDayCnt": 114, "peakHour": 16, "hours": [148, 118, 48, 36, 26, 14, 33, 27, 27, 45, 85, 122, 145, 178, 198, 192, 295, 237, 225, 245, 206, 263, 187, 182], "nightPct": 11.5, "nightCnt": 376, "workPct": 34.2, "workCnt": 1124, "imgs": 84, "repeats": 215, "shCnt": 13, "hahaCnt": 8, "atReceived": 129, "atGiven": 523, "nickCount": 8, "nickSamples": ["从百草味到三只松鼠", "熊猫圣殿教父", "货拉拉拉不拉拉布拉多", "Bedivere"], "games": [["FPS / 战地 / 吃鸡", 24], ["Steam/主机联机", 14], ["彩虹六号 R6", 4], ["英雄联盟 LOL", 1]], "phrases": [["不是", 9], ["舒服", 6], ["对啊", 6], ["嗯？", 5], ["可恶", 5], ["没有", 4]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 662}, {"alias": "眠眠冰", "avatar": "🍧", "count": 192}, {"alias": "彪气盛", "avatar": "📢", "count": 170}], "latestNight": {"ts": "2021-06-14 04:22:19", "text": "货拉拉拉不拉拉布拉多"}, "badge": "名片文案鬼才", "tags": ["货拉拉拉不拉拉布拉多", "均长 6.9字", "百草味到三只松鼠"], "bio": "2020 年入群即凭超高文学造诣震撼全群——仅靠「熊猫圣殿教父」「货拉拉拉不拉拉布拉多」「从百草味到三只松鼠」三个传世名片就足以青史留名，字均 6.9 字的表达密度同样名列前茅。"}, {"rank": 20, "key": "m20", "alias": "冰弟", "card": "冰弟", "title": "冰弟", "join": "2024-06-16", "color": "#93c5fd", "avatar": "🧊", "msgs": 1197, "sharePct": 0.14, "chars": 5853, "avgLen": 4.9, "activeDays": 129, "years": [0, 0, 0, 0, 0, 0, 947, 209, 41], "peakYear": 2024, "peakYearCnt": 947, "peakDay": "2024-06-25", "peakDayCnt": 117, "peakHour": 14, "hours": [53, 62, 13, 1, 2, 0, 2, 0, 2, 16, 51, 23, 38, 116, 147, 104, 85, 53, 105, 47, 51, 52, 104, 70], "nightPct": 10.9, "nightCnt": 131, "workPct": 47.8, "workCnt": 572, "imgs": 62, "repeats": 2, "shCnt": 0, "hahaCnt": 47, "atReceived": 463, "atGiven": 308, "nickCount": 1, "nickSamples": ["冰弟"], "games": [["Steam/主机联机", 8], ["黑神话：悟空", 3]], "phrases": [["好好好", 28], ["好滴", 11], ["笑死了", 7], ["哈哈哈哈哈哈哈", 7], ["嗯嗯", 7], ["哈哈哈哈哈哈哈哈哈", 5]], "partners": [{"alias": "眠眠冰", "avatar": "🍧", "count": 502}, {"alias": "添腹一饼", "avatar": "🥞", "count": 176}, {"alias": "眼镜", "avatar": "👓", "count": 152}], "latestNight": {"ts": "2024-07-20 02:49:23", "text": "基德相当于一打三，挂机的波斯，不出兵的中国（我反省"}, "badge": "2024 新生代气氛组夸夸机", "tags": ["2024活力新人", "「好好好 / 哈哈哈哈哈」", "摸鱼47.8%"], "bio": "2024 年 6 月空降饮冰室的新生代力量！入群半年狂发 947 条无缝融入老登宇宙，自带「好好好」「好滴」「哈哈哈哈哈哈哈」顶级正向情绪价值，凌晨两点还在认真复盘帝国/文明局势。"}, {"rank": 21, "key": "m21", "alias": "肥清", "card": "刺猬鱼🐟", "title": "肥清", "join": "2017-10-08", "color": "#5eead4", "avatar": "🐟", "msgs": 539, "sharePct": 0.06, "chars": 3146, "avgLen": 5.8, "activeDays": 56, "years": [107, 429, 3, 0, 0, 0, 0, 0, 0], "peakYear": 2019, "peakYearCnt": 429, "peakDay": "2019-03-24", "peakDayCnt": 69, "peakHour": 23, "hours": [67, 18, 0, 0, 0, 0, 0, 0, 4, 14, 18, 6, 32, 43, 18, 48, 18, 7, 45, 24, 20, 18, 54, 85], "nightPct": 15.8, "nightCnt": 85, "workPct": 24.1, "workCnt": 130, "imgs": 21, "repeats": 2, "shCnt": 2, "hahaCnt": 27, "atReceived": 0, "atGiven": 21, "nickCount": 2, "nickSamples": ["刺猬鱼🐟"], "games": [["怪物猎人", 7], ["Steam/主机联机", 2]], "phrases": [["哈哈哈", 22], ["woc", 5], ["是啊", 4], ["没有", 3], ["哦哦", 3], ["😂\n😂\n😂", 2]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 127}, {"alias": "高贵唐犬", "avatar": "🐕", "count": 101}, {"alias": "添腹一饼", "avatar": "🥞", "count": 54}], "latestNight": null, "badge": "早期怪猎老友 · 初心见证者", "tags": ["2017-10-08 元老", "怪猎记忆", "刺猬鱼🐟"], "bio": "2017 年 10 月 8 日建群次日即加入的初代元老！虽然 2020 年后转向静静潜水，但早期一起吐槽、聊怪猎的 539 条欢声笑语，早已刻进饮冰室的建群年轮里。"}, {"rank": 22, "key": "m22", "alias": "水彩笔", "card": "手绘氧气°", "title": "水彩笔", "join": "2017-10-14", "color": "#cbd5e1", "avatar": "🎨", "msgs": 149, "sharePct": 0.02, "chars": 950, "avgLen": 6.4, "activeDays": 47, "years": [9, 64, 18, 10, 8, 0, 12, 0, 28], "peakYear": 2019, "peakYearCnt": 64, "peakDay": "2026-05-18", "peakDayCnt": 18, "peakHour": 22, "hours": [11, 1, 0, 0, 3, 0, 0, 5, 10, 4, 11, 3, 15, 0, 0, 20, 6, 17, 4, 2, 7, 5, 25, 0], "nightPct": 10.1, "nightCnt": 15, "workPct": 45.6, "workCnt": 68, "imgs": 12, "repeats": 5, "shCnt": 0, "hahaCnt": 0, "atReceived": 9, "atGiven": 6, "nickCount": 2, "nickSamples": ["手绘氧气°"], "games": [["彩虹六号 R6", 1]], "phrases": [["😂\n😂", 2], ["研究出来了", 2], ["坐等gta6", 1], ["帮不了，专业不对口", 1], ["新内容？", 1], ["我明天考B级", 1]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 29}, {"alias": "添腹一饼", "avatar": "🥞", "count": 13}, {"alias": "盛江", "avatar": "🍊", "count": 9}], "latestNight": {"ts": "2019-10-13 04:30:52", "text": "假装自己很有钱"}, "badge": "传奇深海潜艇观察员", "tags": ["2017-10-14 元老", "十年静默守护", "凌晨四点哲学家"], "bio": "2017 年建群一周内就已就位的元老级潜艇！十年来虽然在群里只发了 149 条消息，但直到 2026 年底仍在默默围观全群整活，曾在凌晨 4:30 留下传世名言：「假装自己很有钱」。"}], "timeline": [{"year": "2017–2018", "tag": "序章 · 饮冰初成", "msgs": "建群启航（存档起于 18.10.31）", "title": "「十年饮冰，难凉热血」与闲鱼单 U 的清晨", "desc": "2017 年 10 月 7 日，饮冰室正式创立。2018 年 10 月 31 日 08:33，可考聊天记录的第一帧定格在眠眠冰、彪气盛、眼镜和口口仙讨论「闲鱼单 U 能出多少」「DDR4 内存条频率」，晚上则是森林、R6 与吐槽阿育地图太大。", "peak": "2018-12-26（463 条）· 聊《森林》、摩尔庄园与童年回忆"}, {"year": "2019", "tag": "校园 · 青春全盛", "msgs": "84,133 条 · 326 活跃天", "title": "宿舍空调、APEX 横空出世与深夜开黑", "desc": "「校园与毕业」稳居全群生活话题第一！小楠发出灵魂倡议「宿舍应该按愿意开空调的分配到一起」；APEX 刚上线就席卷全群，怪猎冰原、R6 轮番上阵，一句「晚上等你」「来吗」就能拉起一车兄弟。", "peak": "2019-04-22（864 条）· 全群狂推 APEX 与种草游戏"}, {"year": "2020", "tag": "转折 · 社畜初觉醒", "msgs": "113,065 条 · 首破十万大关", "title": "年度破十万条！从早八到「你们都不上班不上课的吗」", "desc": "职场话题首次反超校园！大家一边在 2020-05-13 整齐 8 连复读「卸载」，一边在 12 月工作日上午 10:16 互相灵魂拷问「你们都不上班 不上课的吗」。植物、熊猫等整活猛将入群，群名片抽象化全面提速。", "peak": "2020-05-13（1,209 条）· 全群「卸载」8连刷屏 + R6/AP 狂欢"}, {"year": "2021", "tag": "整活 · 名片与复读狂潮", "msgs": "100,596 条 · 植物136名片封神", "title": "10 连「暖心」诞生，不加香菜空降即巅峰", "desc": "2021-04-19 创下全群历史最长连续复读纪录——10 连「暖心」！4 月底不加香菜空降入群火速融入。大家一边探讨 ITX 装机与「育碧平衡 vs 重生平衡」，一边用「被小楠框了」「被香菜害了」构建起庞大的互害名片宇宙。", "peak": "2021-03-16（1,544 条，历史第 2）· 全群整活与游戏大辩论"}, {"year": "2022", "tag": "狂飙 · 摸鱼与笑声齐飞", "msgs": "127,368 条 · 354 活跃天", "title": "Switch、显卡与上午 9 点 8 人齐喊「睡了」", "desc": "日均飙升至 360 条！上半年全群沉迷 Switch OLED / Pro 手柄与《星之卡比》；8 月 11 日上午 09:12 诞生魔幻名场面——8 个人整齐复读「睡了」；10 月 2 日深夜 2–5 点狂聊 NAS 与 HDMI 337 条，极客浓度爆表。", "peak": "2022-04-27（1,308 条）· Switch 剁手大会 + 「凌晨黄码是被曼城踢惨」神段子"}, {"year": "2023", "tag": "巅峰 · 14.87 万条史诗大年", "msgs": "148,715 条 · 87.4 万字史冠", "title": "情人节 1,667 条登顶历史第一，开启 1,210 天不断更传奇", "desc": "饮冰室十年最辉煌的一年！2 月 14 日情人节，16 位群友单日轰出 1,667 条创下历史最高纪录（第二天凌晨 2–5 点又狂水 367 条！）；巧克力携 73.9% 摸鱼神功王者归来；从 2023-09-10 开始，群聊至今连续 1,210 天从未冷场一天！", "peak": "2023-02-14（1,667 条，史冠！）· 情人节全员在线高强度互怼与摸鱼"}, {"year": "2024", "tag": "共鸣 · 齐天大圣与人生进阶", "msgs": "111,216 条 · 366 天全勤无休", "title": "8·20《黑神话：悟空》全群「好急」，闰年 366 天全勤", "desc": "首个完整闰年 366 天一天不落！8 月 20 日《黑神话》解锁当天全群陷入狂热——解压的、卡护院的、问「蚂拐蹬腿能躲掉吗」的、办公室干瞪眼喊「好急急急急急」的，单日刷爆 1,325 条！同年新生代冰弟入群，车房、体检与理财话题悄然走高。", "peak": "2024-08-20（1,325 条）· 《黑神话：悟空》发售日全群直面天命"}, {"year": "2025", "tag": "沉淀 · 高浓度深度交流", "msgs": "84,075 条 · 365 天全勤无休", "title": "消息更凝练、字均跃升，AI 全面接管打工人日常", "desc": "大家越来越忙，但群聊 365 天依然一天未断，且单条消息平均字数从早年 5.0 字跃升至 6.6 字——从碎片水群进化成高质量深度讨论！12 月 18–19 日两天连飙 2,681 条，聊 5070S 显卡、机箱与「从早摸到晚，活丢给 AI 干」。", "peak": "2025-12-19（1,442 条）· 岁末硬件剁手与年终大摸鱼"}, {"year": "2026–2027", "tag": "新纪元 · 十年饮冰，AI 同席", "msgs": "95,310 条（2026逆势回暖+13.4%）", "title": "均长 6.9 字创新高，「哈基米」降临，零点再喊「回来打游戏」", "desc": "2026 年群活跃度逆势反弹 13.4%！理财股市话题创十年新高；12 月 2 日 23:24，饮冰室迎来史上第一位 AI 群友「哈基米」，短短 30 天聊了 1,262 条、被 @ 684 次！2027 年 1 月 1 日 00:00:10，盛江敲下新年第一句祝福，4 分钟后不加香菜大喊「回来打游戏」——十年过去，热血未凉。", "peak": "2026-12-02 & 2027-01-01 · 迎入 AI 群友，全员零点跨入第十年"}], "nye": [{"label": "2019 → 2020", "note": "简单纯粹的五连祝福，那时大家还在校园与刚踏入社会之间", "msgs": [{"t": "00:00:37", "who": "盛江", "av": "🍊", "txt": "新年快乐"}, {"t": "00:00:56", "who": "眼镜", "av": "👓", "txt": "快乐"}, {"t": "00:00:58", "who": "粉红泥头车", "av": "🐰", "txt": "新年快乐"}, {"t": "00:01:15", "who": "DIY", "av": "🔧", "txt": "新年快乐"}, {"t": "00:01:19", "who": "Van派尔", "av": "🦇", "txt": "快乐"}]}, {"label": "2021 → 2022", "note": "一边打游戏停火一边算计「洗澡会不会错过群红包」", "msgs": [{"t": "23:56:26", "who": "眠眠冰", "av": "🍧", "txt": "艹 打到一半 停火了"}, {"t": "23:56:44", "who": "眼镜", "av": "👓", "txt": "该洗澡跨年了"}, {"t": "23:57:07", "who": "眼镜", "av": "👓", "txt": "不行，抢不到红包，还是等会再跨"}, {"t": "23:57:19", "who": "彪气盛", "av": "📢", "txt": "每人发的，你去洗吧"}, {"t": "23:57:31", "who": "眼镜", "av": "👓", "txt": "有的有的"}]}, {"label": "2022 → 2023", "note": "作死首夺零点首杀，彪气盛留下跨年神评", "msgs": [{"t": "00:00:21", "who": "作死", "av": "🎯", "txt": "新年快乐"}, {"t": "00:00:51", "who": "盛江", "av": "🍊", "txt": "新年快乐"}, {"t": "00:00:52", "who": "Van派尔", "av": "🦇", "txt": "新年快乐"}, {"t": "00:01:04", "who": "粉红泥头车", "av": "🐰", "txt": "新年快乐"}, {"t": "00:01:36", "who": "佛队", "av": "🏎️", "txt": "新年快乐"}, {"t": "00:01:51", "who": "眼镜", "av": "👓", "txt": "新年快乐"}, {"t": "00:04:31", "who": "彪气盛", "av": "📢", "txt": "再见了所有的答辩，新的依托来了"}]}, {"label": "2023 → 2024", "note": "极简三人铁三角零点准时打卡", "msgs": [{"t": "00:00:24", "who": "作死", "av": "🎯", "txt": "新年快乐"}, {"t": "00:00:53", "who": "盛江", "av": "🍊", "txt": "新年快乐"}, {"t": "00:01:19", "who": "眼镜", "av": "👓", "txt": "新年快乐"}]}, {"label": "2024 → 2025", "note": "作死 00:00:06 三连冠！零点刚过三分钟就开始关注 Epic 喜加一", "msgs": [{"t": "00:00:06", "who": "作死", "av": "🎯", "txt": "新年快乐"}, {"t": "00:00:20", "who": "不加香菜", "av": "🍟", "txt": "元旦快乐嗷"}, {"t": "00:00:25", "who": "粉红泥头车", "av": "🐰", "txt": "新年快乐"}, {"t": "00:01:00", "who": "眼镜", "av": "👓", "txt": "新年快乐"}, {"t": "00:01:02", "who": "口口仙", "av": "🌫️", "txt": "新年快乐"}, {"t": "00:01:38", "who": "盛江", "av": "🍊", "txt": "新年快乐"}, {"t": "00:03:11", "who": "高贵唐犬", "av": "🐕", "txt": "元旦快乐群友们"}, {"t": "00:03:24", "who": "作死", "av": "🎯", "txt": "e宝送师傅"}, {"t": "00:04:00", "who": "不加香菜", "av": "🍟", "txt": "可惜有了"}]}, {"label": "2025 → 2026", "note": "前两分钟还在问谁偷吃夜宵，零点一到 9 人整齐复读新年快乐！", "msgs": [{"t": "23:56:00", "who": "小楠", "av": "🌶️", "txt": "@高速慈善家 哪家偷吃"}, {"t": "23:56:07", "who": "佛队", "av": "🏎️", "txt": "阿茂"}, {"t": "00:00:29", "who": "盛江", "av": "🍊", "txt": "新年快乐"}, {"t": "00:00:46", "who": "口口仙", "av": "🌫️", "txt": "新年快乐"}, {"t": "00:02:41", "who": "高贵唐犬", "av": "🐕", "txt": "新年快乐"}, {"t": "00:02:49", "who": "不加香菜", "av": "🍟", "txt": "新年快乐"}, {"t": "00:02:56", "who": "粉红泥头车", "av": "🐰", "txt": "新年快乐"}, {"t": "00:03:27", "who": "眠眠冰", "av": "🍧", "txt": "新年快乐"}, {"t": "00:04:05", "who": "佛队", "av": "🏎️", "txt": "新年快乐（随后9人整齐接龙！）"}]}, {"label": "2026 → 2027", "note": "步入建群第十年！喊 AI 过年、喊兄弟打游戏、顺手锐评最新大模型", "msgs": [{"t": "00:00:10", "who": "盛江", "av": "🍊", "txt": "新年快乐"}, {"t": "00:00:21", "who": "高贵唐犬", "av": "🐕", "txt": "新年快乐"}, {"t": "00:00:23", "who": "粉红泥头车", "av": "🐰", "txt": "新年快乐！"}, {"t": "00:00:45", "who": "口口仙", "av": "🌫️", "txt": "新年快乐"}, {"t": "00:01:24", "who": "不加香菜", "av": "🍟", "txt": "新年快乐新年快乐 @哈基米"}, {"t": "00:01:44", "who": "眼镜", "av": "👓", "txt": "新年快乐"}, {"t": "00:04:10", "who": "不加香菜", "av": "🍟", "txt": "@眼镜 @小楠 回来打游戏"}, {"t": "00:18:27", "who": "盛江", "av": "🍊", "txt": "@不加香菜 这反重力比网页版的哈基米强太多了"}]}], "awards": [{"icon": "👑", "award": "十年总输出 MVP", "winner": "眼镜", "stat": "220,793 条 · 占全群 25.3%", "desc": "四分之一的饮冰室历史由他亲手敲出，全群断层第一大动脉。"}, {"icon": "✍️", "award": "十年小作文诺贝尔奖", "winner": "盛江", "stat": "均长 7.3 字 · 被 @ 11,041 次", "desc": "字字珠玑还险胜眼镜 4 次拿下被 @ 总冠军，十年跨年零点守门员。"}, {"icon": "🧊", "award": "消费陷阱防诈警长", "winner": "眠眠冰", "stat": "135,664 条 · 8,250 张图", "desc": "建群元老兼全群榜眼，十年如一日把「警惕消费陷阱」刻在头顶。"}, {"icon": "🐟", "award": "带薪摸鱼绝对天花板", "winner": "巧克力", "stat": "工作日 9-18 点占比 73.9%!", "desc": "夜猫率仅 1.6%，精准做到「工资照拿、群照水、晚安照睡」。"}, {"icon": "🎭", "award": "名片变脸 136 绝", "winner": "植物", "stat": "历史改过 136 个群名片", "desc": "平均每活跃 3.8 天就换一次马甲，饮冰室吉尼斯世界纪录保持者。"}, {"icon": "🌙", "award": "深夜修仙战神", "winner": "Mr.P", "stat": "0-5 点占比 14.8% · 164次「这么牛」", "desc": "核心成员夜猫第一人，凌晨五点半都能问出「几点吃 我也想去」。"}, {"icon": "📣", "award": "十年互害宇宙原点", "winner": "小楠", "stat": "活跃 2,678 天 · 64 个名片", "desc": "全群名片梗的灵感策源地，眼镜至今头顶「被小楠框了」认证。"}, {"icon": "🥞", "award": "摸鱼精算与抽象文学奖", "winner": "添腹一饼", "stat": "8,831 次被 @ · 194 次「彳亍」", "desc": "贡献「辐射工兵会梦到法国巨炮吗」传世名片，摸鱼率 51.4% 稳居亚军。"}, {"icon": "🍟", "award": "最强空降与干饭哲学奖", "winner": "不加香菜", "stat": "2021 入群狂轰 47,609 条", "desc": "口头禅第一名是「吃什么」(86次)，晚来三年照样杀进历史 Top 7。"}, {"icon": "🎯", "award": "零点跨年抢沙发三冠王", "winner": "作死", "stat": "2023/2024/2025 连续首杀", "desc": "2025 年 00:00:06 极限秒抢新年第一句祝福，R6 与黑神话双料先锋。"}, {"icon": "📢", "award": "黄金时代笑点永动机", "winner": "彪气盛", "stat": "70,169 条 · 230 次「送我」", "desc": "神级段子与 66 个整活名片承包了饮冰室无数个爆笑午后。"}, {"icon": "🌞", "award": "全群最健康生物钟奖", "winner": "粉红泥头车", "stat": "凌晨发言仅 2.8% · 活跃 1,854 天", "desc": "在一众阴间作息群友里清流般存在，硬核 ITX 与跨年全勤双优生。"}, {"icon": "🦇", "award": "两千天常青复读骨干", "winner": "Van派尔", "stat": "活跃 2,002 天 · 2,189 次复读", "desc": "用「醒了」「zzz」「哎惹」精准记录了两千个有饮冰室陪伴的日子。"}, {"icon": "🐕", "award": "主机怪猎安利大师", "winner": "高贵唐犬", "stat": "25,635 条 · 十年不改名片", "desc": "任凭全群群名片天翻地覆，我自岿然不动专注聊 Boss 与 XGP。"}, {"icon": "🏎️", "award": "深藏功与名元老奖", "winner": "佛队 & 口口仙 & DIY", "stat": "2017.10 建群初代元老团", "desc": "十年风雨不动如山，关键节点与跨年零点永远能看到他们熟悉的身影。"}, {"icon": "🤖", "award": "AI 新纪元特邀群友奖", "winner": "哈基米", "stat": "30 天 1,262 条 · 被 @ 684 次", "desc": "2026-12-02 降临饮冰室，帮查 R6 更新、算账接梗，开启赛博下一个十年！"}], "nickMuseum": {"陷阱防诈宇宙": ["AAA眠眠冰（警惕消费陷阱）", "眠眠冰（拒绝消费陷阱）", "▓╄→獨﹄無ニ★（警惕键政和消费陷阱）", "次时代好物小助手", "我没有钱，给点给点", "钱多不差这点（群头衔）"], "全群互害宇宙": ["被小楠框了（眼镜）", "被眼镜框了（小楠 & 香菜）", "被香菜害了（不加香菜）", "被眼镜害了（不加香菜）", "被gai溜子框了（不加香菜）", "我么怎不是伤生人 / 我不是仿生人（小楠）"], "抽象文学殿堂": ["辐射工兵会梦到法国巨炮吗", "粉红泥头车今天就是要创死你", "货拉拉拉不拉拉布拉多", "念完经打和尚 报完账骂会计", "植物植物植物植物植物植物植物植物植物", "干锅汪汪队68一斤", "躲在幕后闷声发大财的佛队", "奴役人类的邪恶Van派尔", "从百草味到三只松鼠", "破碎美国连接员", "上班 上个屁班", "有人啊（第四声）6吗"]}, "quiz": [{"q": "饮冰室的建群年份和那句经典群签名分别是什么？", "opts": ["2017 年 ·「十年饮冰，难凉热血。」", "2018 年 ·「今晚一定上号」", "2016 年 ·「警惕消费陷阱」", "2019 年 ·「上班上个屁班」"], "ans": 0, "exp": "饮冰室创立于 2017 年 10 月 7 日，群签名正是梁启超那句「十年饮冰，难凉热血。」到 2027 年 1 月 1 日正好步入第十年（3,373 天）！"}, {"q": "饮冰室历史上单日聊天最多的一天轰出了 1,667 条消息，这一天竟然是个什么节日？", "opts": ["除夕夜", "2023 年 2 月 14 日情人节", "2024 年 8 月 20 日黑神话发售日", "双十一剁手节"], "ans": 1, "exp": "实锤！2023-02-14 情人节全群 16 人单日刷出 1,667 条登顶史冠，甚至次日凌晨 2-5 点又加场水了 367 条！（黑神话发售日 1,325 条排前十）"}, {"q": "全群谁以「工作日 9:00–18:00 发言占比高达 73.9%」一举封神带薪摸鱼天花板？", "opts": ["眼镜", "盛江", "巧克力", "添腹一饼"], "ans": 2, "exp": "正是巧克力！73.9% 的输出全部精准落在上班时间，凌晨发言率仅 1.6%，真正做到「从早摸到晚，活丢给 AI 干」。"}, {"q": "全群历史上疯狂更换过 136 个群名片、创下变脸吉尼斯纪录的是谁？", "opts": ["盛江（76个）", "彪气盛（66个）", "眼镜（65个）", "植物（136个）"], "ans": 3, "exp": "植物仅用 517 个活跃日就换了 136 个群名片，平均不到 4 天换一个马甲，断层碾压第二名盛江（76个）！"}, {"q": "2022 年 8 月 11 日上午 09:12，群里 8 个人居然整齐划一地 9 连复读了哪两个字？", "opts": ["上号", "暖心", "睡了", "卸载"], "ans": 2, "exp": "早上九点十二分，8 位群友集体复读「睡了」9 连击，堪称饮冰室魔幻现实主义巅峰！（历史最长复读则是 2021-04-19 的 10 连「暖心」）"}, {"q": "谁在全群「被 @ 总次数」排行榜上以 11,041 次 vs 11,037 次的 4 次微弱优势险胜夺冠？", "opts": ["盛江险胜眼镜", "眼镜险胜眠眠冰", "添腹一饼险胜盛江", "小楠险胜不加香菜"], "ans": 0, "exp": "十年最焦灼对决！盛江被 @ 11,041 次，眼镜被 @ 11,037 次，十年近九十万条记录里两人只差 4 次！"}, {"q": "哪位群友的十年个人口头禅第一名，竟然是灵魂拷问「吃什么」（86次）？", "opts": ["眠眠冰", "不加香菜", "Mr.P", "高贵唐犬"], "ans": 1, "exp": "2021 年空降杀进全群前七的不加香菜（来点薯条），每天都在认真思考今天吃什么、今晚吃什么、周末吃什么！"}, {"q": "截至 2027 年 1 月 1 日，饮冰室已经创下了「连续多少天每天都有人发言、从未冷场」的传奇纪录？", "opts": ["365 天", "730 天", "1,000 天", "1,210 天"], "ans": 3, "exp": "从 2023 年 9 月 10 日到 2027 年 1 月 1 日，饮冰室已经连续 1,210 天（超过三年零三个月）一天不落地亮着灯！"}]};
+
+/* ====== Toast ====== */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ====== Ice & Fire Particle Canvas ====== */
+(function initParticles() {
+  const c = document.getElementById('bgCanvas');
+  const ctx = c.getContext('2d');
+  let w, h, pts = [];
+  const resize = () => {
+    w = c.width = window.innerWidth;
+    h = c.height = window.innerHeight;
+    const n = Math.min(70, Math.floor((w * h) / 22000));
+    pts = Array.from({ length: n }, (_, i) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -0.15 - Math.random() * 0.35,
+      r: 1.1 + Math.random() * 2.1,
+      fire: i % 3 === 0,
+      a: 0.25 + Math.random() * 0.55
+    }));
+  };
+  resize();
+  window.addEventListener('resize', resize);
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.fire ? `rgba(251,146,60,${p.a})` : `rgba(56,189,248,${p.a})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  };
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+})();
+
+/* ====== Scroll Reveal & KPI Count-Up ====== */
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = +el.dataset.count;
+  const suffix = el.dataset.suffix || '';
+  const dur = 1200;
+  const start = performance.now();
+  const tick = (now) => {
+    const p = Math.min(1, (now - start) / dur);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * ease).toLocaleString() + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
+
+/* Active nav highlight */
+const sections = ['hero', 'pulse', 'chronicle', 'memes', 'awards', 'members', 'quiz'];
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 140;
+  let cur = 'hero';
+  for (const id of sections) {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= y) cur = id;
+  }
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+}, { passive: true });
+
+/* ====== Tooltip Helper ====== */
+function placeTip(wrap, tip, ev, html) {
+  tip.innerHTML = html;
+  tip.style.opacity = '1';
+  const r = wrap.getBoundingClientRect();
+  let x = (ev.clientX || (ev.touches && ev.touches[0].clientX) || r.left + r.width/2) - r.left + 12;
+  let y = (ev.clientY || (ev.touches && ev.touches[0].clientY) || r.top + 40) - r.top - 42;
+  if (x + 190 > r.width) x = Math.max(8, x - 205);
+  if (y < 4) y = 10;
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+}
+function hideTip(tip) { tip.style.opacity = '0'; }
+
+/* ====== Chart 1: Yearly / Monthly Pulse ====== */
+function renderPulse(mode) {
+  const wrap = document.getElementById('pulseChartWrap');
+  const tip = document.getElementById('pulseTip');
+  const box = document.getElementById('pulseChart');
+  const W = 980, H = 300, padL = 56, padR = 24, padT = 26, padB = 38;
+  const cw = W - padL - padR, ch = H - padT - padB;
+
+  if (mode === 'yearly') {
+    const arr = DATA.yearly;
+    const maxV = Math.max(...arr.map(d => d.msgs)) * 1.12;
+    const bw = cw / arr.length;
+    let svg = `<svg viewBox="0 0 ${W} ${H}">
+      <defs>
+        <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.55"/></linearGradient>
+        <linearGradient id="gPeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#e11d48" stop-opacity="0.65"/></linearGradient>
+      </defs>`;
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + ch * (1 - i / 4);
+      const val = Math.round(maxV * i / 4 / 1000) + 'k';
+      svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4"/>
+              <text x="${padL-10}" y="${y+4}" text-anchor="end" fill="#64748b" font-size="11">${val}</text>`;
+    }
+    // Avg len line path
+    const maxLen = 8.0;
+    const pts = arr.map((d, i) => {
+      const cx = padL + bw * i + bw / 2;
+      const ly = padT + ch * (1 - d.avgLen / maxLen);
+      return `${cx},${ly}`;
+    }).join(' ');
+    arr.forEach((d, i) => {
+      const h = (d.msgs / maxV) * ch;
+      const x = padL + bw * i + bw * 0.2;
+      const w = bw * 0.6;
+      const y = padT + ch - h;
+      const isPeak = d.year === 2023;
+      svg += `<g class="p-bar" data-idx="${i}" style="cursor:pointer">
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="url(#${isPeak ? 'gPeak' : 'gBar'})"/>
+        <text x="${x+w/2}" y="${y-7}" text-anchor="middle" fill="${isPeak ? '#fdba74' : '#bae6fd'}" font-size="11.5" font-weight="700">${(d.msgs/10000).toFixed(1)}万</text>
+        <text x="${x+w/2}" y="${H-14}" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="700">${d.year}</text>
+      </g>`;
+    });
+    svg += `<polyline points="${pts}" fill="none" stroke="#facc15" stroke-width="2.4" stroke-dasharray="5 3"/>`;
+    arr.forEach((d, i) => {
+      const cx = padL + bw * i + bw / 2;
+      const cy = padT + ch * (1 - d.avgLen / maxLen);
+      svg += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#0f172a" stroke="#facc15" stroke-width="2.2"/>`;
+    });
+    svg += `<text x="${W-padR}" y="16" text-anchor="end" fill="#facc15" font-size="11.5">● 黄色虚线：单条平均字数（2026 达 6.9 字创新高）</text></svg>`;
+    box.innerHTML = svg;
+    box.querySelectorAll('.p-bar').forEach(g => {
+      const d = arr[+g.dataset.idx];
+      const show = (ev) => placeTip(wrap, tip, ev,
+        `<b style="color:#38bdf8">${d.year} 年</b><br/>消息数：<b>${d.msgs.toLocaleString()}</b> 条<br/>总字数：<b>${d.chars.toLocaleString()}</b> 字（均 ${d.avgLen} 字）<br/>活跃天数：<b>${d.days}</b> 天 · 活跃人数：<b>${d.members}</b> 人`
+      );
+      g.addEventListener('mousemove', show);
+      g.addEventListener('click', show);
+      g.addEventListener('mouseleave', () => hideTip(tip));
+    });
+  } else {
+    const arr = DATA.monthly;
+    const maxV = Math.max(...arr.map(d => d.msgs)) * 1.1;
+    const dx = cw / (arr.length - 1);
+    const pts = arr.map((d, i) => `${padL + i * dx},${padT + ch * (1 - d.msgs / maxV)}`);
+    const area = `M ${padL},${padT+ch} L ${pts.join(' L ')} L ${padL + cw},${padT+ch} Z`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}">
+      <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/></linearGradient></defs>`;
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + ch * (1 - i / 4);
+      svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4"/>
+              <text x="${padL-10}" y="${y+4}" text-anchor="end" fill="#64748b" font-size="11">${Math.round(maxV*i/4/1000)}k</text>`;
+    }
+    svg += `<path d="${area}" fill="url(#gArea)"/>
+            <polyline points="${pts.join(' ')}" fill="none" stroke="#38bdf8" stroke-width="2.2"/>`;
+    arr.forEach((d, i) => {
+      const cx = padL + i * dx;
+      const cy = padT + ch * (1 - d.msgs / maxV);
+      if (d.ym.endsWith('-01')) {
+        svg += `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT+ch}" stroke="rgba(148,163,184,0.1)"/>
+                <text x="${cx}" y="${H-12}" text-anchor="middle" fill="#94a3b8" font-size="11.5">${d.ym.slice(0,4)}</text>`;
+      }
+      svg += `<rect class="m-hit" data-idx="${i}" x="${cx - dx/2}" y="${padT}" width="${dx}" height="${ch}" fill="transparent" style="cursor:pointer"/>`;
+    });
+    svg += `<circle id="mDot" cx="-10" cy="-10" r="5" fill="#fb923c" stroke="#fff" stroke-width="2"/></svg>`;
+    box.innerHTML = svg;
+    const dot = document.getElementById('mDot');
+    box.querySelectorAll('.m-hit').forEach(r => {
+      const idx = +r.dataset.idx;
+      const d = arr[idx];
+      const show = (ev) => {
+        dot.setAttribute('cx', padL + idx * dx);
+        dot.setAttribute('cy', padT + ch * (1 - d.msgs / maxV));
+        placeTip(wrap, tip, ev, `<b style="color:#fb923c">${d.ym}</b><br/>当月消息：<b>${d.msgs.toLocaleString()}</b> 条`);
+      };
+      r.addEventListener('mousemove', show);
+      r.addEventListener('click', show);
+      r.addEventListener('mouseleave', () => { hideTip(tip); dot.setAttribute('cx', -10); });
+    });
+  }
+}
+renderPulse('yearly');
+document.querySelectorAll('#pulseTabs .seg-tab').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#pulseTabs .seg-tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderPulse(b.dataset.mode);
+  });
+});
+
+/* ====== Chart 2: 24-Hour Clock & Weekday ====== */
+(function renderClockAndWeek() {
+  const hrs = DATA.hourly;
+  const maxH = Math.max(...hrs) * 1.12;
+  const W = 500, H = 220, padL = 36, padR = 10, padT = 16, padB = 28;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const bw = cw / 24;
+  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  hrs.forEach((v, h) => {
+    const bh = (v / maxH) * ch;
+    const x = padL + h * bw + 2;
+    const y = padT + ch - bh;
+    const col = h < 6 ? '#38bdf8' : (h < 18 ? '#fb923c' : '#f43f5e');
+    svg += `<g class="h-bar" data-h="${h}" style="cursor:pointer">
+      <rect x="${x}" y="${y}" width="${bw-4}" height="${bh}" rx="3" fill="${col}" opacity="0.88"/>
+      ${h % 3 === 0 ? `<text x="${x+(bw-4)/2}" y="${H-8}" text-anchor="middle" fill="#94a3b8" font-size="10.5">${String(h).padStart(2,'0')}时</text>` : ''}
+    </g>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('hourChart').innerHTML = svg;
+  const hWrap = document.getElementById('hourChartWrap'), hTip = document.getElementById('hourTip');
+  document.querySelectorAll('.h-bar').forEach(g => {
+    const h = +g.dataset.h, v = hrs[h];
+    const zone = h < 6 ? '深夜修仙区' : (h < 18 ? '带薪摸鱼区' : '晚间开黑黄金档');
+    const show = (ev) => placeTip(hWrap, hTip, ev, `<b>${String(h).padStart(2,'0')}:00–${String(h).padStart(2,'0')}:59</b> (${zone})<br/>累计：<b>${v.toLocaleString()}</b> 条 (${(v/DATA.overview.humanMsgs*100).toFixed(1)}%)`);
+    g.addEventListener('mousemove', show);
+    g.addEventListener('click', show);
+    g.addEventListener('mouseleave', () => hideTip(hTip));
+  });
+
+  // Weekday
+  const wds = DATA.weekday;
+  const wNames = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  const maxW = Math.max(...wds) * 1.15;
+  const wbw = cw / 7;
+  let wsvg = `<svg viewBox="0 0 ${W} ${H}">`;
+  wds.forEach((v, i) => {
+    const bh = (v / maxW) * ch;
+    const x = padL + i * wbw + 10;
+    const w = wbw - 20;
+    const y = padT + ch - bh;
+    const isWknd = i >= 5;
+    wsvg += `<g class="w-bar" data-i="${i}" style="cursor:pointer">
+      <rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="6" fill="${isWknd ? '#38bdf8' : '#fb923c'}" opacity="${isWknd ? '0.72' : '0.9'}"/>
+      <text x="${x+w/2}" y="${y-6}" text-anchor="middle" fill="#cbd5e1" font-size="10.5">${(v/10000).toFixed(1)}万</text>
+      <text x="${x+w/2}" y="${H-8}" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">${wNames[i]}</text>
+    </g>`;
+  });
+  wsvg += `</svg>`;
+  document.getElementById('weekChart').innerHTML = wsvg;
+  const wWrap = document.getElementById('weekChartWrap'), wTip = document.getElementById('weekTip');
+  document.querySelectorAll('.w-bar').forEach(g => {
+    const i = +g.dataset.i, v = wds[i];
+    const show = (ev) => placeTip(wWrap, wTip, ev, `<b>${wNames[i]}</b><br/>十年累计：<b>${v.toLocaleString()}</b> 条`);
+    g.addEventListener('mousemove', show);
+    g.addEventListener('click', show);
+    g.addEventListener('mouseleave', () => hideTip(wTip));
+  });
+})();
+
+/* ====== Chart 3: Life & Games Dual-Track ====== */
+const PALETTE = ['#38bdf8', '#fb923c', '#a78bfa', '#34d399', '#f43f5e', '#facc15', '#2dd4bf', '#f472b6'];
+let activeThemeMode = 'life', highlightSeries = null;
+function renderTheme() {
+  const src = activeThemeMode === 'life' ? DATA.life : DATA.games;
+  const years = src.years;
+  const keys = Object.keys(src.series);
+  const maxV = Math.max(...keys.flatMap(k => src.series[k])) * 1.08;
+  const W = 980, H = 300, padL = 50, padR = 24, padT = 20, padB = 34;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const dx = cw / (years.length - 1);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + ch * (1 - i / 4);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4"/>
+            <text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#64748b" font-size="11">${Math.round(maxV*i/4)}</text>`;
+  }
+  years.forEach((yr, i) => {
+    const x = padL + i * dx;
+    svg += `<text x="${x}" y="${H-10}" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">${yr}</text>`;
+  });
+  keys.forEach((k, ki) => {
+    const col = PALETTE[ki % PALETTE.length];
+    const dim = highlightSeries && highlightSeries !== k;
+    const pts = src.series[k].map((v, i) => `${padL + i * dx},${padT + ch * (1 - v / maxV)}`).join(' ');
+    svg += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${dim ? 1.2 : (highlightSeries === k ? 3.6 : 2.4)}" opacity="${dim ? 0.18 : 0.95}"/>`;
+    src.series[k].forEach((v, i) => {
+      const cx = padL + i * dx, cy = padT + ch * (1 - v / maxV);
+      svg += `<circle class="t-pt" data-k="${k}" data-i="${i}" cx="${cx}" cy="${cy}" r="${dim ? 2 : 4.2}" fill="${col}" opacity="${dim ? 0.2 : 1}" style="cursor:pointer"/>`;
+    });
+  });
+  svg += `</svg>`;
+  document.getElementById('themeChart').innerHTML = svg;
+
+  const wrap = document.getElementById('themeChartWrap'), tip = document.getElementById('themeTip');
+  document.querySelectorAll('.t-pt').forEach(pt => {
+    const k = pt.dataset.k, i = +pt.dataset.i;
+    const show = (ev) => placeTip(wrap, tip, ev, `<b>${years[i]} 年 · ${k}</b><br/>提及次数：<b>${src.series[k][i].toLocaleString()}</b> 次`);
+    pt.addEventListener('mousemove', show);
+    pt.addEventListener('click', show);
+    pt.addEventListener('mouseleave', () => hideTip(tip));
+  });
+
+  const leg = document.getElementById('themeLegend');
+  leg.innerHTML = keys.map((k, ki) => {
+    const col = PALETTE[ki % PALETTE.length];
+    const act = highlightSeries === k ? 'active' : '';
+    return `<span class="legend-pill ${act}" data-k="${k}"><span class="legend-dot" style="background:${col}"></span>${k}</span>`;
+  }).join('');
+  leg.querySelectorAll('.legend-pill').forEach(p => {
+    p.addEventListener('click', () => {
+      highlightSeries = highlightSeries === p.dataset.k ? null : p.dataset.k;
+      renderTheme();
+    });
+  });
+  document.getElementById('themeNote').textContent = activeThemeMode === 'life'
+    ? '点击下方图例可单独高亮：2019 年「校园与毕业」稳居榜首；2020 起「打工人与职场」全面接管；2023–2026「车房成家」「理财股市」与「AI 新纪元」相继抬头。'
+    : '点击下方图例可单独高亮：Steam/主机联机十年常青，APEX 与 R6 轮番统治多年，2024 年《黑神话：悟空》瞬间引爆全群！';
+}
+renderTheme();
+document.querySelectorAll('#themeTabs .seg-tab').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#themeTabs .seg-tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    activeThemeMode = b.dataset.mode;
+    highlightSeries = null;
+    renderTheme();
+  });
+});
+
+/* ====== Timeline ====== */
+document.getElementById('timelineList').innerHTML = DATA.timeline.map(t => `
+  <div class="tl-item">
+    <div class="tl-top">
+      <span class="tl-yr">${t.year}</span>
+      <span class="tl-tag">${t.tag}</span>
+      <span class="tl-msgs">${t.msgs}</span>
+    </div>
+    <div class="tl-title">${t.title}</div>
+    <div class="tl-desc">${t.desc}</div>
+    <div class="tl-peak">🔥 年度巅峰：${t.peak}</div>
+  </div>
+`).join('');
+
+/* ====== NYE Capsule ====== */
+function renderNYE(idx) {
+  const item = DATA.nye[idx];
+  document.getElementById('nyeYearBadge').textContent = item.label;
+  document.getElementById('nyeSubtitle').textContent = item.note;
+  document.getElementById('nyeBody').innerHTML = item.msgs.map(m => `
+    <div class="qq-msg">
+      <div class="qq-av">${m.av}</div>
+      <div>
+        <div class="qq-meta"><b>${m.who}</b>${m.t}</div>
+        <div class="qq-bubble">${m.txt}</div>
+      </div>
+    </div>
+  `).join('');
+}
+document.getElementById('nyeTabs').innerHTML = DATA.nye.map((n, i) =>
+  `<button class="seg-tab ${i === DATA.nye.length - 1 ? 'active' : ''}" data-i="${i}">${n.label.replace(' → ', '→')}</button>`
+).join('');
+document.querySelectorAll('#nyeTabs .seg-tab').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#nyeTabs .seg-tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderNYE(+b.dataset.i);
+  });
+});
+renderNYE(DATA.nye.length - 1);
+
+/* ====== Repeats & Nick Museum ====== */
+document.getElementById('repeatList').innerHTML = DATA.topRepeats.slice(0, 10).map(r => `
+  <div class="rep-item">
+    <div class="rep-badge">×${r.count} 连</div>
+    <div>
+      <div class="rep-txt">「${r.text}」</div>
+      <div class="rep-sub">${r.ts.slice(0, 16)} · ${r.people} 位群友整齐接龙</div>
+    </div>
+  </div>
+`).join('');
+
+const museumKeys = Object.keys(DATA.nickMuseum);
+function renderMuseum(k) {
+  document.getElementById('nickWall').innerHTML = DATA.nickMuseum[k].map(n =>
+    `<span class="nick-chip">${n}</span>`
+  ).join('');
+}
+document.getElementById('museumTabs').innerHTML = museumKeys.map((k, i) =>
+  `<button class="seg-tab ${i===0?'active':''}" data-k="${k}">${k}</button>`
+).join('');
+document.querySelectorAll('#museumTabs .seg-tab').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#museumTabs .seg-tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderMuseum(b.dataset.k);
+  });
+});
+renderMuseum(museumKeys[0]);
+
+/* ====== Awards & Pairs ====== */
+document.getElementById('awardsGrid').innerHTML = DATA.awards.map(a => `
+  <div class="award-card" data-winner="${a.winner}">
+    <div class="award-icon">${a.icon}</div>
+    <div class="award-name">${a.award}</div>
+    <div class="award-winner">${a.winner}</div>
+    <div class="award-stat">${a.stat}</div>
+    <div class="award-desc">${a.desc}</div>
+  </div>
+`).join('');
+document.querySelectorAll('.award-card').forEach(c => {
+  c.addEventListener('click', () => {
+    const w = c.dataset.winner.split(' ')[0];
+    const m = DATA.members.find(x => x.alias === w);
+    if (m) {
+      selectMember(m.alias);
+      document.getElementById('members').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      showToast('🤖 哈基米是 2026 年底刚入群的特邀 AI 群友！');
+    }
+  });
+});
+
+const maxPair = DATA.topPairs[0].count;
+document.getElementById('pairsList').innerHTML = DATA.topPairs.map((p, i) => `
+  <div class="pair-row">
+    <div><span style="color:var(--dim);margin-right:6px">#${i+1}</span>${p.aAv} <b>${p.a}</b> ⇄ ${p.bAv} <b>${p.b}</b></div>
+    <div class="pair-bar-bg"><div class="pair-bar" style="width:${(p.count/maxPair*100).toFixed(1)}%"></div></div>
+    <div style="text-align:right;font-weight:700;color:var(--ice2);font-variant-numeric:tabular-nums">${p.count.toLocaleString()}次</div>
+  </div>
+`).join('');
+
+/* ====== Personal Member Cards ====== */
+let currentMember = DATA.members[0];
+
+function renderMemberPills(filter = '') {
+  const f = filter.trim().toLowerCase();
+  const list = DATA.members.filter(m =>
+    !f || m.alias.toLowerCase().includes(f) || m.card.toLowerCase().includes(f) || m.title.toLowerCase().includes(f) || m.nickSamples.some(n => n.toLowerCase().includes(f))
+  );
+  document.getElementById('memberPills').innerHTML = list.map(m => `
+    <button class="m-pill ${m.alias === currentMember.alias ? 'active' : ''}" data-alias="${m.alias}">
+      <span>${m.avatar}</span>
+      <span>${m.alias}</span>
+      <span class="m-rank">#${m.rank}</span>
+    </button>
+  `).join('');
+  document.querySelectorAll('.m-pill').forEach(b => {
+    b.addEventListener('click', () => selectMember(b.dataset.alias));
+  });
+}
+
+function selectMember(alias) {
+  const m = DATA.members.find(x => x.alias === alias);
+  if (!m) return;
+  currentMember = m;
+  renderMemberPills(document.getElementById('memberSearch').value);
+  renderProfileCard(m);
+}
+
+function renderProfileCard(m) {
+  const maxY = Math.max(1, ...m.years);
+  const yrs = [2018,2019,2020,2021,2022,2023,2024,2025,2026];
+  const miniBars = yrs.map((y, i) => {
+    const v = m.years[i];
+    const h = Math.max(4, Math.round((v / maxY) * 68));
+    const isPk = y === m.peakYear;
+    return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+      <span style="font-size:10px;color:${isPk?'#fb923c':'#94a3b8'};font-variant-numeric:tabular-nums">${v >= 1000 ? (v/1000).toFixed(1)+'k' : v}</span>
+      <div style="width:100%;max-width:34px;height:72px;display:flex;align-items:flex-end;justify-content:center">
+        <div style="width:100%;height:${h}px;border-radius:5px 5px 2px 2px;background:${isPk?'linear-gradient(180deg,#fb923c,#f43f5e)':'linear-gradient(180deg,'+m.color+',rgba(56,189,248,0.35))'}"></div>
+      </div>
+      <span style="font-size:11px;color:#cbd5e1">${String(y).slice(2)}</span>
+    </div>`;
+  }).join('');
+
+  const maxH = Math.max(1, ...m.hours);
+  const hourStrip = m.hours.map((v, h) => {
+    const op = Math.max(0.08, v / maxH);
+    const col = h < 6 ? `rgba(56,189,248,${op})` : (h < 18 ? `rgba(251,146,60,${op})` : `rgba(244,63,94,${op})`);
+    return `<div title="${h}时: ${v}条" style="flex:1;height:22px;background:${col};border-radius:3px"></div>`;
+  }).join('');
+
+  document.getElementById('profileCard').innerHTML = `
+    <div class="prof-header">
+      <div class="prof-id">
+        <div class="prof-av" style="border-color:${m.color}">${m.avatar}</div>
+        <div>
+          <div class="prof-name">${m.alias} <span class="prof-badge">${m.badge}</span></div>
+          <div class="prof-sub">现群名片：<b>${m.card}</b> · 头衔「${m.title}」 · 入群日期 ${m.join} · 全群排名 #${m.rank}</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="openPoster()" style="padding:10px 18px;font-size:13px">🖼️ 生成高清战报海报</button>
+    </div>
+
+    <div class="prof-bio">${m.bio}</div>
+
+    <div class="stat6">
+      <div class="st-box"><div class="st-num" style="color:${m.color}">${m.msgs.toLocaleString()}</div><div class="st-lbl">十年总发言 (${m.sharePct}%)</div></div>
+      <div class="st-box"><div class="st-num">${(m.chars/10000).toFixed(1)}万</div><div class="st-lbl">总字数 (均${m.avgLen}字)</div></div>
+      <div class="st-box"><div class="st-num">${m.activeDays.toLocaleString()}天</div><div class="st-lbl">累计活跃天数</div></div>
+      <div class="st-box"><div class="st-num">${m.imgs.toLocaleString()}</div><div class="st-lbl">精准斗图张数</div></div>
+      <div class="st-box"><div class="st-num">${m.atReceived.toLocaleString()}</div><div class="st-lbl">累计被 @ 次数</div></div>
+      <div class="st-box"><div class="st-num">${m.nickCount}个</div><div class="st-lbl">历史群名片数</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:14px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px">📊 个人九年走势 <span style="color:var(--fire);font-weight:500;font-size:12px;margin-left:6px">巅峰 ${m.peakYear} 年 (${m.peakYearCnt.toLocaleString()}条) · 单日最高 ${m.peakDay} (${m.peakDayCnt}条)</span></div>
+        <div style="display:flex;gap:4px;align-items:flex-end">${miniBars}</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:14px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px">🕒 24 小时作息光谱 <span style="color:var(--muted);font-weight:500;font-size:12px;margin-left:6px">最嗨 ${m.peakHour}:00</span></div>
+        <div style="display:flex;gap:2px;margin:10px 0 6px">${hourStrip}</div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-bottom:12px"><span>00时</span><span>06时</span><span>12时</span><span>18时</span><span>23时</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px">
+          <span class="mini-tag" style="border-color:rgba(251,146,60,0.4);color:#fdba74">🐟 带薪摸鱼率：<b>${m.workPct}%</b></span>
+          <span class="mini-tag" style="border-color:rgba(56,189,248,0.4);color:#bae6fd">🌙 凌晨修仙率：<b>${m.nightPct}%</b></span>
+          <span class="mini-tag">🦜 复读贡献：<b>${m.repeats.toLocaleString()}</b>次</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">🤝 最铁接话搭子（点TA串门）</div>
+        <div class="tag-row">
+          ${m.partners.map(p => `<button class="partner-btn" onclick="selectMember('${p.alias}')">${p.avatar} ${p.alias} <span style="opacity:.75">${p.count.toLocaleString()}次</span></button>`).join('') || '<span class="mini-tag">独行侠</span>'}
+        </div>
+        <div style="font-size:13px;font-weight:700;margin:14px 0 6px">💬 十年高频口头禅 & 🎮 游戏 DNA</div>
+        <div class="tag-row">
+          ${m.phrases.slice(0,5).map(p => `<span class="mini-tag" style="color:#e0f2fe">「${p[0]}」×${p[1]}</span>`).join('')}
+          ${m.games.slice(0,3).map(g => `<span class="mini-tag" style="border-color:rgba(52,211,153,0.35);color:#a7f3d0">🎮 ${g[0]}</span>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">🏷️ 历史群名片陈列柜</div>
+        <div class="tag-row">
+          ${m.nickSamples.map(n => `<span class="mini-tag">${n}</span>`).join('')}
+        </div>
+        ${m.latestNight ? `<div class="night-quote">🌙 <b>深夜最晚留痕</b>（${m.latestNight.ts.slice(0,16)}）：「${m.latestNight.text}」</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+document.getElementById('memberSearch').addEventListener('input', e => renderMemberPills(e.target.value));
+renderMemberPills();
+renderProfileCard(currentMember);
+
+/* ====== High-Res Canvas Poster Generator ====== */
+function openPoster() {
+  const m = currentMember;
+  const W = 900, H = 1380;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+
+  // Background
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#050a18');
+  bg.addColorStop(0.5, '#0d1933');
+  bg.addColorStop(1, '#180d1e');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  // Decorative glow blobs
+  const g1 = ctx.createRadialGradient(180, 180, 10, 180, 180, 340);
+  g1.addColorStop(0, 'rgba(56,189,248,0.28)'); g1.addColorStop(1, 'transparent');
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+  const g2 = ctx.createRadialGradient(740, 1100, 10, 740, 1100, 360);
+  g2.addColorStop(0, 'rgba(251,146,60,0.24)'); g2.addColorStop(1, 'transparent');
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+  // Outer card frame
+  const rr = (x, y, w, h, r) => {
+    ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+  };
+  rr(36, 36, W-72, H-72, 32);
+  ctx.strokeStyle = 'rgba(56,189,248,0.38)'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Header tag
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = '700 22px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('❄️ 饮冰室 · 十年群聊个人战报 (2017–2027)', 74, 102);
+
+  // Avatar & Name
+  rr(74, 134, 112, 112, 28);
+  ctx.fillStyle = 'rgba(56,189,248,0.14)'; ctx.fill();
+  ctx.strokeStyle = m.color; ctx.lineWidth = 3; ctx.stroke();
+  ctx.font = '56px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(m.avatar, 130, 210);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 48px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(m.alias, 210, 186);
+
+  ctx.fillStyle = '#fde68a';
+  ctx.font = '700 24px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(`🏅 ${m.badge}`, 210, 228);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 20px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(`现名片：${m.card.slice(0,22)}  |  入群 ${m.join}  |  全群 #${m.rank}`, 74, 290);
+
+  // Bio box with wrap
+  rr(74, 316, W-148, 152, 18);
+  ctx.fillStyle = 'rgba(15,23,42,0.75)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(251,146,60,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#e2e8f0';
+  ctx.font = '500 22px "PingFang SC","Microsoft YaHei",sans-serif';
+  const wrapText = (text, x, y, maxW, lh, maxLines) => {
+    let line = '', cy = y, lines = 0;
+    for (const ch of text) {
+      if (ctx.measureText(line + ch).width > maxW) {
+        ctx.fillText(line, x, cy); line = ch; cy += lh; lines++;
+        if (lines >= maxLines - 1) break;
+      } else line += ch;
+    }
+    if (line) ctx.fillText(line.length > 34 ? line.slice(0,33)+'…' : line, x, cy);
+  };
+  wrapText(m.bio, 98, 356, W - 196, 34, 4);
+
+  // 6 KPI Boxes
+  const kpis = [
+    ['十年总发言', m.msgs.toLocaleString() + '条', `占全群 ${m.sharePct}%`],
+    ['累计总字数', (m.chars/10000).toFixed(1) + '万字', `均长 ${m.avgLen} 字`],
+    ['活跃天数', m.activeDays + '天', `巅峰 ${m.peakYear} 年`],
+    ['精准斗图', m.imgs.toLocaleString() + '张', `复读 ${m.repeats} 次`],
+    ['带薪摸鱼率', m.workPct + '%', `修仙率 ${m.nightPct}%`],
+    ['累计被 @', m.atReceived.toLocaleString() + '次', `${m.nickCount} 个名片`],
+  ];
+  kpis.forEach((k, i) => {
+    const col = i % 3, row = Math.floor(i / 3);
+    const bx = 74 + col * 256, by = 496 + row * 134;
+    rr(bx, by, 240, 118, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = '600 18px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(k[0], bx + 20, by + 34);
+    ctx.fillStyle = i % 2 === 0 ? '#38bdf8' : '#fb923c';
+    ctx.font = '800 32px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(k[1], bx + 20, by + 76);
+    ctx.fillStyle = '#64748b'; ctx.font = '500 17px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(k[2], bx + 20, by + 104);
+  });
+
+  // 9-Year Bar Chart
+  ctx.fillStyle = '#fff'; ctx.font = '700 22px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('📈 2018–2026 年度活跃轨迹', 74, 804);
+  const maxY = Math.max(1, ...m.years);
+  const yrs = [2018,2019,2020,2021,2022,2023,2024,2025,2026];
+  yrs.forEach((y, i) => {
+    const v = m.years[i];
+    const bh = Math.max(8, Math.round((v / maxY) * 140));
+    const bx = 84 + i * 82, by = 975 - bh;
+    rr(bx, by, 52, bh, 8);
+    ctx.fillStyle = y === m.peakYear ? '#fb923c' : '#38bdf8'; ctx.fill();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '600 17px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(String(y).slice(2), bx + 26, 1002);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '500 14px sans-serif';
+    ctx.fillText(v >= 1000 ? (v/1000).toFixed(1)+'k' : v, bx + 26, by - 8);
+  });
+  ctx.textAlign = 'left';
+
+  // Partners & Catchphrases
+  const pStr = m.partners.map(p => `${p.avatar}${p.alias}(${p.count})`).join('   ');
+  ctx.fillStyle = '#fb923c'; ctx.font = '700 21px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('🤝 最铁搭子：', 74, 1060);
+  ctx.fillStyle = '#f1f5f9'; ctx.font = '600 21px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(pStr || '独行侠', 216, 1060);
+
+  const phStr = m.phrases.slice(0, 4).map(p => `「${p[0]}」`).join('  ');
+  ctx.fillStyle = '#38bdf8'; ctx.font = '700 21px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('💬 口头禅：', 74, 1108);
+  ctx.fillStyle = '#e0f2fe'; ctx.font = '600 21px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(phStr || '低调少语', 196, 1108);
+
+  const nkStr = m.nickSamples.slice(0, 3).join('  /  ');
+  ctx.fillStyle = '#a78bfa'; ctx.font = '700 21px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('🏷️ 代表名片：', 74, 1156);
+  ctx.fillStyle = '#ddd6fe'; ctx.font = '500 20px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(nkStr.slice(0, 36), 216, 1156);
+
+  // Footer Stamp
+  ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.beginPath(); ctx.moveTo(74, 1214); ctx.lineTo(W-74, 1214); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.font = '900 30px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('十年饮冰，难凉热血。', 74, 1272);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '500 18px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('饮冰室建群十周年纪念 · 2017.10.07 — 2027.01.01 · 下一个十年继续上号', 74, 1308);
+
+  const url = c.toDataURL('image/png');
+  document.getElementById('posterImg').src = url;
+  const dl = document.getElementById('posterDl');
+  dl.href = url;
+  dl.download = `饮冰室十年战报_${m.alias}.png`;
+  document.getElementById('posterModal').classList.add('open');
+}
+function closePoster() { document.getElementById('posterModal').classList.remove('open'); }
+document.getElementById('posterModal').addEventListener('click', e => { if (e.target.id === 'posterModal') closePoster(); });
+
+/* ====== 8-Question Quiz ====== */
+let qIdx = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  if (qIdx >= DATA.quiz.length) {
+    const pct = Math.round(qScore / DATA.quiz.length * 100);
+    let rankTitle = '🌊 饮冰室神秘深海潜艇';
+    if (pct === 100) rankTitle = '👑 SSR · 饮冰室十年活化石（含冰量 100%）';
+    else if (pct >= 75) rankTitle = '🔥 SR · 饮冰室骨灰级核心老登';
+    else if (pct >= 50) rankTitle = '🧊 R · 饮冰室资深常驻冰友';
+    const shareTxt = `【饮冰室十年灵魂默契大考】我答对了 ${qScore}/${DATA.quiz.length} 题（含冰量 ${pct}%），获得认证「${rankTitle}」！敢不敢来比比谁才是真·饮冰室老登？`;
+    box.innerHTML = `
+      <div style="text-align:center;padding:12px 0">
+        <div style="font-size:48px;margin-bottom:8px">${pct >= 75 ? '🏆' : '🧊'}</div>
+        <div style="font-size:13px;color:var(--ice2);letter-spacing:2px">含冰量认证结果</div>
+        <div style="font-size:26px;font-weight:900;margin:8px 0;color:#fff">${rankTitle}</div>
+        <div style="font-size:16px;color:var(--fire);font-weight:700;margin-bottom:18px">答对 ${qScore} / ${DATA.quiz.length} 题（${pct} 分）</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" id="copyQuizBtn">📋 复制成绩单发群 PK</button>
+          <button class="btn btn-ghost" onclick="qIdx=0;qScore=0;qAnswered=false;renderQuiz()">🔄 再测一次</button>
+        </div>
+      </div>`;
+    document.getElementById('copyQuizBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(shareTxt).then(() => showToast('已复制成绩单！快去群里贴出来炫耀～')).catch(() => showToast(shareTxt));
+    });
+    return;
+  }
+  const item = DATA.quiz[qIdx];
+  qAnswered = false;
+  box.innerHTML = `
+    <div class="q-prog"><span>第 ${qIdx + 1} / ${DATA.quiz.length} 题</span><span>当前得分：${qScore}</span></div>
+    <div class="q-bar"><div class="q-bar-fill" style="width:${((qIdx)/DATA.quiz.length*100)}%"></div></div>
+    <div class="q-title">${item.q}</div>
+    <div class="q-opts">
+      ${item.opts.map((o, i) => `<button class="q-opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+    </div>
+    <div id="qFeedback"></div>
+  `;
+  box.querySelectorAll('.q-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (qAnswered) return;
+      qAnswered = true;
+      const pick = +btn.dataset.i;
+      const ok = pick === item.ans;
+      if (ok) qScore++;
+      box.querySelectorAll('.q-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add('correct');
+        else if (i === pick && !ok) b.classList.add('wrong');
+      });
+      document.getElementById('qFeedback').innerHTML = `
+        <div class="q-exp">
+          <b>${ok ? '✅ 答对了！老饮冰人实锤！' : '❌ 差一点点！'}</b><br/>${item.exp}
+          <div style="margin-top:10px;text-align:right">
+            <button class="btn btn-primary" style="padding:7px 16px;font-size:12.5px" onclick="qIdx++;renderQuiz()">${qIdx === DATA.quiz.length - 1 ? '查看最终认证 →' : '下一题 →'}</button>
+          </div>
+        </div>`;
+    });
+  });
+}
+renderQuiz();
+</script>
+</body>
+</html>
