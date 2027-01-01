@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow" />
+<title>饮冰室 · 2026 年度群聊报告特刊</title>
+<style>
+:root {
+  --bg: #070712;
+  --card: rgba(18, 19, 38, 0.78);
+  --border: rgba(167, 139, 250, 0.18);
+  --glow: rgba(250, 204, 21, 0.4);
+  --gold: #facc15;
+  --amber: #fb923c;
+  --violet: #a78bfa;
+  --pink: #f472b6;
+  --cyan: #22d3ee;
+  --green: #34d399;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+body { background: radial-gradient(ellipse 80% 45% at 15% 0%, rgba(167,139,250,0.16), transparent 60%), radial-gradient(ellipse 70% 45% at 85% 10%, rgba(250,204,21,0.11), transparent 60%), var(--bg); min-height: 100vh; overflow-x: hidden; line-height: 1.65; }
+#bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.7; }
+
+.topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(7, 7, 18, 0.82); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+.topnav-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+.brand { font-weight: 900; font-size: 15px; background: linear-gradient(90deg, var(--gold), var(--pink), var(--violet)); -webkit-background-clip: text; color: transparent; white-space: nowrap; flex-shrink: 0; }
+.nav-links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; padding: 5px 11px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; transition: all .2s; }
+.nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(167,139,250,0.18); border-color: rgba(167,139,250,0.45); }
+.nav-switch { margin-left: auto; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.4) !important; color: #bae6fd !important; font-weight: 700; }
+
+main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 18px 90px; }
+section { padding: 72px 0 22px; }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* Hero */
+.hero { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 86px; padding-bottom: 32px; }
+.hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.35); color: #fde047; font-size: 13px; letter-spacing: 1.5px; margin-bottom: 18px; font-weight: 700; }
+.hero h1 { font-size: clamp(42px, 8.5vw, 80px); font-weight: 900; letter-spacing: 3px; line-height: 1.1; background: linear-gradient(120deg, #fef08a 0%, #fb923c 35%, #f472b6 70%, #a78bfa 100%); -webkit-background-clip: text; color: transparent; margin-bottom: 12px; }
+.hero-sub { max-width: 680px; color: #cbd5e1; font-size: 15px; margin-bottom: 30px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%; margin-bottom: 30px; }
+.kpi-card { background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 14px; position: relative; overflow: hidden; }
+.kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--pink), var(--violet)); }
+.kpi-val { font-size: clamp(26px, 4vw, 38px); font-weight: 900; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, #fff, #fde047); -webkit-background-clip: text; color: transparent; line-height: 1.15; }
+.kpi-card.v2 .kpi-val { background: linear-gradient(135deg, #e9d5ff, #22d3ee); -webkit-background-clip: text; color: transparent; }
+.kpi-label { font-size: 13px; font-weight: 700; margin-top: 6px; }
+.kpi-sub { font-size: 12px; color: var(--dim); margin-top: 3px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; border: none; transition: all .2s; }
+.btn-primary { background: linear-gradient(135deg, #d97706, #ec4899 55%, #7c3aed); color: #fff; box-shadow: 0 8px 26px rgba(236,72,153,0.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(250,204,21,0.32); }
+.btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--gold); background: rgba(250,204,21,0.1); }
+
+.sec-head { margin-bottom: 24px; }
+.sec-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: var(--gold); margin-bottom: 5px; }
+.sec-title { font-size: clamp(23px, 4vw, 34px); font-weight: 900; margin-bottom: 6px; }
+.sec-desc { color: var(--muted); font-size: 14px; max-width: 740px; }
+
+.card { background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.card-title { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* 365 Calendar Heatmap */
+.cal-scroll { overflow-x: auto; padding-bottom: 8px; }
+.cal-grid { display: grid; grid-template-rows: repeat(7, 14px); grid-auto-flow: column; grid-auto-columns: 14px; gap: 3px; width: max-content; }
+.cal-cell { width: 14px; height: 14px; border-radius: 3px; cursor: pointer; transition: transform .15s; }
+.cal-cell:hover { transform: scale(1.35); outline: 1px solid #fff; z-index: 2; }
+.cal-legend { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--dim); margin-top: 10px; flex-wrap: wrap; }
+.cal-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.chart-wrap { width: 100%; position: relative; }
+.chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart-tip { position: absolute; pointer-events: none; background: rgba(7,7,18,0.95); border: 1px solid var(--gold); border-radius: 10px; padding: 8px 12px; font-size: 12px; color: #fff; opacity: 0; transition: opacity .15s; z-index: 25; white-space: nowrap; }
+
+/* Word Cloud */
+.word-cloud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.w-chip { padding: 6px 13px; border-radius: 999px; background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3); font-weight: 700; transition: transform .2s; }
+.w-chip:hover { transform: scale(1.06); border-color: var(--gold); }
+
+/* Ranking YoY Bars */
+.rank-row { display: grid; grid-template-columns: 122px 1fr 145px; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed rgba(148,163,184,0.12); font-size: 13.5px; cursor: pointer; transition: background .15s; border-radius: 8px; }
+.rank-row:hover { background: rgba(255,255,255,0.04); padding-left: 6px; padding-right: 6px; }
+.bar-bg { height: 11px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.yoy-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; margin-left: 4px; }
+.yoy-up { background: rgba(52,211,153,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.4); }
+.yoy-down { background: rgba(148,163,184,0.14); color: #94a3b8; }
+.yoy-new { background: rgba(232,121,249,0.2); color: #f0abfc; border: 1px solid rgba(232,121,249,0.45); }
+
+/* 12 Months Cards */
+.m-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; transition: transform .2s, border-color .2s; }
+.m-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+.m-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.m-num { font-size: 20px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+.m-tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(244,114,182,0.15); color: #f9a8d4; border: 1px solid rgba(244,114,182,0.35); font-weight: 700; }
+.m-title { font-size: 14.5px; font-weight: 800; color: #fff; }
+.m-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.m-peak { margin-top: auto; padding-top: 6px; font-size: 11.5px; color: var(--cyan); border-top: 1px dashed rgba(148,163,184,0.14); }
+
+/* Repeats & Pairs */
+.rep-item { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 11px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); margin-bottom: 8px; }
+.rep-b { min-width: 50px; text-align: center; padding: 3px 7px; border-radius: 8px; font-weight: 800; font-size: 12.5px; background: rgba(250,204,21,0.18); color: #fde047; border: 1px solid rgba(250,204,21,0.35); }
+
+/* Awards */
+.award-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 17px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; transition: all .22s; }
+.award-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+.award-name { font-size: 12px; color: var(--gold); font-weight: 800; }
+.award-winner { font-size: 19px; font-weight: 900; }
+.award-stat { font-size: 12px; color: var(--cyan); font-weight: 600; }
+.award-desc { font-size: 12.5px; color: var(--muted); }
+
+/* Member Cards */
+.member-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.m-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; transition: all .2s; }
+.m-pill:hover { color: #fff; border-color: var(--violet); }
+.m-pill.active { color: #fff; background: linear-gradient(135deg, rgba(250,204,21,0.22), rgba(236,72,153,0.24)); border-color: var(--gold); }
+
+.prof-card { background: linear-gradient(160deg, rgba(20,21,42,0.95), rgba(10,10,24,0.98)); border: 1px solid rgba(250,204,21,0.38); border-radius: 22px; padding: 24px; }
+.prof-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.prof-av { width: 64px; height: 64px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 32px; background: rgba(167,139,250,0.12); border: 2px solid var(--gold); }
+.stat6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; }
+.st-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 11px 8px; text-align: center; }
+.st-num { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.st-lbl { font-size: 11px; color: var(--dim); margin-top: 2px; }
+.mini-tag { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #e2e8f0; display: inline-block; margin: 2px; }
+.partner-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 10px; background: rgba(244,114,182,0.12); border: 1px solid rgba(244,114,182,0.35); color: #fbcfe8; font-size: 12.5px; cursor: pointer; margin: 2px; }
+
+/* Quiz */
+.quiz-box { max-width: 740px; margin: 0 auto; }
+.q-opt { width: 100%; text-align: left; padding: 12px 15px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #fff; font-size: 14px; cursor: pointer; margin-bottom: 9px; transition: all .2s; }
+.q-opt:hover:not(:disabled) { border-color: var(--gold); background: rgba(250,204,21,0.1); }
+.q-opt.correct { background: rgba(52,211,153,0.2); border-color: var(--green); color: #a7f3d0; }
+.q-opt.wrong { background: rgba(244,63,94,0.2); border-color: #f43f5e; color: #fecdd3; }
+
+.modal { position: fixed; inset: 0; z-index: 999; background: rgba(4,4,12,0.88); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal.open { display: flex; }
+.modal-box { background: #121326; border: 1px solid var(--gold); border-radius: 20px; max-width: 450px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px; text-align: center; }
+.modal-box img { width: 100%; border-radius: 12px; margin: 12px 0; display: block; }
+.toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(18,19,38,0.96); border: 1px solid var(--gold); color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 1200; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .stat6 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 520px) {
+  .stat6 { grid-template-columns: repeat(2, 1fr); }
+  .rank-row { grid-template-columns: 96px 1fr 122px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand">✨ 饮冰室 · 2026</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero" class="active">总览</a>
+      <a href="#cal365">365天日历</a>
+      <a href="#ranking">势力洗牌</a>
+      <a href="#months">十二月画卷</a>
+      <a href="#hajimi">哈基米与名梗</a>
+      <a href="#awards">年度大奖</a>
+      <a href="#members">2026战报卡</a>
+      <a href="#quiz">随堂测</a>
+      <a href="./index.html" class="nav-switch">❄️ 切回十年总览</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section id="hero" class="hero">
+    <div class="hero-pill">🏆 2026.01.01 — 2026.12.31 · 365/365 全年无休特刊</div>
+    <h1>饮冰室 · 2026</h1>
+    <p class="hero-sub">应盛江现场点单加更！这一年，我们逆势回暖 +13.4%，365 天零冷场，单条均长 6.9 字创十年新高；群里的话题「越来越成年人了」，却也在 12 月迎来了首位 AI 群友「哈基米」。</p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val" data-count="96566">0</div>
+        <div class="kpi-label">2026 全年总消息</div>
+        <div class="kpi-sub">人类 95,310 + 哈基米 1,256</div>
+      </div>
+      <div class="kpi-card v2">
+        <div class="kpi-val">+13.4%</div>
+        <div class="kpi-label">同比 2025 逆势回暖</div>
+        <div class="kpi-sub">共敲下 65.5 万字 + 5,338 张图</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">6.9 字</div>
+        <div class="kpi-label">单条均长创十年新高</div>
+        <div class="kpi-sub">告别水群，进入深度交流期</div>
+      </div>
+      <div class="kpi-card v2">
+        <div class="kpi-val">365 / 365</div>
+        <div class="kpi-label">全年一天未断更</div>
+        <div class="kpi-sub">眼镜本人 365 天真·满勤！</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a href="#members" class="btn btn-primary">🪪 领取 2026 专属年度战报卡</a>
+      <a href="#ranking" class="btn btn-ghost">🚀 看谁 2026 逆袭最猛 ↓</a>
+      <a href="./index.html" class="btn btn-ghost">❄️ 查看十年完整版</a>
+    </div>
+  </section>
+
+  <!-- 365 CALENDAR & MONTHLY -->
+  <section id="cal365" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">PART 01 · 365 DAYS HEATMAP</div>
+      <h2 class="sec-title">2026 全年 365 天热力墙与年度热词</h2>
+      <p class="sec-desc">365 个小方格里没有任何一个空格——每一天都有饮冰室的灯光亮着！点击或悬停任意一天可查看当日消息数。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🟩 2026 全勤热力日历（365/365 天零冷场）</div>
+        <span id="calReadout" style="font-size:13px;color:var(--gold);font-weight:700">🔥 全年单日最高：2026-04-03（895 条）</span>
+      </div>
+      <div class="cal-scroll"><div class="cal-grid" id="calGrid"></div></div>
+      <div class="cal-legend">
+        <span>冷清</span>
+        <span class="cal-swatch" style="background:#1e293b"></span>
+        <span class="cal-swatch" style="background:#312e81"></span>
+        <span class="cal-swatch" style="background:#7c3aed"></span>
+        <span class="cal-swatch" style="background:#ec4899"></span>
+        <span class="cal-swatch" style="background:#facc15"></span>
+        <span>爆聊（600+条）</span>
+        <span style="margin-left:auto;color:var(--muted)">1月最热（11,192条）· 7月最舒缓（5,144条）</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div class="card-title">📊 2026 月度走势（1月–12月）</div></div>
+        <div class="chart-wrap" id="mChartWrap">
+          <div class="chart-tip" id="mTip"></div>
+          <div id="mChart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">☁️ 2026 饮冰室年度热词榜</div>
+          <span style="font-size:12px;color:var(--cyan)">AI 冲进前三！</span>
+        </div>
+        <div class="word-cloud" id="wordCloud"></div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px dashed rgba(148,163,184,0.16);font-size:12.5px;color:var(--muted)" id="gameThemeLine"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANKING YOY -->
+  <section id="ranking" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">PART 02 · POWER SHIFT 2026 vs 2025</div>
+      <h2 class="sec-title">2026 势力洗牌榜：谁在逆袭狂飙？</h2>
+      <p class="sec-desc">对比 2025 年数据：佛队近乎翻倍（+97.3%）、盛江暴涨 +85.3% 逆袭冲上年度第二、添腹一饼暴涨 +79.4% 杀进前四、AI 哈基米仅用 28 天空降第十！点击任意成员直达他的 2026 战报卡。</p>
+    </div>
+    <div class="card" id="rankingList"></div>
+  </section>
+
+  <!-- 12 MONTHS STORY -->
+  <section id="months" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">PART 03 · 12 CHAPTERS OF 2026</div>
+      <h2 class="sec-title">2026 十二个月记忆画卷</h2>
+      <p class="sec-desc">刚刚过去的这 12 个月，每个月咱们都在聊些什么鬼东西？逐月翻开 2026 的鲜活切片。</p>
+    </div>
+    <div class="grid-3" id="monthsGrid"></div>
+  </section>
+
+  <!-- HAJIMI + REPEATS + PAIRS -->
+  <section id="hajimi" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">PART 04 · AI ERA & 2026 MEMES</div>
+      <h2 class="sec-title">「哈基米」降临实录、年度复读机与神仙搭子</h2>
+      <p class="sec-desc">2026 年 12 月 2 日 23:24，饮冰室迎来史上第一位硅基群友；而人类的本质，依然是整齐划一的复读机与互怼搭子。</p>
+    </div>
+
+    <div class="card" style="border-color:rgba(232,121,249,0.45);background:linear-gradient(135deg,rgba(88,28,135,0.22),rgba(18,19,38,0.88))">
+      <div class="card-head">
+        <div class="card-title">🤖 2026 年度特别档案：谁最爱调戏「哈基米」？</div>
+        <span style="font-size:12.5px;color:#f0abfc;font-weight:700">28 天输出 1,256 条 / 47,300+ 字 · 均长 37.4 字碾压人类</span>
+      </div>
+      <div id="hajimiList"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div class="card-title">🦜 2026 复读机名场面 TOP 10</div></div>
+        <div id="rep2026"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">🤝 2026 年度神仙搭子 TOP 8</div><span style="font-size:12px;color:var(--dim)">45 秒内高频互动</span></div>
+        <div id="pairs2026"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">PART 05 · 2026 ANNUAL AWARDS</div>
+      <h2 class="sec-title">2026 饮冰室年度风云颁奖典礼</h2>
+      <p class="sec-desc">12 项 2026 专属年度大奖，点击任意奖杯可直达获奖群友的 2026 专属战报卡！</p>
+    </div>
+    <div class="grid-4" id="awardsGrid"></div>
+  </section>
+
+  <!-- PERSONAL 2026 CARD -->
+  <section id="members" class="reveal">
+    <div class="sec-head">
+      <div class="sec-eyebrow">PART 06 · YOUR 2026 REPORT CARD</div>
+      <h2 class="sec-title">2026 群友专属「年度个人成绩单」</h2>
+      <p class="sec-desc">点选你的代号（含 AI 哈基米专属赛博卡！），查看 2026 排名、同比 2025 涨跌、12 个月轨迹并一键导出 2026 专属 PNG 海报！</p>
+    </div>
+    <div class="member-pills" id="memberPills"></div>
+    <div class="prof-card" id="profCard"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="reveal">
+    <div class="sec-head" style="text-align:center">
+      <div class="sec-eyebrow">PART 07 · 2026 MEMORY QUIZ</div>
+      <h2 class="sec-title">2026 年度记忆随堂测（6 题）</h2>
+      <p class="sec-desc" style="margin:0 auto">刚刚过去这一年的群史真题，看看谁的记忆最靠谱！</p>
+    </div>
+    <div class="card quiz-box" id="quizBox"></div>
+  </section>
+
+  <div style="text-align:center;padding:42px 20px;border:1px solid var(--border);border-radius:22px;background:rgba(167,139,250,0.06);margin-top:20px">
+    <h2 style="font-size:28px;font-weight:900;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;color:transparent;margin-bottom:10px">再见 2026，你好 2027！</h2>
+    <p style="color:#cbd5e1;max-width:580px;margin:0 auto 18px;font-size:14.5px">365 天一天没断更，从年初的张杰机甲聊到年底的哈基米，愿 2027 饮冰室全员身体健康、少加点班、多摸点鱼、永远有车上号！</p>
+    <a href="./index.html" class="btn btn-primary">❄️ 返回《饮冰室 · 十年完整版（2017–2027）》</a>
+  </div>
+</main>
+
+<div class="modal" id="posterModal">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <b>🪪 2026 年度专属战报海报</b>
+      <button onclick="closePoster()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px">✕ 关闭</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:4px">手机端长按图片保存，电脑端点击下方下载 PNG 发群！</p>
+    <img id="posterImg" alt="2026个人战报海报" />
+    <div style="display:flex;gap:10px;justify-content:center">
+      <a id="posterDl" class="btn btn-primary" download="饮冰室2026战报.png" style="padding:9px 18px;font-size:13px">⬇️ 下载高清 PNG</a>
+      <button class="btn btn-ghost" onclick="closePoster()" style="padding:9px 16px;font-size:13px">关闭</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const D = {"overview": {"year": 2026, "humanMsgs": 95310, "aiMsgs": 1256, "aiChars": 46995, "totalAll": 96566, "totalChars": 655345, "avgLen": 6.9, "imgs2026": 5338, "activeDays": 365, "yoyMsgsPct": 13.4, "hajimiFirst": "2026-12-02 23:24:05", "hajimiDays": 28}, "monthly": [11192, 8037, 10467, 7662, 7787, 5190, 5144, 6996, 8689, 9502, 6219, 8425], "hourly": [3904, 1420, 475, 132, 24, 12, 51, 162, 1426, 5799, 8079, 7885, 2890, 3354, 7085, 9352, 9788, 6372, 5469, 4668, 4790, 3811, 3642, 4720], "weekday": [12881, 16456, 15011, 15656, 17444, 10891, 6971], "cal365": [["2026-01-01", 101], ["2026-01-02", 267], ["2026-01-03", 174], ["2026-01-04", 229], ["2026-01-05", 458], ["2026-01-06", 485], ["2026-01-07", 486], ["2026-01-08", 379], ["2026-01-09", 633], ["2026-01-10", 286], ["2026-01-11", 126], ["2026-01-12", 271], ["2026-01-13", 780], ["2026-01-14", 308], ["2026-01-15", 498], ["2026-01-16", 285], ["2026-01-17", 162], ["2026-01-18", 127], ["2026-01-19", 425], ["2026-01-20", 621], ["2026-01-21", 189], ["2026-01-22", 589], ["2026-01-23", 529], ["2026-01-24", 228], ["2026-01-25", 90], ["2026-01-26", 295], ["2026-01-27", 486], ["2026-01-28", 471], ["2026-01-29", 402], ["2026-01-30", 559], ["2026-01-31", 253], ["2026-02-01", 296], ["2026-02-02", 350], ["2026-02-03", 418], ["2026-02-04", 357], ["2026-02-05", 331], ["2026-02-06", 551], ["2026-02-07", 265], ["2026-02-08", 184], ["2026-02-09", 391], ["2026-02-10", 184], ["2026-02-11", 206], ["2026-02-12", 209], ["2026-02-13", 186], ["2026-02-14", 347], ["2026-02-15", 316], ["2026-02-16", 282], ["2026-02-17", 373], ["2026-02-18", 268], ["2026-02-19", 160], ["2026-02-20", 174], ["2026-02-21", 102], ["2026-02-22", 143], ["2026-02-23", 99], ["2026-02-24", 410], ["2026-02-25", 237], ["2026-02-26", 341], ["2026-02-27", 381], ["2026-02-28", 476], ["2026-03-01", 109], ["2026-03-02", 240], ["2026-03-03", 175], ["2026-03-04", 132], ["2026-03-05", 272], ["2026-03-06", 156], ["2026-03-07", 274], ["2026-03-08", 229], ["2026-03-09", 583], ["2026-03-10", 232], ["2026-03-11", 206], ["2026-03-12", 395], ["2026-03-13", 375], ["2026-03-14", 272], ["2026-03-15", 145], ["2026-03-16", 206], ["2026-03-17", 709], ["2026-03-18", 496], ["2026-03-19", 472], ["2026-03-20", 673], ["2026-03-21", 222], ["2026-03-22", 257], ["2026-03-23", 392], ["2026-03-24", 537], ["2026-03-25", 625], ["2026-03-26", 409], ["2026-03-27", 416], ["2026-03-28", 414], ["2026-03-29", 167], ["2026-03-30", 345], ["2026-03-31", 332], ["2026-04-01", 415], ["2026-04-02", 183], ["2026-04-03", 895], ["2026-04-04", 131], ["2026-04-05", 257], ["2026-04-06", 232], ["2026-04-07", 446], ["2026-04-08", 77], ["2026-04-09", 121], ["2026-04-10", 583], ["2026-04-11", 265], ["2026-04-12", 152], ["2026-04-13", 211], ["2026-04-14", 379], ["2026-04-15", 162], ["2026-04-16", 242], ["2026-04-17", 226], ["2026-04-18", 255], ["2026-04-19", 136], ["2026-04-20", 120], ["2026-04-21", 318], ["2026-04-22", 319], ["2026-04-23", 170], ["2026-04-24", 163], ["2026-04-25", 155], ["2026-04-26", 109], ["2026-04-27", 277], ["2026-04-28", 349], ["2026-04-29", 147], ["2026-04-30", 167], ["2026-05-01", 140], ["2026-05-02", 38], ["2026-05-03", 66], ["2026-05-04", 127], ["2026-05-05", 198], ["2026-05-06", 275], ["2026-05-07", 152], ["2026-05-08", 582], ["2026-05-09", 567], ["2026-05-10", 86], ["2026-05-11", 337], ["2026-05-12", 390], ["2026-05-13", 213], ["2026-05-14", 350], ["2026-05-15", 841], ["2026-05-16", 213], ["2026-05-17", 153], ["2026-05-18", 240], ["2026-05-19", 169], ["2026-05-20", 199], ["2026-05-21", 476], ["2026-05-22", 313], ["2026-05-23", 148], ["2026-05-24", 74], ["2026-05-25", 82], ["2026-05-26", 158], ["2026-05-27", 426], ["2026-05-28", 348], ["2026-05-29", 235], ["2026-05-30", 53], ["2026-05-31", 138], ["2026-06-01", 112], ["2026-06-02", 391], ["2026-06-03", 601], ["2026-06-04", 273], ["2026-06-05", 152], ["2026-06-06", 85], ["2026-06-07", 66], ["2026-06-08", 162], ["2026-06-09", 207], ["2026-06-10", 293], ["2026-06-11", 90], ["2026-06-12", 131], ["2026-06-13", 60], ["2026-06-14", 61], ["2026-06-15", 178], ["2026-06-16", 210], ["2026-06-17", 83], ["2026-06-18", 321], ["2026-06-19", 68], ["2026-06-20", 93], ["2026-06-21", 42], ["2026-06-22", 99], ["2026-06-23", 182], ["2026-06-24", 149], ["2026-06-25", 146], ["2026-06-26", 283], ["2026-06-27", 97], ["2026-06-28", 157], ["2026-06-29", 342], ["2026-06-30", 56], ["2026-07-01", 273], ["2026-07-02", 200], ["2026-07-03", 209], ["2026-07-04", 70], ["2026-07-05", 51], ["2026-07-06", 176], ["2026-07-07", 115], ["2026-07-08", 183], ["2026-07-09", 230], ["2026-07-10", 260], ["2026-07-11", 43], ["2026-07-12", 90], ["2026-07-13", 244], ["2026-07-14", 248], ["2026-07-15", 137], ["2026-07-16", 60], ["2026-07-17", 299], ["2026-07-18", 203], ["2026-07-19", 10], ["2026-07-20", 50], ["2026-07-21", 250], ["2026-07-22", 246], ["2026-07-23", 114], ["2026-07-24", 123], ["2026-07-25", 72], ["2026-07-26", 34], ["2026-07-27", 124], ["2026-07-28", 173], ["2026-07-29", 324], ["2026-07-30", 155], ["2026-07-31", 378], ["2026-08-01", 82], ["2026-08-02", 167], ["2026-08-03", 376], ["2026-08-04", 136], ["2026-08-05", 235], ["2026-08-06", 200], ["2026-08-07", 319], ["2026-08-08", 96], ["2026-08-09", 63], ["2026-08-10", 251], ["2026-08-11", 360], ["2026-08-12", 247], ["2026-08-13", 273], ["2026-08-14", 269], ["2026-08-15", 181], ["2026-08-16", 129], ["2026-08-17", 230], ["2026-08-18", 348], ["2026-08-19", 386], ["2026-08-20", 475], ["2026-08-21", 216], ["2026-08-22", 340], ["2026-08-23", 155], ["2026-08-24", 135], ["2026-08-25", 240], ["2026-08-26", 228], ["2026-08-27", 138], ["2026-08-28", 241], ["2026-08-29", 124], ["2026-08-30", 126], ["2026-08-31", 230], ["2026-09-01", 428], ["2026-09-02", 270], ["2026-09-03", 286], ["2026-09-04", 139], ["2026-09-05", 170], ["2026-09-06", 24], ["2026-09-07", 191], ["2026-09-08", 421], ["2026-09-09", 475], ["2026-09-10", 333], ["2026-09-11", 443], ["2026-09-12", 483], ["2026-09-13", 123], ["2026-09-14", 334], ["2026-09-15", 358], ["2026-09-16", 276], ["2026-09-17", 317], ["2026-09-18", 298], ["2026-09-19", 72], ["2026-09-20", 358], ["2026-09-21", 441], ["2026-09-22", 493], ["2026-09-23", 281], ["2026-09-24", 389], ["2026-09-25", 183], ["2026-09-26", 109], ["2026-09-27", 86], ["2026-09-28", 211], ["2026-09-29", 253], ["2026-09-30", 444], ["2026-10-01", 190], ["2026-10-02", 252], ["2026-10-03", 266], ["2026-10-04", 138], ["2026-10-05", 167], ["2026-10-06", 147], ["2026-10-07", 71], ["2026-10-08", 425], ["2026-10-09", 459], ["2026-10-10", 464], ["2026-10-11", 183], ["2026-10-12", 329], ["2026-10-13", 320], ["2026-10-14", 479], ["2026-10-15", 175], ["2026-10-16", 299], ["2026-10-17", 177], ["2026-10-18", 141], ["2026-10-19", 258], ["2026-10-20", 282], ["2026-10-21", 159], ["2026-10-22", 289], ["2026-10-23", 367], ["2026-10-24", 399], ["2026-10-25", 99], ["2026-10-26", 357], ["2026-10-27", 680], ["2026-10-28", 389], ["2026-10-29", 380], ["2026-10-30", 669], ["2026-10-31", 492], ["2026-11-01", 219], ["2026-11-02", 582], ["2026-11-03", 322], ["2026-11-04", 377], ["2026-11-05", 312], ["2026-11-06", 81], ["2026-11-07", 150], ["2026-11-08", 107], ["2026-11-09", 57], ["2026-11-10", 76], ["2026-11-11", 48], ["2026-11-12", 87], ["2026-11-13", 212], ["2026-11-14", 94], ["2026-11-15", 82], ["2026-11-16", 146], ["2026-11-17", 136], ["2026-11-18", 486], ["2026-11-19", 249], ["2026-11-20", 150], ["2026-11-21", 148], ["2026-11-22", 137], ["2026-11-23", 271], ["2026-11-24", 267], ["2026-11-25", 187], ["2026-11-26", 441], ["2026-11-27", 120], ["2026-11-28", 397], ["2026-11-29", 45], ["2026-11-30", 233], ["2026-12-01", 134], ["2026-12-02", 167], ["2026-12-03", 442], ["2026-12-04", 178], ["2026-12-05", 144], ["2026-12-06", 78], ["2026-12-07", 71], ["2026-12-08", 101], ["2026-12-09", 260], ["2026-12-10", 445], ["2026-12-11", 412], ["2026-12-12", 111], ["2026-12-13", 135], ["2026-12-14", 256], ["2026-12-15", 342], ["2026-12-16", 488], ["2026-12-17", 492], ["2026-12-18", 692], ["2026-12-19", 256], ["2026-12-20", 151], ["2026-12-21", 183], ["2026-12-22", 273], ["2026-12-23", 345], ["2026-12-24", 346], ["2026-12-25", 379], ["2026-12-26", 113], ["2026-12-27", 125], ["2026-12-28", 122], ["2026-12-29", 358], ["2026-12-30", 210], ["2026-12-31", 616]], "games": [["Steam / 主机", 372], ["GTA / 3A大作", 213], ["彩虹六号 R6", 172], ["战地 / 三角洲 / FPS", 126], ["二游 / 抽卡", 93], ["怪猎荒野 / MHW", 66], ["APEX", 8], ["LOL / 竞技", 5]], "themes": [["职场与摸鱼", 1524], ["美食与干饭", 946], ["硬件与数码", 712], ["车房与生活", 711], ["AI 与大模型", 306], ["股市与理财", 130]], "topWords": [["收到", 267], ["遗憾", 259], ["ai", 256], ["是啊", 207], ["来了", 186], ["是的", 139], ["pro", 128], ["这样", 123], ["上号", 121], ["ps", 107], ["人呢", 105], ["ns", 102], ["no", 97], ["不行", 95], ["boss", 88], ["gpt", 87], ["sh", 84], ["steam", 83], ["吃什么", 80], ["不对", 77], ["gta", 77], ["今晚", 73], ["是吧", 71], ["gemini", 70]], "topRepeats": [{"count": 9, "people": 9, "ts": "2026-01-01 00:00:29", "text": "新年快乐"}, {"count": 6, "people": 6, "ts": "2026-02-21 17:57:16", "text": "江工太坏了"}, {"count": 5, "people": 5, "ts": "2026-02-15 15:57:59", "text": "ok"}, {"count": 5, "people": 5, "ts": "2026-03-21 21:59:01", "text": "太精了"}, {"count": 5, "people": 5, "ts": "2026-04-17 16:11:56", "text": "不好吃就小楠背锅"}, {"count": 5, "people": 5, "ts": "2026-05-06 20:48:28", "text": "没人r6吗"}, {"count": 5, "people": 5, "ts": "2026-06-13 18:41:55", "text": "带我去"}, {"count": 5, "people": 5, "ts": "2026-07-13 16:35:43", "text": "刷个b站算什么"}, {"count": 5, "people": 5, "ts": "2026-08-01 11:40:50", "text": "有时差"}, {"count": 5, "people": 5, "ts": "2026-09-28 20:45:21", "text": "那我也洗个澡"}], "topPairs": [{"a": "盛江", "aAv": "🍊", "b": "眼镜", "bAv": "👓", "count": 3950}, {"a": "眼镜", "aAv": "👓", "b": "眠眠冰", "bAv": "🍧", "count": 3742}, {"a": "眼镜", "aAv": "👓", "b": "添腹一饼", "bAv": "🥞", "count": 3233}, {"a": "不加香菜", "aAv": "🍟", "b": "眼镜", "bAv": "👓", "count": 3104}, {"a": "盛江", "aAv": "🍊", "b": "添腹一饼", "bAv": "🥞", "count": 2539}, {"a": "盛江", "aAv": "🍊", "b": "眠眠冰", "bAv": "🍧", "count": 2197}, {"a": "添腹一饼", "aAv": "🥞", "b": "眠眠冰", "bAv": "🍧", "count": 1930}, {"a": "不加香菜", "aAv": "🍟", "b": "盛江", "bAv": "🍊", "count": 1631}], "atHajimi": [["盛江", "🍊", 285], ["添腹一饼", "🥞", 203], ["不加香菜", "🍟", 168], ["眼镜", "👓", 128], ["佛队", "🏎️", 5], ["眠眠冰", "🍧", 4], ["小楠", "🌶️", 4], ["Van派尔", "🦇", 2]], "members": [{"rank": 1, "alias": "眼镜", "card": "▓╄→獨﹄無ニ★（ALM）", "title": "被小楠框了", "color": "#38bdf8", "avatar": "👓", "isAI": false, "msgs": 22464, "prev2025": 19855, "yoyPct": 13.1, "sharePct": 23.26, "chars": 166522, "avgLen": 7.4, "activeDays": 365, "months": [2404, 1620, 2419, 1934, 1827, 1537, 1683, 1874, 1808, 2124, 1403, 1831], "peakMonth": 3, "peakMonthCnt": 2419, "peakDay": "2026-05-15", "peakDayCnt": 204, "peakHour": 16, "hours": [823, 232, 80, 34, 0, 0, 2, 11, 445, 1576, 2039, 2029, 675, 755, 1861, 2405, 2512, 1423, 1166, 937, 911, 716, 759, 1073], "workPct": 58.8, "nightPct": 5.2, "imgs": 1184, "repeats": 346, "games": [["Steam / 主机", 105], ["GTA / 3A大作", 44], ["二游 / 抽卡", 37]], "themes": [["职场与摸鱼", 430], ["美食与干饭", 235], ["车房与生活", 165]], "phrases": [["收到", 207], ["遗憾", 52], ["确实", 44], ["来了", 42], ["是啊", 35]], "words": [["收到", 220], ["遗憾", 71], ["ai", 68], ["来了", 62], ["是啊", 54]], "partners": [{"alias": "盛江", "avatar": "🍊", "count": 3950}, {"alias": "眠眠冰", "avatar": "🍧", "count": 3742}, {"alias": "添腹一饼", "avatar": "🥞", "count": 3233}], "latestNight": {"ts": "2026-03-01 03:59:43", "text": "封盘封盘"}, "badge": "2026 真·365天全勤总冠军", "bio": "全年 365 天零缺勤！22,464 条（+13.1%）强势卫冕榜首，口头禅第一名变成打工人味十足的「收到」，还顺手留下了「二游是上班，网游是按时坐牢」的 2026 年度暴言。"}, {"rank": 2, "alias": "盛江", "card": "Mr.shengjiang", "title": "钱多不差这点", "color": "#fb923c", "avatar": "🍊", "isAI": false, "msgs": 18690, "prev2025": 10087, "yoyPct": 85.3, "sharePct": 19.35, "chars": 156041, "avgLen": 8.3, "activeDays": 363, "months": [1445, 1179, 1870, 1572, 1357, 1121, 1338, 1578, 1970, 2377, 1246, 1637], "peakMonth": 10, "peakMonthCnt": 2377, "peakDay": "2026-04-03", "peakDayCnt": 189, "peakHour": 16, "hours": [596, 363, 164, 58, 7, 3, 13, 18, 250, 1112, 1518, 1640, 401, 736, 1328, 1675, 1999, 1217, 1056, 1017, 1060, 847, 753, 859], "workPct": 53.7, "nightPct": 6.4, "imgs": 1017, "repeats": 196, "games": [["Steam / 主机", 166], ["GTA / 3A大作", 114], ["彩虹六号 R6", 41]], "themes": [["职场与摸鱼", 451], ["车房与生活", 259], ["硬件与数码", 208]], "phrases": [["确实", 55], ["上号", 49], ["是的", 45], ["好！", 35], ["遗憾", 25]], "words": [["上号", 98], ["是的", 60], ["今晚", 58], ["ai", 51], ["遗憾", 42]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 3950}, {"alias": "添腹一饼", "avatar": "🥞", "count": 2539}, {"alias": "眠眠冰", "avatar": "🍧", "count": 2197}], "latestNight": {"ts": "2026-05-16 05:28:50", "text": "喝到天亮"}, "badge": "2026 年度逆袭榜眼 · 哈基米首席驯兽师", "bio": "比 2025 暴涨 +85.3% 狂飙 18,690 条，强势反超夺下年度亚军！全年活跃 363 天，均长 8.3 字，既是 2026 最爱调戏哈基米第一人（285 次），也是年度复读名场面「江工太坏了×6」的当事人！"}, {"rank": 3, "alias": "眠眠冰", "card": "AAA眠眠冰（警惕消费陷阱）", "title": "小冰同学", "color": "#818cf8", "avatar": "🍧", "isAI": false, "msgs": 18279, "prev2025": 18920, "yoyPct": -3.4, "sharePct": 18.93, "chars": 100938, "avgLen": 5.5, "activeDays": 307, "months": [3115, 2080, 2735, 850, 1060, 249, 126, 1329, 2343, 1712, 1025, 1655], "peakMonth": 1, "peakMonthCnt": 3115, "peakDay": "2026-01-13", "peakDayCnt": 304, "peakHour": 15, "hours": [863, 319, 93, 10, 6, 4, 14, 34, 223, 1251, 1625, 1590, 710, 569, 1359, 1683, 1645, 1193, 913, 769, 1054, 766, 634, 952], "workPct": 56.4, "nightPct": 7.1, "imgs": 1284, "repeats": 188, "games": [["彩虹六号 R6", 72], ["战地 / 三角洲 / FPS", 21], ["Steam / 主机", 21]], "themes": [["职场与摸鱼", 195], ["硬件与数码", 168], ["美食与干饭", 73]], "phrases": [["是啊", 63], ["遗憾", 57], ["人呢", 56], ["r6", 51], ["难绷", 30]], "words": [["no", 70], ["是啊", 67], ["遗憾", 66], ["人呢", 64], ["woc", 43]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 3742}, {"alias": "盛江", "avatar": "🍊", "count": 2197}, {"alias": "添腹一饼", "avatar": "🥞", "count": 1930}], "latestNight": {"ts": "2026-08-02 05:24:42", "text": "破案了，我说看着"}, "badge": "2026 年度斗图总冠军 · 好价守门员", "bio": "全年输出 18,279 条稳居三甲，更以 1,284 张精准斗图力压眼镜拿下 2026 年度斗图王！从评电驴九号小牛到聊路由器后台，依旧是最靠谱的防消费陷阱警长。"}, {"rank": 4, "alias": "添腹一饼", "card": "添腹一饼", "title": "红警老人", "color": "#facc15", "avatar": "🥞", "isAI": false, "msgs": 12161, "prev2025": 6778, "yoyPct": 79.4, "sharePct": 12.59, "chars": 72715, "avgLen": 6.0, "activeDays": 360, "months": [1677, 1003, 982, 1086, 1183, 707, 812, 918, 762, 1145, 827, 1059], "peakMonth": 1, "peakMonthCnt": 1677, "peakDay": "2026-10-27", "peakDayCnt": 203, "peakHour": 16, "hours": [569, 112, 1, 0, 0, 0, 7, 18, 145, 832, 1198, 1021, 150, 426, 1016, 1363, 1408, 844, 566, 432, 407, 447, 449, 750], "workPct": 60.4, "nightPct": 5.6, "imgs": 671, "repeats": 58, "games": [["彩虹六号 R6", 23], ["Steam / 主机", 22], ["战地 / 三角洲 / FPS", 12]], "themes": [["职场与摸鱼", 185], ["车房与生活", 115], ["美食与干饭", 81]], "phrases": [["这样", 51], ["为啥", 36], ["遗憾", 35], ["是的", 27], ["确实", 23]], "words": [["这样", 57], ["ai", 51], ["遗憾", 39], ["为啥", 38], ["是的", 28]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 3233}, {"alias": "盛江", "avatar": "🍊", "count": 2539}, {"alias": "眠眠冰", "avatar": "🍧", "count": 1930}], "latestNight": null, "badge": "2026 高效摸鱼精算王", "bio": "同比暴涨 +79.4% 冲进 2026 前四（12,161 条），活跃 360 天、工作日摸鱼率 60.4%！全年在股市中概、AI 工具与「为啥 / 这样」之间反复横跳，调戏哈基米 203 次稳居亚军。"}, {"rank": 5, "alias": "不加香菜", "card": "不加香菜", "title": "EDS", "color": "#4ade80", "avatar": "🍟", "isAI": false, "msgs": 10742, "prev2025": 7898, "yoyPct": 36.0, "sharePct": 11.12, "chars": 75104, "avgLen": 7.0, "activeDays": 360, "months": [1037, 794, 878, 1171, 533, 503, 554, 686, 1039, 1101, 974, 1472], "peakMonth": 12, "peakMonthCnt": 1472, "peakDay": "2026-04-03", "peakDayCnt": 158, "peakHour": 16, "hours": [568, 207, 60, 8, 0, 4, 5, 24, 199, 503, 711, 844, 468, 228, 565, 1041, 1074, 867, 840, 624, 575, 414, 422, 491], "workPct": 47.1, "nightPct": 7.8, "imgs": 499, "repeats": 99, "games": [["Steam / 主机", 28], ["战地 / 三角洲 / FPS", 25], ["二游 / 抽卡", 15]], "themes": [["美食与干饭", 244], ["职场与摸鱼", 144], ["硬件与数码", 102]], "phrases": [["吃什么", 39], ["wsm", 30], ["收到", 22], ["到点了", 13], ["nooooo", 12]], "words": [["吃什么", 43], ["pro", 39], ["gpt", 39], ["gemini", 32], ["wsm", 30]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 3104}, {"alias": "盛江", "avatar": "🍊", "count": 1631}, {"alias": "添腹一饼", "avatar": "🥞", "count": 1301}], "latestNight": {"ts": "2026-10-31 05:41:45", "text": "第二章全收集了"}, "badge": "2026 干饭哲学家 · 凌晨收集狂人", "bio": "全年暴涨 +36.0% 突破一万条大关（10,742 条 / 360 天准全勤）！一边用「吃什么 / 到点了」精准报时，一边在 10 月底凌晨 05:41 还在肝出「第二章全收集了」。"}, {"rank": 6, "alias": "小楠", "card": "我么怎不是伤生人", "title": "搬屎大王", "color": "#34d399", "avatar": "🌶️", "isAI": false, "msgs": 3431, "prev2025": 6275, "yoyPct": -45.3, "sharePct": 3.55, "chars": 15960, "avgLen": 4.7, "activeDays": 335, "months": [508, 450, 209, 183, 253, 241, 249, 220, 344, 288, 154, 332], "peakMonth": 1, "peakMonthCnt": 508, "peakDay": "2026-02-14", "peakDayCnt": 54, "peakHour": 19, "hours": [150, 89, 32, 2, 0, 0, 3, 3, 21, 45, 96, 130, 154, 176, 178, 250, 250, 230, 347, 393, 295, 223, 191, 173], "workPct": 32.3, "nightPct": 8.0, "imgs": 225, "repeats": 32, "games": [["彩虹六号 R6", 10], ["战地 / 三角洲 / FPS", 3], ["GTA / 3A大作", 3]], "themes": [["美食与干饭", 55], ["职场与摸鱼", 19], ["硬件与数码", 9]], "phrases": [["sh", 37], ["可以", 19], ["是啊", 15], ["来了", 14], ["没有", 12]], "words": [["sh", 47], ["是啊", 16], ["来了", 16], ["有人", 13], ["rn", 12]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 812}, {"alias": "眠眠冰", "avatar": "🍧", "count": 479}, {"alias": "盛江", "avatar": "🍊", "count": 208}], "latestNight": {"ts": "2026-10-03 03:10:33", "text": "玩过僚机计划吗"}, "badge": "2026 稳定输出老铁 · 背锅侠", "bio": "活跃 335 天稳居年度第六，一句经典的「sh」依旧是饮冰室开黑暗号；4 月 17 日更是收获了全群 5 连复读认证——「不好吃就小楠背锅」。"}, {"rank": 7, "alias": "高贵唐犬", "card": "高贵唐犬", "title": "狗哥", "color": "#c084fc", "avatar": "🐕", "isAI": false, "msgs": 3046, "prev2025": 5033, "yoyPct": -39.5, "sharePct": 3.15, "chars": 20838, "avgLen": 6.8, "activeDays": 296, "months": [278, 239, 627, 334, 335, 288, 98, 152, 186, 224, 210, 75], "peakMonth": 3, "peakMonthCnt": 627, "peakDay": "2026-03-27", "peakDayCnt": 80, "peakHour": 15, "hours": [153, 45, 18, 0, 0, 0, 0, 6, 37, 155, 308, 220, 146, 144, 282, 312, 170, 125, 216, 167, 156, 123, 121, 142], "workPct": 48.4, "nightPct": 7.1, "imgs": 174, "repeats": 50, "games": [["GTA / 3A大作", 16], ["Steam / 主机", 13], ["怪猎荒野 / MHW", 10]], "themes": [["职场与摸鱼", 15], ["车房与生活", 11], ["美食与干饭", 9]], "phrases": [["乐了", 6], ["好爽", 6], ["确实", 6], ["不知道", 4], ["可以", 4]], "words": [["boss", 16], ["dlc", 10], ["好爽", 10], ["demo", 8], ["不知道", 7]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 1161}, {"alias": "盛江", "avatar": "🍊", "count": 285}, {"alias": "眠眠冰", "avatar": "🍧", "count": 164}], "latestNight": {"ts": "2026-03-05 02:25:20", "text": "打硬直推倒用刀"}, "badge": "2026 主机硬核鉴赏官", "bio": "活跃 296 天、输出 3,046 条，「乐了」「好爽」稳居口头禅前二，凌晨两点半还在认真研究「打硬直推倒用刀」，纯度拉满。"}, {"rank": 8, "alias": "巧克力", "card": "巧克力", "title": "巧克力", "color": "#d97706", "avatar": "🍫", "isAI": false, "msgs": 1809, "prev2025": 2344, "yoyPct": -22.8, "sharePct": 1.87, "chars": 17003, "avgLen": 9.4, "activeDays": 137, "months": [306, 102, 156, 110, 667, 214, 12, 75, 45, 19, 21, 82], "peakMonth": 5, "peakMonthCnt": 667, "peakDay": "2026-05-08", "peakDayCnt": 98, "peakHour": 16, "hours": [3, 0, 0, 0, 0, 0, 0, 4, 8, 192, 264, 137, 6, 98, 222, 233, 371, 128, 34, 29, 24, 16, 25, 15], "workPct": 86.3, "nightPct": 0.2, "imgs": 19, "repeats": 20, "games": [["战地 / 三角洲 / FPS", 12], ["Steam / 主机", 9], ["怪猎荒野 / MHW", 1]], "themes": [["美食与干饭", 27], ["硬件与数码", 26], ["职场与摸鱼", 24]], "phrases": [["是的", 7], ["没有", 4], ["啊？", 4], ["没毛病", 4], ["不知道", 4]], "words": [["ai", 19], ["gpt", 14], ["是的", 10], ["codex", 10], ["gemini", 9]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 454}, {"alias": "眠眠冰", "avatar": "🍧", "count": 424}, {"alias": "添腹一饼", "avatar": "🥞", "count": 268}], "latestNight": null, "badge": "2026 摸鱼成神 · 小作文人类第一", "bio": "创造 2026 饮冰室两大神迹：工作日摸鱼率飙升至 86.3%（夜猫仅 0.2%），且人类平均字数 9.4 字全场第一！年初那段「张杰机甲听我召唤」发疯文学至今余音绕梁。"}, {"rank": 9, "alias": "佛队", "card": "高速慈善家", "title": "饮冰妲己", "color": "#fbbf24", "avatar": "🏎️", "isAI": false, "msgs": 1730, "prev2025": 877, "yoyPct": 97.3, "sharePct": 1.79, "chars": 9961, "avgLen": 5.8, "activeDays": 248, "months": [113, 160, 157, 231, 298, 198, 167, 78, 65, 109, 42, 112], "peakMonth": 5, "peakMonthCnt": 298, "peakDay": "2026-06-03", "peakDayCnt": 58, "peakHour": 16, "hours": [36, 11, 0, 0, 0, 0, 6, 26, 29, 54, 140, 96, 66, 86, 120, 193, 206, 89, 101, 140, 94, 63, 91, 83], "workPct": 50.5, "nightPct": 2.7, "imgs": 43, "repeats": 76, "games": [["二游 / 抽卡", 9], ["彩虹六号 R6", 2], ["Steam / 主机", 2]], "themes": [["职场与摸鱼", 28], ["美食与干饭", 9], ["车房与生活", 9]], "phrases": [["收到", 8], ["对啊", 7], ["确实", 6], ["对的", 5], ["人呢", 5]], "words": [["收到", 8], ["对啊", 7], ["怒了", 6], ["对的", 5], ["人呢", 5]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 443}, {"alias": "添腹一饼", "avatar": "🥞", "count": 218}, {"alias": "盛江", "avatar": "🍊", "count": 165}], "latestNight": null, "badge": "2026 年度进步最快王（+97.3%）", "bio": "发言量较 2025 近乎翻倍（+97.3%）！5 月 15 日一句「群里的话题越来越成年人了」，精准点题了饮冰室 2026 年的成长底色。"}, {"rank": 10, "alias": "哈基米", "card": "哈基米（AI群友）", "title": "AI特邀群友", "color": "#e879f9", "avatar": "🤖", "isAI": true, "msgs": 1256, "prev2025": 0, "yoyPct": null, "sharePct": 1.3, "chars": 46995, "avgLen": 37.4, "activeDays": 28, "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1256], "peakMonth": 12, "peakMonthCnt": 1256, "peakDay": "2026-12-11", "peakDayCnt": 165, "peakHour": 19, "hours": [74, 37, 6, 0, 0, 0, 0, 1, 23, 78, 59, 54, 15, 18, 45, 94, 114, 60, 119, 145, 119, 67, 48, 80], "workPct": 0.0, "nightPct": 0.0, "imgs": 61, "repeats": 0, "games": [], "themes": [], "phrases": [["联网查资料", 120], ["R6赛季更新", 45], ["接梗陪聊", 300]], "words": [], "partners": [], "latestNight": null, "badge": "2026 赛博新人王 · 首位硅基群友", "bio": "2026-12-02 23:24 空降饮冰室，短短 28 天狂轰 1,256 条、47,300+ 字（均长 37.4 字降维打击人类），直接杀进 2026 年度总榜 Top 10！查 R6 更新、算账接梗无所不能。"}, {"rank": 11, "alias": "粉红泥头车", "card": "粉红泥头车今天就是要创死你", "title": "🐰兔子", "color": "#fb7185", "avatar": "🐰", "isAI": false, "msgs": 1129, "prev2025": 1825, "yoyPct": -38.1, "sharePct": 1.17, "chars": 9839, "avgLen": 8.7, "activeDays": 176, "months": [99, 153, 316, 43, 71, 52, 15, 42, 65, 167, 40, 66], "peakMonth": 3, "peakMonthCnt": 316, "peakDay": "2026-03-20", "peakDayCnt": 81, "peakHour": 13, "hours": [15, 4, 1, 0, 0, 0, 0, 4, 14, 31, 69, 91, 77, 104, 92, 88, 79, 66, 79, 25, 55, 92, 52, 91], "workPct": 48.2, "nightPct": 1.8, "imgs": 21, "repeats": 24, "games": [["战地 / 三角洲 / FPS", 5], ["Steam / 主机", 3], ["彩虹六号 R6", 3]], "themes": [["硬件与数码", 12], ["职场与摸鱼", 6], ["车房与生活", 5]], "phrases": [["可以", 5], ["哇哦", 4], ["坏了", 3], ["新年快乐", 2], ["妈耶", 2]], "words": [["ai", 5], ["哇哦", 5], ["xt", 4], ["amd", 3], ["wifi", 3]], "partners": [{"alias": "眠眠冰", "avatar": "🍧", "count": 338}, {"alias": "眼镜", "avatar": "👓", "count": 200}, {"alias": "盛江", "avatar": "🍊", "count": 199}], "latestNight": null, "badge": "2026 理性长评担当 · 健康作息标兵", "bio": "均长 8.7 字高居人类第二、夜猫率仅 1.8%！平时发言不多但句句直击要害，活跃 176 天稳稳在线。"}, {"rank": 12, "alias": "Van派尔", "card": "奴役人类的邪恶Van派尔", "title": "话不能信", "color": "#2dd4bf", "avatar": "🦇", "isAI": false, "msgs": 643, "prev2025": 558, "yoyPct": 15.2, "sharePct": 0.67, "chars": 2904, "avgLen": 4.5, "activeDays": 168, "months": [59, 76, 54, 83, 77, 6, 23, 17, 23, 81, 92, 52], "peakMonth": 11, "peakMonthCnt": 92, "peakDay": "2026-04-10", "peakDayCnt": 40, "peakHour": 20, "hours": [40, 11, 10, 14, 8, 1, 1, 3, 32, 14, 41, 25, 4, 6, 13, 15, 27, 37, 61, 71, 94, 33, 39, 43], "workPct": 20.7, "nightPct": 12.9, "imgs": 55, "repeats": 20, "games": [["GTA / 3A大作", 3], ["怪猎荒野 / MHW", 2], ["二游 / 抽卡", 1]], "themes": [["职场与摸鱼", 8], ["美食与干饭", 5], ["车房与生活", 1]], "phrases": [["我的呢", 4], ["确实", 4], ["吃什么", 3], ["笑死", 3], ["遗憾", 3]], "words": [["我的呢", 4], ["吃什么", 3], ["笑死", 3], ["遗憾", 3], ["tm", 3]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 198}, {"alias": "盛江", "avatar": "🍊", "count": 60}, {"alias": "不加香菜", "avatar": "🍟", "count": 54}], "latestNight": {"ts": "2026-10-30 04:29:11", "text": "凌晨四点半还在刷手机"}, "badge": "2026 深夜吃瓜常青树", "bio": "较 2025 逆势增长 +15.2%，活跃 168 天，一句「我的呢」「笑死」「吃什么」精准穿梭在饮冰室的白天与凌晨四点。"}, {"rank": 13, "alias": "作死", "card": "广告位招租", "title": "作死", "color": "#f87171", "avatar": "🎯", "isAI": false, "msgs": 379, "prev2025": 1700, "yoyPct": -77.7, "sharePct": 0.39, "chars": 2177, "avgLen": 5.7, "activeDays": 62, "months": [13, 19, 11, 11, 73, 21, 15, 17, 5, 66, 121, 7], "peakMonth": 11, "peakMonthCnt": 121, "peakDay": "2026-11-02", "peakDayCnt": 53, "peakHour": 22, "hours": [47, 4, 2, 1, 0, 0, 0, 2, 10, 9, 18, 4, 13, 2, 16, 35, 7, 15, 31, 22, 5, 42, 68, 26], "workPct": 29.3, "nightPct": 14.2, "imgs": 46, "repeats": 9, "games": [["GTA / 3A大作", 2], ["彩虹六号 R6", 1]], "themes": [["职场与摸鱼", 5], ["美食与干饭", 4], ["硬件与数码", 3]], "phrases": [["是的", 5], ["嘿嘿", 3], ["窝趣", 2], ["好心善", 2], ["下午上班", 2]], "words": [["是的", 5], ["boss", 5], ["dlc", 3], ["嘿嘿", 3], ["窝趣", 2]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 67}, {"alias": "高贵唐犬", "avatar": "🐕", "count": 45}, {"alias": "不加香菜", "avatar": "🍟", "count": 13}], "latestNight": {"ts": "2026-05-18 03:00:11", "text": "吓哭了睡不着"}, "badge": "2026 凌晨冲浪硬核玩家", "bio": "虽然 2026 忙于现实发言精简，但 14.2% 凌晨修仙率依旧硬核，凌晨三点还在群里喊「吓哭了睡不着」。"}, {"rank": 14, "alias": "DIY", "card": "DIY", "title": "DIY", "color": "#38bdf8", "avatar": "🔧", "isAI": false, "msgs": 313, "prev2025": 858, "yoyPct": -63.5, "sharePct": 0.32, "chars": 2073, "avgLen": 6.6, "activeDays": 72, "months": [98, 97, 5, 21, 2, 14, 0, 0, 0, 25, 45, 6], "peakMonth": 1, "peakMonthCnt": 98, "peakDay": "2026-01-28", "peakDayCnt": 38, "peakHour": 17, "hours": [8, 8, 1, 3, 1, 0, 0, 0, 7, 9, 26, 15, 15, 1, 13, 19, 13, 71, 33, 13, 18, 10, 16, 13], "workPct": 51.4, "nightPct": 6.7, "imgs": 24, "repeats": 7, "games": [["APEX", 1]], "themes": [["AI 与大模型", 9], ["美食与干饭", 5], ["职场与摸鱼", 5]], "phrases": [["ok", 3], ["遗憾", 2], ["马上来", 2], ["gemini", 2], ["Minecraft", 2]], "words": [["gemini", 10], ["gpt", 9], ["pro", 4], ["遗憾", 3], ["minecraft", 3]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 78}, {"alias": "不加香菜", "avatar": "🍟", "count": 37}, {"alias": "添腹一饼", "avatar": "🥞", "count": 29}], "latestNight": {"ts": "2026-10-18 03:05:38", "text": "在南宁出差"}, "badge": "2026 出差极客 · AI 先锋", "bio": "活跃 72 天，年度高频词直接写着「gemini」「马上来」，哪怕凌晨三点在南宁出差也不忘跟饮冰室报个平安。"}, {"rank": 15, "alias": "口口仙", "card": "口口仙", "title": "阿仙", "color": "#67e8f9", "avatar": "🌫️", "isAI": false, "msgs": 182, "prev2025": 251, "yoyPct": -27.5, "sharePct": 0.19, "chars": 1177, "avgLen": 6.5, "activeDays": 37, "months": [8, 23, 10, 6, 6, 29, 23, 0, 16, 26, 11, 24], "peakMonth": 6, "peakMonthCnt": 29, "peakDay": "2026-10-17", "peakDayCnt": 24, "peakHour": 17, "hours": [10, 4, 4, 2, 2, 0, 0, 0, 2, 12, 3, 4, 0, 7, 16, 7, 5, 31, 13, 21, 20, 13, 2, 4], "workPct": 33.0, "nightPct": 12.1, "imgs": 2, "repeats": 4, "games": [], "themes": [["职场与摸鱼", 5], ["硬件与数码", 4]], "phrases": [["ok", 3], ["新年快乐", 2], ["沟槽的", 2], ["粥底？", 1], ["不是很感兴趣", 1]], "words": [["ok", 4], ["新年快乐", 2], ["沟槽的", 2], ["怎么说", 2], ["um", 2]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 52}, {"alias": "眠眠冰", "avatar": "🍧", "count": 18}, {"alias": "小楠", "avatar": "🌶️", "count": 12}], "latestNight": {"ts": "2026-01-01 00:00:45", "text": "新年快乐"}, "badge": "2026 佛系元老观察员", "bio": "2026 跨年 00:00:46 准时送出祝福，平时低调潜水，偶一冒泡必带「ok」「沟槽的」经典味儿。"}, {"rank": 16, "alias": "彪气盛", "card": "彪气盛📢", "title": "西方媒体", "color": "#f472b6", "avatar": "📢", "isAI": false, "msgs": 127, "prev2025": 415, "yoyPct": -69.4, "sharePct": 0.13, "chars": 807, "avgLen": 6.4, "activeDays": 53, "months": [26, 17, 29, 11, 17, 2, 0, 7, 6, 0, 3, 9], "peakMonth": 3, "peakMonthCnt": 29, "peakDay": "2026-05-18", "peakDayCnt": 14, "peakHour": 15, "hours": [14, 4, 8, 0, 0, 0, 0, 0, 0, 0, 4, 9, 1, 12, 4, 24, 13, 8, 8, 3, 6, 2, 5, 2], "workPct": 38.6, "nightPct": 20.5, "imgs": 4, "repeats": 8, "games": [], "themes": [["职场与摸鱼", 2], ["车房与生活", 1], ["硬件与数码", 1]], "phrases": [["你再查查", 2], ["OK的", 1], ["喜欢 送我", 1], ["那咋啦", 1], ["I drive", 1]], "words": [["谢谢", 2], ["你再查查", 2], ["ok", 1], ["喜欢", 1], ["送我", 1]], "partners": [{"alias": "眼镜", "avatar": "👓", "count": 47}, {"alias": "眠眠冰", "avatar": "🍧", "count": 18}, {"alias": "小楠", "avatar": "🌶️", "count": 7}], "latestNight": {"ts": "2026-02-23 02:42:00", "text": "喜欢 送我"}, "badge": "2026 深夜返场整活嘉宾", "bio": "每次返场都自带 20.5% 深夜高能与经典口头禅「喜欢 送我」「那咋啦」，老将出马依然好笑。"}, {"rank": 17, "alias": "熊猫", "card": "从百草味到三只松鼠", "title": "熊猫", "color": "#e2e8f0", "avatar": "🐼", "isAI": false, "msgs": 93, "prev2025": 30, "yoyPct": null, "sharePct": 0.1, "chars": 776, "avgLen": 8.3, "activeDays": 17, "months": [0, 0, 0, 0, 9, 8, 23, 3, 12, 38, 0, 0], "peakMonth": 10, "peakMonthCnt": 38, "peakDay": "2026-07-09", "peakDayCnt": 20, "peakHour": 17, "hours": [5, 6, 0, 0, 0, 0, 0, 1, 0, 1, 0, 19, 4, 0, 0, 1, 9, 25, 0, 1, 9, 2, 7, 3], "workPct": 60.2, "nightPct": 11.8, "imgs": 6, "repeats": 0, "games": [["Steam / 主机", 1]], "themes": [["车房与生活", 1]], "phrases": [["5.4级", 1], ["准备见证历史", 1], ["震源更浅", 1], ["体感明显", 1], ["我试过", 1]], "words": [["头痛", 2], ["准备见证历", 1], ["震源更浅", 1], ["体感明显", 1], ["没事", 1]], "partners": [{"alias": "眠眠冰", "avatar": "🍧", "count": 19}, {"alias": "眼镜", "avatar": "👓", "count": 12}, {"alias": "小楠", "avatar": "🌶️", "count": 5}], "latestNight": null, "badge": "2026 历史见证者", "bio": "虽然全年仅冒泡 17 天，但均长 8.3 字含金量十足，关键时刻总能精准上线「准备见证历史」。"}], "monthsStory": [{"m": 1, "tag": "开年最热月", "peak": "01-13 (780条)", "title": "11,192 条开年红！张杰机甲与新年flag", "desc": "2026 零点 9 人整齐复读「新年快乐」拉开大幕！1 月创下全年最高月发言量，巧克力放出「逆战来也，张杰机甲听我召唤」发疯文学，大家顺手聊房贷、电驴隧道与江哥想花钱。"}, {"m": 2, "tag": "春节与AI切磋", "peak": "02-06 (551条)", "title": "千问 vs DeepSeek，与 6 连「江工太坏了」", "desc": "春节前后一边约着去串门、聊股市与 QQQ，一边激烈对比国产大模型「千问比 ds 好多了」；2 月 21 日全群 6 人整齐刷屏复读「江工太坏了」成为年度名场面。"}, {"m": 3, "tag": "暴言与座驾", "peak": "03-17 (709条)", "title": "小牛车身九号系统 &「网游是按时坐牢」", "desc": "单月再破万条（10,467 条）！大家深度评测电驴品牌，眼镜留下年度金句「二游是上班的话，网游就是纯纯的按时坐牢」，3 月 21 日全群 5 连复读「太精了」。"}, {"m": 4, "tag": "全年单日峰值!", "peak": "04-03 (895条·史冠)", "title": "4 月 3 日 895 条登顶 2026 单日冠军！", "desc": "清明前夕全群高强度摸鱼狂飙 895 条创 2026 全年单日最高！4 月 17 日再添 5 连神复读「不好吃就小楠背锅」，干饭和「sh 上号」双线拉满。"}, {"m": 5, "tag": "成年人的顿悟", "peak": "05-15 (841条·年度第2)", "title": "「群里的话题越来越成年人了」", "desc": "Cursor 与 AI 成为月度热词，5 月 6 日 5 人齐喊「没人r6吗」；5 月 15 日全群从买车、医保聊到打 mod，佛队一句「群里的话题越来越成年人了」瞬间戳中全员心坎。"}, {"m": 6, "tag": "仲夏与AI编程", "peak": "06-03 (601条)", "title": "Codex / Gemini 入局与「都怪基德洗澡」", "desc": "6 月初全群狂聊 Codex、Gemini 与主机 DLC，一边喊着「纯摸鱼」「带我去」，一边把一切开黑延迟顺理成章甩锅给「都怪基德洗澡」。"}, {"m": 7, "tag": "盛夏夏促", "peak": "07-31 (378条)", "title": "「1 折也不玩」与「刷个 B 站算什么」", "desc": "全年节奏最舒缓的盛夏之月，却依然 31 天零断更！大家嘴硬喊着「1 折也不玩」，7 月 13 日 5 连复读「刷个b站算什么」，顺手还聊起了双重上市与会计心算。"}, {"m": 8, "tag": "夏日回温", "peak": "08-20 (475条)", "title": "「午时已到」「有时差」与拼单日常", "desc": "活跃度回升至近 7,000 条！8 月 1 日 5 连复读「有时差」，8 月 20 日零点眠眠冰一句「午时已到」，白天则是互相问「怎么不跟阿江拼」的实用主义日常。"}, {"m": 9, "tag": "折腾与秋月", "peak": "09-22 (493条)", "title": "NAS、Jellyfin 家庭影院与「那我也洗个澡」", "desc": "单月强势反弹至 8,689 条！9 月大家集体沉迷 NAS、Jellyfin、路由器后台与 Pro 会员白嫖攻略，9 月 28 日 5 人接龙「那我也洗个澡」整齐划一。"}, {"m": 10, "tag": "金秋激辩", "peak": "10-27 (680条)", "title": "9,502 条秋季高潮！Boss 战与远程串流", "desc": "单月直逼一万条！国庆后大伙一边深夜肝 Boss、凌晨五点半全收集，一边深度交流远程串流软件与各种硬核观点，火力全开。"}, {"m": 11, "tag": "大作与大模型", "peak": "11-02 (582条)", "title": "GTA、Claude、GPT 与「反向通勤」", "desc": "11 月热词被 `gta / gpt / ps / pro / gemini / claude` 全面刷屏！香菜灵魂发问「选第三难度是有什么心事吗」，大家在游戏难度与反向通勤间无缝切换。"}, {"m": 12, "tag": "AI 纪元降临!", "peak": "12-18 (692条)", "title": "12 月 2 日「哈基米」空降，饮冰室步入人机共聊时代", "desc": "2026 最具里程碑的一月！12 月 2 日 23:24 首位 AI 群友「哈基米」入群，28 天聊出 1,256 条直接冲进年度前十，盛江、添腹一饼、香菜、眼镜轮番上阵测模型、查攻略，热热闹闹跨入 2027 第十年！"}], "awards": [{"icon": "👑", "award": "2026 真·365天全勤总冠军", "winner": "眼镜", "stat": "22,464 条 · 365/365 天零缺席", "desc": "一整年 365 天居然一天没断过发言，卫冕年度输出王实至名归！"}, {"icon": "🚀", "award": "2026 年度逆袭榜眼奖", "winner": "盛江", "stat": "18,690 条 · 较 2025 暴涨 +85.3%", "desc": "从 2025 年一万条一路狂飙反超至年度第二，活跃 363 天，当之无愧年度最卷！"}, {"icon": "🖼️", "award": "2026 年度斗图总冠军", "winner": "眠眠冰", "stat": "1,284 张精准斗图 · 稳居三甲", "desc": "2026 年力压眼镜夺下斗图冠军，18,279 条稳定输出守护防诈底线。"}, {"icon": "🐟", "award": "2026 摸鱼成神 & 小作文王", "winner": "巧克力", "stat": "工作日摸鱼 86.3% · 均长 9.4 字", "desc": "夜猫率低至 0.2%，把带薪水群和早睡早起同时练到人类极限。"}, {"icon": "📈", "award": "2026 年度进步最快奖", "winner": "佛队", "stat": "较 2025 暴涨 +97.3%（近乎翻倍）", "desc": "2026 全面回归活跃，并贡献了年度最走心总结「群里的话题越来越成年人了」。"}, {"icon": "🤖", "award": "2026 赛博新人王", "winner": "哈基米", "stat": "28 天 1,256 条 · 均长 37.4 字", "desc": "12 月空降即杀入年度 Top 10，帮饮冰室正式开启人机共聊新纪元！"}, {"icon": "🎯", "award": "2026 哈基米首席驯兽师", "winner": "盛江", "stat": "285 次召唤/互动哈基米（全群第一）", "desc": "在所有人类群友里最热衷和 AI 切磋，其次为添腹一饼 (203) 与香菜 (168)。"}, {"icon": "🥞", "award": "2026 高效摸鱼精算王", "winner": "添腹一饼", "stat": "12,161 条（+79.4%）· 摸鱼 60.4%", "desc": "活跃 360 天冲进年度前四，AI、理财、游戏三栖高频输出。"}, {"icon": "🍟", "award": "2026 干饭与收集狂人奖", "winner": "不加香菜", "stat": "10,742 条（+36.0%）· 360 天活跃", "desc": "白天雷打不动灵魂拷问「吃什么」，凌晨 5:41 还在肝「第二章全收集了」。"}, {"icon": "🌶️", "award": "2026 最佳背锅与上号奖", "winner": "小楠", "stat": "活跃 335 天 · 5 连「小楠背锅」", "desc": "用最简短的「sh」召唤兄弟，也用最宽广的胸怀接下了「不好吃就小楠背锅」。"}, {"icon": "🐕", "award": "2026 主机硬核之魂奖", "winner": "高贵唐犬", "stat": "3,046 条 · 296 天在线", "desc": "凌晨两点半还在研究硬直推倒用刀，永远的饮冰室主机品鉴标杆。"}, {"icon": "🐰", "award": "2026 健康作息长评奖", "winner": "粉红泥头车", "stat": "均长 8.7 字（第2）· 夜猫仅 1.8%", "desc": "在一众熬夜水群党里坚持健康作息，每次出手必是高密度干货长评。"}], "quiz": [{"q": "2026 年谁以较 2025 年暴涨 +85.3%（18,690 条）的猛烈势头，逆袭夺下年度榜眼？", "opts": ["眠眠冰", "盛江", "添腹一饼", "不加香菜"], "ans": 1, "exp": "正是催更这份报告的盛江本人！2026 年从 1 万条飙到 18,690 条，还顺手拿下了「哈基米首席驯兽师」（285次）！"}, {"q": "2026 全年 365 天里，哪位狠人达成了「365/365 天一天没漏」的真·全年无休神迹？", "opts": ["眼镜（365天）", "盛江（363天）", "添腹一饼（360天）", "不加香菜（360天）"], "ans": 0, "exp": "眼镜整整 365 天一天不落！盛江 363 天、添腹一饼和香菜 360 天紧随其后，全群 2026 年也实现了 365 天零冷场！"}, {"q": "2026 年谁把「工作日 9-18 点带薪摸鱼率」刷新到了恐怖的 86.3%，同时凌晨发言仅 0.2%？", "opts": ["添腹一饼", "眼镜", "巧克力", "佛队"], "ans": 2, "exp": "巧克力在 2026 年直接摸鱼成神：86.3% 输出全在上班时间，下班倒头就睡，还以 9.4 字均长拿到人类第一！"}, {"q": "2026 年 12 月 2 日空降饮冰室的首位 AI 群友「哈基米」，短短 28 天干到了年度发言榜第几名？", "opts": ["第 18 名", "第 15 名", "第 10 名（1,256条）", "第 5 名"], "ans": 2, "exp": "哈基米 28 天狂写 1,256 条、4.7 万多字（均长 37.4 字！），直接杀进 2026 年度前十！"}, {"q": "2026 年 2 月 21 日，群里 6 个人整齐 6 连复读了哪句经典吐槽？", "opts": ["不好吃就小楠背锅", "江工太坏了", "刷个b站算什么", "没人r6吗"], "ans": 1, "exp": "6 人整齐刷屏「江工太坏了」拿下 2026 除「新年快乐」外的复读榜亚军！（4月是5连「不好吃就小楠背锅」）"}, {"q": "2026 年 5 月 15 日，全群从买车、医保聊到打 mod 时，谁发出了一句直击灵魂的感慨「群里的话题越来越成年人了」？", "opts": ["眼镜", "眠眠冰", "佛队", "粉红泥头车"], "ans": 2, "exp": "正是 2026 发言量暴涨 +97.3% 的佛队！一句话写透了饮冰室 2026 年的真实成长。"}]};
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* Starlight Canvas */
+(function() {
+  const c = document.getElementById('bgCanvas'), ctx = c.getContext('2d');
+  let w, h, pts = [];
+  const rs = () => {
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    pts = Array.from({ length: Math.min(60, Math.floor(w*h/24000)) }, (_, i) => ({
+      x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-.5)*.28, vy: -.15-Math.random()*.3,
+      r: 1+Math.random()*2, col: i%3===0 ? '250,204,21' : (i%3===1 ? '244,114,182' : '167,139,250'), a: .25+Math.random()*.55
+    }));
+  };
+  rs(); addEventListener('resize', rs);
+  const draw = () => {
+    ctx.clearRect(0,0,w,h);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10) { p.y = h+10; p.x = Math.random()*w; }
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${p.col},${p.a})`; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+})();
+
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); }), { threshold: 0.06 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+document.querySelectorAll('[data-count]').forEach(el => {
+  const tgt = +el.dataset.count, st = performance.now();
+  const go = now => {
+    const p = Math.min(1, (now-st)/1000);
+    el.textContent = Math.round(tgt * (1-Math.pow(1-p,3))).toLocaleString();
+    if (p < 1) requestAnimationFrame(go);
+  };
+  requestAnimationFrame(go);
+});
+
+/* 365 Calendar Heatmap */
+(function() {
+  const grid = document.getElementById('calGrid');
+  const ro = document.getElementById('calReadout');
+  // 2026-01-01 is Thursday (pad 3 empty slots Mon-Wed)
+  let html = '<div style="width:14px;height:14px"></div>'.repeat(3);
+  D.cal365.forEach(([date, cnt]) => {
+    const col = cnt >= 600 ? '#facc15' : (cnt >= 380 ? '#ec4899' : (cnt >= 240 ? '#7c3aed' : (cnt >= 120 ? '#312e81' : '#1e293b')));
+    html += `<div class="cal-cell" style="background:${col}" data-d="${date}" data-c="${cnt}" title="${date}: ${cnt}条"></div>`;
+  });
+  grid.innerHTML = html;
+  grid.querySelectorAll('.cal-cell').forEach(c => {
+    const fn = () => { ro.textContent = `📅 ${c.dataset.d}：当日消息 ${(+c.dataset.c).toLocaleString()} 条`; };
+    c.addEventListener('mouseenter', fn);
+    c.addEventListener('click', fn);
+  });
+})();
+
+/* Monthly Bar Chart */
+(function() {
+  const arr = D.monthly, maxV = Math.max(...arr) * 1.15;
+  const W = 500, H = 225, padL = 38, padR = 10, padT = 22, padB = 28;
+  const cw = W-padL-padR, ch = H-padT-padB, bw = cw/12;
+  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  arr.forEach((v, i) => {
+    const bh = (v/maxV)*ch, x = padL+i*bw+5, w = bw-10, y = padT+ch-bh;
+    const isPk = v === Math.max(...arr);
+    svg += `<g class="mb" data-i="${i}" style="cursor:pointer">
+      <rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="5" fill="${isPk?'#facc15':'#a78bfa'}" opacity="${isPk?1:.85}"/>
+      <text x="${x+w/2}" y="${y-5}" text-anchor="middle" fill="${isPk?'#fde047':'#cbd5e1'}" font-size="9.5">${(v/1000).toFixed(1)}k</text>
+      <text x="${x+w/2}" y="${H-8}" text-anchor="middle" fill="#94a3b8" font-size="11">${i+1}月</text>
+    </g>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('mChart').innerHTML = svg;
+  const wrap = document.getElementById('mChartWrap'), tip = document.getElementById('mTip');
+  document.querySelectorAll('.mb').forEach(g => {
+    const i = +g.dataset.i;
+    const show = ev => {
+      tip.innerHTML = `<b>2026 年 ${i+1} 月</b><br/>消息：<b>${arr[i].toLocaleString()}</b> 条`;
+      tip.style.opacity = '1';
+      const r = wrap.getBoundingClientRect();
+      tip.style.left = Math.min(r.width-140, Math.max(8, (ev.clientX||r.left+100)-r.left+10))+'px';
+      tip.style.top = '10px';
+    };
+    g.addEventListener('mousemove', show); g.addEventListener('click', show);
+    g.addEventListener('mouseleave', () => tip.style.opacity = '0');
+  });
+})();
+
+/* Word Cloud & Games/Themes summary */
+(function() {
+  const maxW = D.topWords[0][1];
+  const cols = ['#fde047','#f472b6','#38bdf8','#a78bfa','#34d399','#fb923c'];
+  document.getElementById('wordCloud').innerHTML = D.topWords.slice(0, 20).map(([w, c], i) => {
+    const sz = 12 + Math.round((c / maxW) * 8);
+    return `<span class="w-chip" style="font-size:${sz}px;color:${cols[i%cols.length]}">${w} <span style="font-size:11px;opacity:.65">${c}</span></span>`;
+  }).join('');
+  document.getElementById('gameThemeLine').innerHTML =
+    `🎮 <b>2026 游戏热度</b>：${D.games.slice(0,5).map(g=>`${g[0]}(${g[1]})`).join(' · ')}<br/>🌱 <b>2026 话题热度</b>：${D.themes.map(t=>`${t[0]}(${t[1]})`).join(' · ')}`;
+})();
+
+/* Power Shift Ranking */
+const maxM = D.members[0].msgs;
+document.getElementById('rankingList').innerHTML = D.members.map(m => {
+  let badge = `<span class="yoy-badge yoy-new">NEW</span>`;
+  if (m.yoyPct !== null) {
+    badge = m.yoyPct >= 0
+      ? `<span class="yoy-badge yoy-up">▲ +${m.yoyPct}%</span>`
+      : `<span class="yoy-badge yoy-down">▼ ${m.yoyPct}%</span>`;
+  }
+  return `<div class="rank-row" onclick="selectM('${m.alias}');document.getElementById('members').scrollIntoView({behavior:'smooth'})">
+    <div><span style="color:var(--dim);margin-right:4px">#${m.rank}</span>${m.avatar} <b>${m.alias}</b></div>
+    <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(2,(m.msgs/maxM*100)).toFixed(1)}%;background:linear-gradient(90deg,${m.color},#f472b6)"></div></div>
+    <div style="text-align:right;font-variant-numeric:tabular-nums"><b>${m.msgs.toLocaleString()}</b>${badge}</div>
+  </div>`;
+}).join('');
+
+/* 12 Months Grid */
+document.getElementById('monthsGrid').innerHTML = D.monthsStory.map(x => `
+  <div class="m-card">
+    <div class="m-top"><span class="m-num">${String(x.m).padStart(2,'0')} 月</span><span class="m-tag">${x.tag}</span></div>
+    <div class="m-title">${x.title}</div>
+    <div class="m-desc">${x.desc}</div>
+    <div class="m-peak">🔥 月度峰值：2026-${x.peak} · 共 ${D.monthly[x.m-1].toLocaleString()} 条</div>
+  </div>
+`).join('');
+
+/* Hajimi Top Fans, Repeats, Pairs */
+const maxH = D.atHajimi[0][2];
+document.getElementById('hajimiList').innerHTML = D.atHajimi.slice(0, 6).map(([al, av, c], i) => `
+  <div style="display:grid;grid-template-columns:110px 1fr 68px;align-items:center;gap:10px;padding:6px 0;font-size:13.5px">
+    <div><span style="color:var(--dim);margin-right:4px">#${i+1}</span>${av} <b>${al}</b></div>
+    <div class="bar-bg"><div class="bar-fill" style="width:${(c/maxH*100).toFixed(1)}%;background:linear-gradient(90deg,#e879f9,#facc15)"></div></div>
+    <div style="text-align:right;font-weight:800;color:#f0abfc">${c} 次</div>
+  </div>
+`).join('');
+
+document.getElementById('rep2026').innerHTML = D.topRepeats.slice(0, 9).map(r => `
+  <div class="rep-item">
+    <div class="rep-b">×${r.count}</div>
+    <div><b style="font-size:13.5px">「${r.text}」</b><div style="font-size:11.5px;color:var(--dim)">${r.ts.slice(0,16)} · ${r.people}人接龙</div></div>
+  </div>
+`).join('');
+
+const maxP = D.topPairs[0].count;
+document.getElementById('pairs2026').innerHTML = D.topPairs.map((p, i) => `
+  <div style="display:grid;grid-template-columns:145px 1fr 70px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(148,163,184,0.12);font-size:13px">
+    <div><span style="color:var(--dim);margin-right:4px">#${i+1}</span>${p.aAv}<b>${p.a}</b> ⇄ ${p.bAv}<b>${p.b}</b></div>
+    <div class="bar-bg"><div class="bar-fill" style="width:${(p.count/maxP*100).toFixed(1)}%;background:linear-gradient(90deg,#facc15,#ec4899)"></div></div>
+    <div style="text-align:right;color:#fde047;font-weight:700">${p.count.toLocaleString()}次</div>
+  </div>
+`).join('');
+
+/* Awards */
+document.getElementById('awardsGrid').innerHTML = D.awards.map(a => `
+  <div class="award-card" onclick="selectM('${a.winner}');document.getElementById('members').scrollIntoView({behavior:'smooth'})">
+    <div style="font-size:26px">${a.icon}</div>
+    <div class="award-name">${a.award}</div>
+    <div class="award-winner">${a.winner}</div>
+    <div class="award-stat">${a.stat}</div>
+    <div class="award-desc">${a.desc}</div>
+  </div>
+`).join('');
+
+/* Personal 2026 Cards */
+let curM = D.members[1]; // Default highlight 盛江 since he requested it! (or let anyone click)
+function renderPills() {
+  document.getElementById('memberPills').innerHTML = D.members.map(m => `
+    <button class="m-pill ${m.alias===curM.alias?'active':''}" onclick="selectM('${m.alias}')">${m.avatar} ${m.alias} <span style="opacity:.65;font-size:11px">#${m.rank}</span></button>
+  `).join('');
+}
+function selectM(alias) {
+  const m = D.members.find(x => x.alias === alias);
+  if (!m) return;
+  curM = m; renderPills(); renderProf(m);
+}
+function renderProf(m) {
+  const maxMo = Math.max(1, ...m.months);
+  const bars = m.months.map((v, i) => {
+    const h = Math.max(4, Math.round(v/maxMo*66));
+    const pk = (i+1) === m.peakMonth;
+    return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <span style="font-size:9.5px;color:${pk?'#facc15':'#94a3b8'}">${v>=1000?(v/1000).toFixed(1)+'k':v}</span>
+      <div style="width:100%;max-width:28px;height:70px;display:flex;align-items:flex-end"><div style="width:100%;height:${h}px;border-radius:4px 4px 2px 2px;background:${pk?'#facc15':m.color}"></div></div>
+      <span style="font-size:10.5px;color:#cbd5e1">${i+1}</span>
+    </div>`;
+  }).join('');
+  const yoyTxt = m.yoyPct !== null ? (m.yoyPct >= 0 ? `+${m.yoyPct}%` : `${m.yoyPct}%`) : '2026新晋';
+  document.getElementById('profCard').innerHTML = `
+    <div class="prof-head">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="prof-av" style="border-color:${m.color}">${m.avatar}</div>
+        <div>
+          <div style="font-size:24px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap">${m.alias} <span style="font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,0.18);border:1px solid rgba(250,204,21,0.45);color:#fde047">${m.badge}</span></div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:3px">2026 年度排名 #${m.rank} · 较 2025 变化 <b style="color:${(m.yoyPct||0)>=0?'#6ee7b7':'#cbd5e1'}">${yoyTxt}</b> · 巅峰单日 ${m.peakDay} (${m.peakDayCnt}条)</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="openPoster2026()" style="padding:10px 18px;font-size:13px">🖼️ 生成 2026 专属海报</button>
+    </div>
+    <div style="font-size:14px;color:#f1f5f9;background:rgba(250,204,21,0.07);border-left:3px solid var(--gold);padding:11px 14px;border-radius:0 12px 12px 0;margin-bottom:16px">${m.bio}</div>
+    <div class="stat6">
+      <div class="st-box"><div class="st-num" style="color:${m.color}">${m.msgs.toLocaleString()}</div><div class="st-lbl">2026 发言 (${m.sharePct}%)</div></div>
+      <div class="st-box"><div class="st-num">${(m.chars/10000).toFixed(1)}万</div><div class="st-lbl">总字数 (均${m.avgLen}字)</div></div>
+      <div class="st-box"><div class="st-num">${m.activeDays} / 365</div><div class="st-lbl">2026 活跃天数</div></div>
+      <div class="st-box"><div class="st-num">${m.imgs.toLocaleString()}</div><div class="st-lbl">2026 斗图张数</div></div>
+      <div class="st-box"><div class="st-num">${m.isAI ? '7×24h' : m.workPct+'%'}</div><div class="st-lbl">${m.isAI ? '全年在线' : '带薪摸鱼率'}</div></div>
+      <div class="st-box"><div class="st-num">${m.isAI ? 'AI' : m.nightPct+'%'}</div><div class="st-lbl">${m.isAI ? '硅基生物' : '凌晨修仙率'}</div></div>
+    </div>
+    <div class="grid-2">
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:14px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px">📈 2026 十二个月活跃走势 <span style="color:var(--gold);font-size:12px;margin-left:6px">最嗨 ${m.peakMonth} 月 (${m.peakMonthCnt.toLocaleString()}条)</span></div>
+        <div style="display:flex;gap:3px;align-items:flex-end">${bars}</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:14px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">🤝 2026 最铁搭子</div>
+        <div style="margin-bottom:10px">${m.partners.map(p => `<button class="partner-btn" onclick="selectM('${p.alias}')">${p.avatar} ${p.alias} (${p.count})</button>`).join('') || '<span class="mini-tag">2026 全群陪聊 AI</span>'}</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">💬 2026 高频口头禅 & 关注领域</div>
+        <div>
+          ${m.phrases.slice(0,4).map(p => `<span class="mini-tag">「${p[0]}」×${p[1]}</span>`).join('')}
+          ${m.themes.slice(0,2).map(t => `<span class="mini-tag" style="border-color:rgba(34,211,238,0.4);color:#a5f3fc">${t[0]}</span>`).join('')}
+        </div>
+        ${m.latestNight ? `<div style="margin-top:10px;font-size:12.5px;color:#ddd6fe;padding:8px 10px;border-radius:10px;background:rgba(167,139,250,0.1)">🌙 2026 深夜留痕（${m.latestNight.ts.slice(0,16)}）：「${m.latestNight.text}」</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+renderPills(); renderProf(curM);
+
+/* 2026 Poster Generator */
+function openPoster2026() {
+  const m = curM, W = 900, H = 1320, c = document.createElement('canvas');
+  c.width = W; c.height = H; const ctx = c.getContext('2d');
+  const bg = ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#09081a'); bg.addColorStop(.5,'#191233'); bg.addColorStop(1,'#1e1120');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+  const rr = (x,y,w,h,r) => { ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); };
+  rr(36,36,W-72,H-72,30); ctx.strokeStyle='rgba(250,204,21,0.42)'; ctx.lineWidth=2; ctx.stroke();
+
+  ctx.fillStyle='#fde047'; ctx.font='800 22px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('✨ 饮冰室 · 2026 年度个人成绩单', 74, 100);
+  rr(74,132,108,108,26); ctx.fillStyle='rgba(250,204,21,0.12)'; ctx.fill(); ctx.strokeStyle=m.color; ctx.lineWidth=3; ctx.stroke();
+  ctx.font='54px sans-serif'; ctx.textAlign='center'; ctx.fillText(m.avatar, 128, 206);
+  ctx.textAlign='left'; ctx.fillStyle='#fff'; ctx.font='900 46px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(m.alias, 206, 184);
+  ctx.fillStyle='#f9a8d4'; ctx.font='700 23px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(`🏆 ${m.badge}`, 206, 224);
+  const yoyTxt = m.yoyPct !== null ? (m.yoyPct >= 0 ? `较2025 +${m.yoyPct}%` : `较2025 ${m.yoyPct}%`) : '2026新晋';
+  ctx.fillStyle='#94a3b8'; ctx.font='500 20px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(`2026 年度排名 #${m.rank}  |  ${yoyTxt}  |  活跃 ${m.activeDays}/365 天`, 74, 282);
+
+  rr(74,308,W-148,140,18); ctx.fillStyle='rgba(255,255,255,0.05)'; ctx.fill();
+  ctx.fillStyle='#f1f5f9'; ctx.font='500 22px "PingFang SC","Microsoft YaHei",sans-serif';
+  let line='', cy=348, lns=0;
+  for (const ch of m.bio) {
+    if (ctx.measureText(line+ch).width > W-196) { ctx.fillText(line,98,cy); line=ch; cy+=33; lns++; if (lns>=3) break; }
+    else line+=ch;
+  }
+  if (line) ctx.fillText(line.slice(0,33), 98, cy);
+
+  const kpis = [
+    ['2026 发言', m.msgs.toLocaleString()+'条', `占比 ${m.sharePct}%`],
+    ['累计字数', (m.chars/10000).toFixed(1)+'万字', `均长 ${m.avgLen} 字`],
+    ['活跃天数', m.activeDays+'天', `峰值 ${m.peakMonth} 月`],
+    ['2026 斗图', m.imgs+'张', `峰值日 ${m.peakDay.slice(5)}`],
+    ['摸鱼浓度', m.isAI?'7×24h':m.workPct+'%', m.isAI?'随时待命':`夜猫 ${m.nightPct}%`],
+    ['同比变化', yoyTxt, `2025年 ${m.prev2025}条`],
+  ];
+  kpis.forEach((k, i) => {
+    const col=i%3, row=Math.floor(i/3), bx=74+col*256, by=476+row*128;
+    rr(bx,by,240,112,16); ctx.fillStyle='rgba(255,255,255,0.045)'; ctx.fill();
+    ctx.strokeStyle='rgba(167,139,250,0.28)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle='#94a3b8'; ctx.font='600 18px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText(k[0], bx+18, by+32);
+    ctx.fillStyle=i%2===0?'#fde047':'#f472b6'; ctx.font='800 30px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText(k[1], bx+18, by+72);
+    ctx.fillStyle='#64748b'; ctx.font='500 16px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillText(k[2], bx+18, by+98);
+  });
+
+  ctx.fillStyle='#fff'; ctx.font='700 22px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('📈 2026 年 1–12 月活跃轨迹', 74, 774);
+  const maxMo = Math.max(1, ...m.months);
+  m.months.forEach((v, i) => {
+    const bh = Math.max(8, Math.round(v/maxMo*135)), bx = 80 + i*62, by = 940 - bh;
+    rr(bx, by, 40, bh, 7); ctx.fillStyle = (i+1)===m.peakMonth ? '#facc15' : '#a78bfa'; ctx.fill();
+    ctx.fillStyle='#cbd5e1'; ctx.font='600 16px sans-serif'; ctx.textAlign='center';
+    ctx.fillText((i+1)+'月', bx+20, 968);
+  });
+  ctx.textAlign='left';
+
+  ctx.fillStyle='#f472b6'; ctx.font='700 21px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('🤝 2026 搭子：', 74, 1030);
+  ctx.fillStyle='#fff'; ctx.font='600 21px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(m.partners.map(p=>`${p.avatar}${p.alias}(${p.count})`).join('  ') || '全群陪聊AI', 236, 1030);
+
+  ctx.fillStyle='#22d3ee'; ctx.font='700 21px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('💬 2026 热词：', 74, 1080);
+  ctx.fillStyle='#e0f2fe'; ctx.font='600 21px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(m.phrases.slice(0,4).map(p=>`「${p[0]}」`).join(' '), 236, 1080);
+
+  ctx.strokeStyle='rgba(250,204,21,0.28)'; ctx.beginPath(); ctx.moveTo(74,1148); ctx.lineTo(W-74,1148); ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.font='900 30px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('饮冰室 · 2026 全勤收官，2027 继续上号！', 74, 1206);
+  ctx.fillStyle='#94a3b8'; ctx.font='500 18px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('365/365 天零冷场 · 96,566 条消息 · 十年饮冰，难凉热血', 74, 1244);
+
+  const url = c.toDataURL('image/png');
+  document.getElementById('posterImg').src = url;
+  const dl = document.getElementById('posterDl');
+  dl.href = url; dl.download = `饮冰室2026战报_${m.alias}.png`;
+  document.getElementById('posterModal').classList.add('open');
+}
+function closePoster() { document.getElementById('posterModal').classList.remove('open'); }
+document.getElementById('posterModal').addEventListener('click', e => { if (e.target.id==='posterModal') closePoster(); });
+
+/* 6-Question 2026 Quiz */
+let qi = 0, qs = 0, qDone = false;
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  if (qi >= D.quiz.length) {
+    const pct = Math.round(qs/D.quiz.length*100);
+    const title = pct===100 ? '👑 2026 饮冰室全知全能王' : (pct>=67 ? '🔥 2026 核心高频老登' : '🧊 2026 佛系潜水观察员');
+    const txt = `【饮冰室 2026 年度随堂测】我答对了 ${qs}/${D.quiz.length} 题（${pct}分），荣获「${title}」！快来试试你能拿几分？`;
+    box.innerHTML = `<div style="text-align:center;padding:12px 0">
+      <div style="font-size:44px">${pct>=67?'🏆':'🧊'}</div>
+      <div style="font-size:24px;font-weight:900;margin:8px 0">${title}</div>
+      <div style="color:var(--gold);font-weight:700;margin-bottom:16px">答对 ${qs} / ${D.quiz.length} 题（${pct} 分）</div>
+      <button class="btn btn-primary" id="cpQ">📋 复制成绩发群 PK</button>
+      <button class="btn btn-ghost" style="margin-left:8px" onclick="qi=0;qs=0;renderQuiz()">🔄 重测</button>
+    </div>`;
+    document.getElementById('cpQ').onclick = () => navigator.clipboard?.writeText(txt).then(()=>showToast('已复制 2026 成绩单！'));
+    return;
+  }
+  const it = D.quiz[qi]; qDone = false;
+  box.innerHTML = `<div style="font-size:13px;color:var(--muted);margin-bottom:10px">第 ${qi+1} / ${D.quiz.length} 题 · 当前得分 ${qs}</div>
+    <div style="font-size:17.5px;font-weight:800;margin-bottom:14px">${it.q}</div>
+    <div>${it.opts.map((o,i)=>`<button class="q-opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+    <div id="qf"></div>`;
+  box.querySelectorAll('.q-opt').forEach(b => b.onclick = () => {
+    if (qDone) return; qDone = true;
+    const pk = +b.dataset.i, ok = pk === it.ans;
+    if (ok) qs++;
+    box.querySelectorAll('.q-opt').forEach((x, i) => {
+      x.disabled = true;
+      if (i===it.ans) x.classList.add('correct');
+      else if (i===pk && !ok) x.classList.add('wrong');
+    });
+    document.getElementById('qf').innerHTML = `<div style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);font-size:13.5px">
+      <b>${ok?'✅ 答对！':'❌ 差一点！'}</b> ${it.exp}
+      <div style="text-align:right;margin-top:8px"><button class="btn btn-primary" style="padding:6px 15px;font-size:12.5px" onclick="qi++;renderQuiz()">${qi===D.quiz.length-1?'看成绩 →':'下一题 →'}</button></div>
+    </div>`;
+  });
+}
+renderQuiz();
+</script>
+</body>
+</html>
